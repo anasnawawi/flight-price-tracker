@@ -3,6 +3,7 @@
 
   summaries/index.json                 list of routes with their cheapest upcoming one-way fare
   summaries/routes/BWN-TYO.json        one file per route (small enough for a phone browser)
+  summaries/app.json                   every route in one compact file; the website (web/) reads this
 
 Per route file:
   one_way["2027-03-14"] = {price, seen, first_seen, first_seen_days_before, low, low_seen, nights}
@@ -90,6 +91,9 @@ def main():
 
     os.makedirs(os.path.join(a.out, "routes"), exist_ok=True)
     index = []
+    app = {}
+    day0 = dt.date.fromisoformat(today)
+    off = lambda iso: (dt.date.fromisoformat(iso) - day0).days
     for route, rd in sorted(per_route.items()):
         meta = routes[route]
         timing = [{"bucket": name, "price_vs_lowest": round(statistics.median(rd["_ratios"][name]), 3),
@@ -103,6 +107,14 @@ def main():
                "note": "Two one-ways added together are two single fares, not a round-trip ticket."}
         with open(os.path.join(a.out, "routes", f"{route[0]}-{route[1]}.json"), "w") as f:
             json.dump(doc, f, separators=(",", ":"))
+        # app.json rows: days from "built" to departure, [stay,] price, days from "built" to the night
+        # it was seen (0 or negative), lowest ever seen, nights searched
+        tail = lambda r: [r["price"], off(r["seen"]), r["low"], r["nights"]]
+        app[f"{route[0]}-{route[1]}"] = {
+            "o": [[off(k)] + tail(r) for k, r in sorted(rd["one_way"].items())],
+            "r": [[off(k.split("+")[0]), int(k.split("+")[1])] + tail(r)
+                  for k, r in sorted(rd["round_trip"].items()) if k.split("+")[1].isdigit()],
+            "t": [[t["bucket"], t["price_vs_lowest"], t["samples"]] for t in timing]}
         upcoming = rd["one_way"]
         cheapest = min(upcoming.items(), key=lambda kv: kv[1]["price"]) if upcoming else None
         index.append({"origin": route[0], "destination": route[1], "destination_name": meta["destination_name"],
@@ -111,6 +123,8 @@ def main():
                       "cheapest_date": cheapest[0] if cheapest else None})
     with open(os.path.join(a.out, "index.json"), "w") as f:
         json.dump({"built": today, "currency": "BND", "routes": index}, f, separators=(",", ":"))
+    with open(os.path.join(a.out, "app.json"), "w") as f:
+        json.dump({"built": today, "currency": "BND", "routes": app}, f, separators=(",", ":"))
     print(f"built {len(index)} route files in {a.out}/routes")
 
 

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fare Check</title>
+<meta name="description" content="Cheapest tracked flights from Brunei, Miri and Kota Kinabalu, updated nightly.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230B7A75'/%3E%3Cpath d='M6 17l20-8-7 17-4-7z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><h1>Fare Check</h1><p class="src" id="src"></p></header>
+  <div id="stale"></div>
+  <div id="buy"><div class="panel"><h2><span class="spin"></span>Reading tonight’s fares</h2></div></div>
+  <section class="datesec" id="datesec" aria-label="Search by travel dates" hidden>
+    <h2>Or start from your travel dates</h2>
+    <p>Choose the day you leave and the day you come home. The list shows the cheapest tickets to every destination, starting in Brunei, Miri or Kota Kinabalu.</p>
+    <div class="daterow">
+      <label>Outbound date <input type="text" inputmode="numeric" id="d1" placeholder="DD/MM/YYYY" maxlength="10" autocomplete="off"></label>
+      <label>Return date (optional) <input type="text" inputmode="numeric" id="d2" placeholder="DD/MM/YYYY" maxlength="10" autocomplete="off"></label>
+      <label>Flexibility <select id="flex"><option value="0">Exact dates</option><option value="3">3 days either side</option><option value="7">7 days either side</option></select></label>
+      <button type="button" class="linkbtn" id="dclear">Clear dates</button>
+    </div>
+    <p class="err" id="derr" role="alert" hidden></p>
+    <div id="dates" aria-live="polite"></div>
+  </section>
+  <div id="seg"></div>
+  <section class="route" id="route" aria-label="Choose your route"></section>
+  <main id="out" aria-live="polite"></main>
+</div>
+<script src="/core.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

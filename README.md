@@ -12,6 +12,7 @@ few long-haul routes. Prices are in BND. Data feeds a calendar web app (built se
 | `sources/` | Fare sources, one file each. `travelpayouts.py` (nightly one-ways), `serpapi.py` (Sunday round trips), `demo.py` (made-up prices for tests), `template.py` (pattern for another source). |
 | `fx.py` | One exchange-rate request a night, SGD based (BND = SGD 1:1). Falls back to the last saved rates. |
 | `merge_results.py` | Joins the parallel jobs' output into `data/fares-YYYY-MM.csv`. |
+| `web/` | The Fare Check website (static, hosted on Vercel). Reads `summaries/app.json`. |
 | `build_summaries.py` | Writes small per-route JSON files in `summaries/` for the app. |
 | `data/` | The archive: one CSV per search month, exchange rates, job logs. |
 | `legacy/` | Notes on the old Google Drive data, and the rows that could not be moved. |

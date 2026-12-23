@@ -1,0 +1,178 @@
+/* Pure logic: no DOM here. Dates are whole day numbers (days since 1970-01-01). */
+var FC = (function(){
+  var PLACES = {
+    BWN:["Bandar Seri Begawan","Brunei","Brunei International Airport"],MYY:["Miri","Malaysia","Miri Airport"],
+    BKI:["Kota Kinabalu","Malaysia","Kota Kinabalu International Airport"],KUL:["Kuala Lumpur","Malaysia","Kuala Lumpur International Airport"],
+    SIN:["Singapore","Singapore","Changi Airport"],MNL:["Manila","Philippines","Ninoy Aquino International Airport"],
+    SEL:["Seoul","South Korea","Incheon and Gimpo airports"],TYO:["Tokyo","Japan","Narita and Haneda airports"],
+    OSA:["Osaka","Japan","Kansai and Itami airports"],DXB:["Dubai","United Arab Emirates","Dubai International Airport"],
+    LON:["London","United Kingdom","All London airports"],OSL:["Oslo","Norway","Oslo Gardermoen Airport"],
+    BEG:["Belgrade","Serbia","Nikola Tesla Airport"],ZAG:["Zagreb","Croatia","Zagreb Airport"],DBV:["Dubrovnik","Croatia","Dubrovnik Airport"],
+    SJJ:["Sarajevo","Bosnia and Herzegovina","Sarajevo International Airport"],TIA:["Tirana","Albania","Tirana International Airport"],
+    TPE:["Taipei","Taiwan","Taoyuan International Airport"],HKG:["Hong Kong","Hong Kong","Hong Kong International Airport"],
+    SHA:["Shanghai","China","Pudong and Hongqiao airports"],BKK:["Bangkok","Thailand","Suvarnabhumi and Don Mueang airports"],
+    DPS:["Bali (Denpasar)","Indonesia","Ngurah Rai International Airport"],MEL:["Melbourne","Australia","Melbourne Airport"],
+    SYD:["Sydney","Australia","Sydney Airport"],IST:["Istanbul","Türkiye","Istanbul and Sabiha Gökçen airports"],
+    PAR:["Paris","France","Charles de Gaulle and Orly airports"],ROM:["Rome","Italy","Fiumicino and Ciampino airports"],
+    ZRH:["Zurich","Switzerland","Zurich Airport"],CKG:["Chongqing","China","Jiangbei International Airport"],
+    KMG:["Kunming","China","Changshui International Airport"],LJG:["Lijiang","China","Sanyi International Airport"],
+    CTU:["Chengdu","China","Tianfu and Shuangliu airports"],SIA:["Xi’an","China","Xianyang International Airport"],
+    KWL:["Guilin","China","Liangjiang International Airport"],BJS:["Beijing","China","Capital and Daxing airports"],
+    HAN:["Hanoi","Vietnam","Noi Bai International Airport"],DAD:["Da Nang","Vietnam","Da Nang International Airport"],
+    SGN:["Ho Chi Minh City","Vietnam","Tan Son Nhat International Airport"],HKT:["Phuket","Thailand","Phuket International Airport"],
+    CNX:["Chiang Mai","Thailand","Chiang Mai International Airport"],PER:["Perth","Australia","Perth Airport"],
+    CJU:["Jeju","South Korea","Jeju International Airport"],FUK:["Fukuoka","Japan","Fukuoka Airport"],
+    SPK:["Sapporo","Japan","New Chitose Airport"],MLE:["Malé","Maldives","Velana International Airport"],
+    JKT:["Jakarta","Indonesia","Soekarno–Hatta International Airport"]};
+  PLACES.VCE=["Venice","Italy","Marco Polo Airport"]; PLACES.CTA=["Catania","Italy","Catania Airport"]; PLACES.PMO=["Palermo","Italy","Palermo Airport"];
+  var STARTS=["BWN","MYY","BKI"];             // Brunei, plus the two airports reachable by road
+  var STARTNAME={BWN:"Brunei",MYY:"Miri",BKI:"Kota Kinabalu"};
+  var MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"], DOW=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+  var MAXF=3, CURRENT=7;                      // a full search cycle takes 7 nights, so older than that is not current
+
+  // latitude, longitude: used only to reject silly detours
+  var LL={BWN:[4.9,114.9],MYY:[4.3,114],BKI:[5.9,116.1],KUL:[2.7,101.7],SIN:[1.4,104],SEL:[37.5,126.5],TYO:[35.7,140],OSA:[34.4,135.2],DXB:[25.3,55.4],LON:[51.5,-.5],OSL:[60.2,11.1],BEG:[44.8,20.3],ZAG:[45.7,16.1],SJJ:[43.8,18.3],TIA:[41.4,19.7],TPE:[25.1,121.2],HKG:[22.3,113.9],SHA:[31.1,121.8],BKK:[13.7,100.7],DPS:[-8.7,115.2],MEL:[-37.7,144.8],SYD:[-33.9,151.2],IST:[41.3,28.7],PAR:[49,2.5],ROM:[41.8,12.3],ZRH:[47.5,8.6],CKG:[29.7,106.6],KMG:[25.1,102.9],LJG:[26.7,100.2],CTU:[30.3,104.4],SIA:[34.4,108.8],KWL:[25.2,110],BJS:[40.1,116.6],HAN:[21.2,105.8],DAD:[16,108.2],SGN:[10.8,106.7],HKT:[8.1,98.3],CNX:[18.8,99],PER:[-31.9,116],CJU:[33.5,126.5],FUK:[33.6,130.5],SPK:[42.8,141.7],MLE:[4.2,73.5],JKT:[-6.1,106.7],MNL:[14.5,121],VCE:[45.5,12.4],CTA:[37.5,15.1],PMO:[38.2,13.1]};
+  function km(a,b){ var p=LL[a],q=LL[b],r=Math.PI/180; if(!p||!q) return 0;
+    return 12742*Math.asin(Math.sqrt(Math.pow(Math.sin((q[0]-p[0])*r/2),2)+Math.cos(p[0]*r)*Math.cos(q[0]*r)*Math.pow(Math.sin((q[1]-p[1])*r/2),2))); }
+  function sane(total,o,d){ var x=km(o,d); return total<=Math.max(x*1.8,x+2200); }
+  function dayNum(iso){ return Date.UTC(+iso.slice(0,4),+iso.slice(5,7)-1,+iso.slice(8,10))/864e5; }
+  function dayIso(n){ return new Date(n*864e5).toISOString().slice(0,10); }
+  function todayBN(){ return Math.floor((Date.now()+288e5)/864e5); }   // Brunei is UTC+8
+  function fmt(n,noYear){ var d=new Date(n*864e5); return DOW[d.getUTCDay()]+" "+d.getUTCDate()+" "+MON[d.getUTCMonth()]+(noYear?"":" "+d.getUTCFullYear()); }
+
+  function parse(doc,today){
+    var b=dayNum(doc.built), db={built:b,today:today,adj:{},into:{},rt:{},timing:{},count:0,newest:0,air:{}};
+    Object.keys(doc.routes).forEach(function(k){
+      var o=k.slice(0,3), d=k.slice(4), x=doc.routes[k], e={o:o,d:d,km:km(o,d),f:{}}, any=false; db.count++;
+      x.o.forEach(function(r){ var day=b+r[0], seen=b+r[2]; if(seen>db.newest) db.newest=seen;
+        if(day<=today) return; any=true; e.f[day]={p:r[1],seen:seen,low:r[3],n:r[4]}; });
+      x.r.forEach(function(r){ var day=b+r[0], seen=b+r[3]; if(seen>db.newest) db.newest=seen;
+        if(day<=today) return; (db.rt[k]=db.rt[k]||[]).push({out:day,back:day+r[1],p:r[2],seen:seen,low:r[4],n:r[5]}); });
+      db.timing[k]=x.t||[];
+      if(any){ (db.adj[o]=db.adj[o]||[]).push(e); (db.into[d]=db.into[d]||[]).push(e); db.air[o]=db.air[d]=1; }
+    });
+    return db;
+  }
+  // the same data with only fares searched in the last full cycle
+  function currentOnly(db){
+    var c={built:db.built,today:db.today,adj:{},into:{},rt:{},timing:db.timing,newest:db.newest,air:{}};
+    Object.keys(db.adj).forEach(function(o){ db.adj[o].forEach(function(e){ var f={}, any=false;
+      Object.keys(e.f).forEach(function(d){ if(db.today-e.f[d].seen<=CURRENT){ f[d]=e.f[d]; any=true; } });
+      if(any){ var n={o:e.o,d:e.d,km:e.km,f:f}; (c.adj[e.o]=c.adj[e.o]||[]).push(n); (c.into[e.d]=c.into[e.d]||[]).push(n); c.air[e.o]=c.air[e.d]=1; } }); });
+    Object.keys(db.rt).forEach(function(k){ var l=db.rt[k].filter(function(r){return db.today-r.seen<=CURRENT;}); if(l.length) c.rt[k]=l; });
+    return c;
+  }
+  function trip(legs){
+    var t=0, old=Infinity; legs.forEach(function(l){ t+=l.f.p; old=Math.min(old,l.f.seen); });
+    return {legs:legs,total:t,seen:old,start:legs[0].o,end:legs[legs.length-1].d,date:legs[0].day,last:legs[legs.length-1].day,flights:legs.length};
+  }
+  function key(t){ return t.legs[0].o+t.legs.map(function(l){return ">"+l.d;}).join(""); }
+  function unroll(s){ var a=[]; while(s){ a.push(s.leg); s=s.prev; } return a; }
+  function has(s,c){ while(s){ if(s.leg.o===c||s.leg.d===c) return true; s=s.prev; } return false; }
+
+  // Cheapest trip from one start to every city, first flight between days a and b.
+  // Each later flight leaves the same day or the day after. Result: {city:[best with 1,2,3 flights]}.
+  function outFrom(db,start,a,b){
+    var res={}, level={}; level[start]={};
+    for(var f=1;f<=MAXF;f++){ var next={};
+      Object.keys(level).forEach(function(c){ (db.adj[c]||[]).forEach(function(e){ if(e.d===start) return;
+        Object.keys(e.f).forEach(function(ds){ var day=+ds, prev=null;
+          if(f===1){ if(day<a||day>b) return; }
+          else { [day,day-1].forEach(function(x){ var s=level[c][x]; if(s&&(!prev||s.c<prev.c)&&!has(s,e.d)) prev=s; }); if(!prev) return; }
+          var far=(prev?prev.km:0)+e.km; if(prev&&!sane(far,start,e.d)) return;
+          var cost=(prev?prev.c:0)+e.f[ds].p, slot=next[e.d]=next[e.d]||{};
+          if(!slot[day]||cost<slot[day].c) slot[day]={c:cost,km:far,leg:{o:e.o,d:e.d,day:day,f:e.f[ds]},prev:prev}; }); }); });
+      Object.keys(next).forEach(function(c){ var m=null; Object.keys(next[c]).forEach(function(d){ if(!m||next[c][d].c<m.c) m=next[c][d]; });
+        (res[c]=res[c]||[]).push(trip(unroll(m).reverse())); });
+      level=next; }
+    return res;
+  }
+  // Cheapest trip from every city into one end, by day of the first flight: {city:{day:[per flight count]}}
+  function inTo(db,end){
+    var res={}, level={}; level[end]={};
+    for(var f=1;f<=MAXF;f++){ var next={};
+      Object.keys(level).forEach(function(c){ (db.into[c]||[]).forEach(function(e){ if(e.o===end) return;
+        Object.keys(e.f).forEach(function(ds){ var day=+ds, prev=null;
+          if(f>1){ [day,day+1].forEach(function(x){ var s=level[c][x]; if(s&&(!prev||s.c<prev.c)&&!has(s,e.o)) prev=s; }); if(!prev) return; }
+          var far=(prev?prev.km:0)+e.km; if(prev&&!sane(far,e.o,end)) return;
+          var cost=(prev?prev.c:0)+e.f[ds].p, slot=next[e.o]=next[e.o]||{};
+          if(!slot[day]||cost<slot[day].c) slot[day]={c:cost,km:far,leg:{o:e.o,d:e.d,day:day,f:e.f[ds]},prev:prev}; }); }); });
+      Object.keys(next).forEach(function(c){ Object.keys(next[c]).forEach(function(d){
+        var r=res[c]=res[c]||{}; (r[d]=r[d]||[]).push(next[c][d]); }); });
+      level=next; }
+    return res;
+  }
+  // fewest flights among trips within 10% of the cheapest
+  function pick(list){
+    if(!list||!list.length) return null; var min=Math.min.apply(null,list.map(function(t){return t.total;}));
+    return list.filter(function(t){return t.total<=min*1.1;}).sort(function(x,y){return x.flights-y.flights||x.total-y.total;})[0];
+  }
+  function homeBetween(map,from,a,b){
+    var r=map[from], l=[]; if(!r) return null;
+    Object.keys(r).forEach(function(d){ if(+d>=a&&+d<=b) r[d].forEach(function(s){ l.push(s); }); });
+    if(!l.length) return null; var byF={}; l.forEach(function(s){ var n=unroll(s).length; if(!byF[n]||s.c<byF[n].c) byF[n]=s; });
+    return pick(Object.keys(byF).map(function(n){return trip(unroll(byF[n]));}));
+  }
+  // Board: every destination, cheapest start of the three; the other starts are kept beside it.
+  function board(db){
+    var by={}; STARTS.forEach(function(s){ var r=outFrom(db,s,db.today+1,db.today+400);
+      Object.keys(r).forEach(function(c){ if(STARTS.indexOf(c)>=0) return; (by[c]=by[c]||[]).push(pick(r[c])); }); });
+    return Object.keys(by).map(function(c){ var l=by[c].sort(function(x,y){return x.total-y.total;}); return {c:c,t:l[0],others:l.slice(1)}; })
+      .sort(function(x,y){return x.t.total-y.t.total;});
+  }
+  // Travel dates: out and home (home null = one way), each within +-flex days. Home ends where the trip started.
+  function byDates(db,out,home,flex,starts){
+    var by={}, T=db.today+1;
+    (starts||STARTS).forEach(function(s){
+      var hi=out+flex; if(home!==null) hi=Math.min(hi,home+flex-1);
+      var o=outFrom(db,s,Math.max(T,out-flex),hi), h=home===null?null:inTo(db,s), cs=Object.keys(o);
+      if(home!==null) Object.keys(db.rt).forEach(function(k){ if(k.slice(0,3)===s&&cs.indexOf(k.slice(4))<0) cs.push(k.slice(4)); });
+      cs.forEach(function(c){ if(STARTS.indexOf(c)>=0&&!starts) return;
+        var t=pick(o[c]), row=null;
+        if(t&&home===null) row={c:c,start:s,out:t,home:null,total:t.total,seen:t.seen,full:true};
+        else if(t){ var b=homeBetween(h,c,Math.max(home-flex,t.last+1),home+flex);
+          row=b?{c:c,start:s,out:t,home:b,total:t.total+b.total,seen:Math.min(t.seen,b.seen),full:true}:{c:c,start:s,out:t,home:null,total:t.total,seen:t.seen,full:false}; }
+        if(home!==null) (db.rt[s+"-"+c]||[]).forEach(function(r){
+          if(Math.abs(r.out-out)>flex||Math.abs(r.back-home)>flex) return;
+          if(!row||!row.full||r.p<row.total) row={c:c,start:s,rt:r,total:r.p,seen:r.seen,full:true}; });
+        if(row) (by[c]=by[c]||[]).push(row); }); });
+    var rank=function(x,y){return (y.full-x.full)||x.total-y.total;};
+    return Object.keys(by).map(function(c){ var l=by[c].sort(rank); l[0].others=l.slice(1); return l[0]; }).sort(rank);
+  }
+  // Every distinct route for one pair, each at its cheapest dates with the first flight between a and b.
+  function ways(db,o,d,a,b){
+    var best={};
+    function step(c,legs,seen,cost,far){
+      if(legs.length>=MAXF) return; var last=legs.length?legs[legs.length-1].day:null;
+      (db.adj[c]||[]).forEach(function(e){ if(seen.indexOf(e.d)>=0) return; if(e.d!==d&&legs.length===MAXF-1) return;
+        if(legs.length+(e.d!==d)&&!sane(far+e.km+km(e.d,d),o,d)) return;
+        var days=last===null?Object.keys(e.f).filter(function(x){return +x>=a&&+x<=b;}):[last,last+1].filter(function(x){return e.f[x];});
+        days.forEach(function(x){ var l=legs.concat([{o:e.o,d:e.d,day:+x,f:e.f[x]}]), t=cost+e.f[x].p;
+          if(e.d===d){ var k=l.map(function(q){return q.o;}).join(); if(!best[k]||t<best[k].total) best[k]=trip(l); }
+          else step(e.d,l,seen.concat([e.d]),t,far+e.km); }); }); }
+    step(o,[],[o],0,0);
+    return Object.keys(best).map(function(k){return best[k];}).sort(function(x,y){return x.total-y.total||x.flights-y.flights;});
+  }
+  // cheapest first-flight day in each of the next 12 months for one or more starts
+  function months(db,starts,d){
+    var map=inTo(db,d), y=+dayIso(db.today).slice(0,4), m=+dayIso(db.today).slice(5,7)-1, out=[], idx={};
+    for(var i=0;i<12;i++){ var yy=y+Math.floor((m+i)/12), mm=(m+i)%12; idx[yy+"-"+mm]=i; out.push({label:MON[mm],year:(i===0||mm===0)?"’"+String(yy).slice(2):"",best:null}); }
+    starts.forEach(function(s){ var r=map[s]||{}; Object.keys(r).forEach(function(day){ var iso=dayIso(+day), i=idx[(+iso.slice(0,4))+"-"+(+iso.slice(5,7)-1)];
+      if(i===undefined) return; r[day].forEach(function(x){ if(!out[i].best||x.c<out[i].best.total) out[i].best=trip(unroll(x)); }); }); });
+    return out;
+  }
+  function verdict(t){   // against the lowest price ever seen for the same flights on the same dates
+    var low=0, n=Infinity; t.legs.forEach(function(l){ low+=l.f.low; n=Math.min(n,l.f.n); });
+    var over=Math.round(100*(t.total-low)/low);
+    if(n<3) return {cls:"s-idle",tag:"Too new to judge",text:"This exact date has been searched on "+n+" night"+(n===1?"":"s")+" only."};
+    if(over<=5) return {cls:"s-buy",tag:"At its low",text:"This is within 5% of the lowest price seen for these dates, over "+n+" nights."};
+    return {cls:"s-wait",tag:over+"% above low",text:"These dates have been as low as B$"+low+"."};
+  }
+  function name(c){ return PLACES[c]?PLACES[c][0]:c; }
+  function country(c){ return PLACES[c]?PLACES[c][1]:""; }
+  function airport(c){ return PLACES[c]?PLACES[c][2]:"Airport code "+c; }
+  function live(o,d,day,back){ return "https://www.google.com/travel/flights?q="+encodeURIComponent("Flights from "+o+" to "+d+" on "+dayIso(day)+(back?" through "+dayIso(back):" one way")); }
+  return {STARTS:STARTS,STARTNAME:STARTNAME,CURRENT:CURRENT,parse:parse,currentOnly:currentOnly,board:board,byDates:byDates,ways:ways,months:months,
+    pick:pick,verdict:verdict,key:key,name:name,country:country,airport:airport,live:live,dayNum:dayNum,dayIso:dayIso,todayBN:todayBN,fmt:fmt};
+})();
+if(typeof module!=="undefined") module.exports=FC;
