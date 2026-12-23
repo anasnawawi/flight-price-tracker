@@ -1,0 +1,118 @@
+#!/usr/bin/env python3
+"""Build small per-route JSON files for the web app from the raw monthly CSVs.
+
+  summaries/index.json                 list of routes with their cheapest upcoming one-way fare
+  summaries/routes/BWN-TYO.json        one file per route (small enough for a phone browser)
+
+Per route file:
+  one_way["2027-03-14"] = {price, seen, first_seen, first_seen_days_before, low, low_seen, nights}
+      price      cheapest one-way on the latest night that travel date was searched (BND)
+      seen       that night
+      first_seen "first seen by us": the earliest night the fare was at or below today's price
+      low        lowest price ever seen for that travel date, and the night (low_seen)
+      nights     how many nights that date was searched
+  round_trip["2027-03-14+9"] = same fields, for real round-trip tickets (weekly long-haul job)
+  buy_timing = for each "weeks before departure" bucket, how far above its own lowest price a
+      travel date usually was, across all history (1.00 = at its lowest). The bucket with the
+      smallest number is the usual best time to buy. Needs a few months of nights to mean much.
+
+The app builds "round trip from two picked days" itself by adding an outbound and an inbound
+one-way. Those must be shown as TWO SINGLE FARES, NOT A ROUND-TRIP TICKET.
+
+Rows marked demo are always skipped. Old-tracker rows marked legacy_stored_copy (nights when the
+old tracker read stored copies of pages, not live pages) are skipped unless --include-suspect.
+"""
+import argparse, csv, datetime as dt, glob, json, os, statistics
+from collections import defaultdict
+
+BUCKETS = [(0, 14, "0-2 wk"), (15, 28, "2-4 wk"), (29, 56, "4-8 wk"), (57, 84, "8-12 wk"),
+           (85, 112, "12-16 wk"), (113, 168, "16-24 wk"), (169, 10_000, "24+ wk")]
+
+
+def bucket(days):
+    for lo, hi, name in BUCKETS:
+        if lo <= days <= hi:
+            return name
+    return None
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--data", default="data")
+    ap.add_argument("--out", default="summaries")
+    ap.add_argument("--routes", default="routes.csv")
+    ap.add_argument("--today", help="YYYY-MM-DD (default: today in Brunei)")
+    ap.add_argument("--include-suspect", action="store_true")
+    a = ap.parse_args()
+    today = a.today or (dt.datetime.utcnow() + dt.timedelta(hours=8)).date().isoformat()
+    skip = {"demo"} if a.include_suspect else {"demo", "legacy_stored_copy"}
+
+    with open(a.routes, newline="") as f:
+        routes = {(r["origin"], r["destination"]): r for r in csv.DictReader(f)}
+
+    # nightly minimum per (route, trip key, search night)
+    night_min = defaultdict(dict)
+    for p in sorted(glob.glob(os.path.join(a.data, "fares-*.csv"))):
+        with open(p, newline="") as f:
+            for r in csv.DictReader(f):
+                if r["quality"] in skip or (r["origin"], r["destination"]) not in routes:
+                    continue
+                try:
+                    price = float(r["price_bnd"])
+                except ValueError:
+                    continue
+                tk = r["depart_date"] if r["trip"] == "OW" else f'{r["depart_date"]}+{r["stay_days"]}'
+                k = ((r["origin"], r["destination"]), r["trip"], tk)
+                n = r["search_date"]
+                if n not in night_min[k] or price < night_min[k][n]:
+                    night_min[k][n] = price
+
+    per_route = defaultdict(lambda: {"one_way": {}, "round_trip": {}, "_ratios": defaultdict(list)})
+    for (route, trip, tk), nights in night_min.items():
+        rd = per_route[route]
+        dep = tk.split("+")[0]
+        low = min(nights.values())
+        # buy timing uses all history, including dates already flown
+        if trip == "OW" and len(nights) >= 3:
+            for n, p in nights.items():
+                b = bucket((dt.date.fromisoformat(dep) - dt.date.fromisoformat(n)).days)
+                if b:
+                    rd["_ratios"][b].append(p / low)
+        if dep < today:
+            continue
+        last = max(nights)
+        price = nights[last]
+        first = min(n for n, p in nights.items() if p <= price)
+        rec = {"price": round(price), "seen": last, "first_seen": first,
+               "first_seen_days_before": (dt.date.fromisoformat(dep) - dt.date.fromisoformat(first)).days,
+               "low": round(low), "low_seen": min(n for n, p in nights.items() if p == low), "nights": len(nights)}
+        rd["one_way" if trip == "OW" else "round_trip"][tk] = rec
+
+    os.makedirs(os.path.join(a.out, "routes"), exist_ok=True)
+    index = []
+    for route, rd in sorted(per_route.items()):
+        meta = routes[route]
+        timing = [{"bucket": name, "price_vs_lowest": round(statistics.median(rd["_ratios"][name]), 3),
+                   "samples": len(rd["_ratios"][name])}
+                  for _, _, name in BUCKETS if rd["_ratios"].get(name)]
+        doc = {"origin": route[0], "destination": route[1], "origin_name": meta["origin_name"],
+               "destination_name": meta["destination_name"], "region": meta["region"],
+               "fare_type": meta["fare_type"], "long_haul": meta["long_haul"], "built": today,
+               "currency": "BND", "one_way": dict(sorted(rd["one_way"].items())),
+               "round_trip": dict(sorted(rd["round_trip"].items())), "buy_timing": timing,
+               "note": "Two one-ways added together are two single fares, not a round-trip ticket."}
+        with open(os.path.join(a.out, "routes", f"{route[0]}-{route[1]}.json"), "w") as f:
+            json.dump(doc, f, separators=(",", ":"))
+        upcoming = rd["one_way"]
+        cheapest = min(upcoming.items(), key=lambda kv: kv[1]["price"]) if upcoming else None
+        index.append({"origin": route[0], "destination": route[1], "destination_name": meta["destination_name"],
+                      "region": meta["region"], "fare_type": meta["fare_type"], "dates": len(upcoming),
+                      "cheapest": cheapest[1]["price"] if cheapest else None,
+                      "cheapest_date": cheapest[0] if cheapest else None})
+    with open(os.path.join(a.out, "index.json"), "w") as f:
+        json.dump({"built": today, "currency": "BND", "routes": index}, f, separators=(",", ":"))
+    print(f"built {len(index)} route files in {a.out}/routes")
+
+
+if __name__ == "__main__":
+    main()

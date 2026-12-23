@@ -1,0 +1,76 @@
+name: Nightly one-way fares
+
+on:
+  schedule:
+    - cron: "0 18 * * *"        # 18:00 UTC = 2 AM in Brunei
+  workflow_dispatch:
+    inputs:
+      max_requests:
+        description: "Stop each job after this many requests (0 = no limit)"
+        default: "0"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nightly
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false            # one hub failing does not stop the others
+      matrix:
+        group: [BWN, MYY, BKI, KUL, SIN, OTHER]
+    env:
+      FARE_SOURCE: ${{ vars.FARE_SOURCE || 'travelpayouts' }}
+      TRAVELPAYOUTS_TOKEN: ${{ secrets.TRAVELPAYOUTS_TOKEN }}
+      MAX_REQUESTS: ${{ github.event.inputs.max_requests || vars.MAX_REQUESTS || '0' }}
+      REQUEST_DELAY: ${{ vars.REQUEST_DELAY || '0.7' }}   # 6 jobs share Travelpayouts' 600 a minute
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Search fares
+        timeout-minutes: 330      # ends before the job limit, so the upload below still runs
+        run: python fetch_fares.py nightly --group ${{ matrix.group }} --out-dir out
+      - name: Keep whatever was found, even after a failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fares-${{ matrix.group }}
+          path: out/
+          if-no-files-found: ignore
+          retention-days: 7
+
+  save:
+    needs: fetch
+    if: always()                  # commit partial results too
+    runs-on: ubuntu-latest
+    concurrency:
+      group: data-commit
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          path: out
+      - name: Merge into monthly files and rebuild app summaries
+        run: |
+          if [ -d out ]; then python merge_results.py out data; fi
+          python build_summaries.py
+      - name: Commit
+        run: |
+          git config user.name "fare-tracker-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data summaries
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          git commit -m "Fares $(TZ=Asia/Brunei date +%F)"
+          for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 10; done
+          exit 1

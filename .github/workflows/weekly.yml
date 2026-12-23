@@ -1,0 +1,70 @@
+name: Weekly long-haul round trips
+
+on:
+  schedule:
+    - cron: "0 20 * * 6"        # Saturday 20:00 UTC = Sunday 4 AM in Brunei
+  workflow_dispatch:
+    inputs:
+      max_requests:
+        description: "Stop after this many requests (0 = no limit)"
+        default: "0"
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      RT_SOURCE: ${{ vars.RT_SOURCE || 'serpapi' }}
+      SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
+      WEEKLY_DATES_PER_STAY: ${{ vars.WEEKLY_DATES_PER_STAY || '4' }}   # 4 routes x 3 stays x 4 dates = 48 a Sunday
+      MONTHLY_RT_LIMIT: ${{ vars.MONTHLY_RT_LIMIT || '250' }}           # SerpApi free plan
+      MAX_REQUESTS: ${{ github.event.inputs.max_requests || '0' }}
+      REQUEST_DELAY: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Search round trips (stays of 5, 9 and 15 days)
+        timeout-minutes: 330
+        run: python fetch_fares.py weekly --out-dir out
+      - name: Keep whatever was found, even after a failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fares-weekly
+          path: out/
+          if-no-files-found: ignore
+          retention-days: 7
+
+  save:
+    needs: fetch
+    if: always()
+    runs-on: ubuntu-latest
+    concurrency:
+      group: data-commit
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          path: out
+      - name: Merge and rebuild app summaries
+        run: |
+          if [ -d out ]; then python merge_results.py out data; fi
+          python build_summaries.py
+      - name: Commit
+        run: |
+          git config user.name "fare-tracker-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data summaries
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          git commit -m "Round trips $(TZ=Asia/Brunei date +%F)"
+          for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 10; done
+          exit 1

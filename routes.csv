@@ -1,0 +1,507 @@
+origin,destination,origin_name,destination_name,region,fare_type,every_n_nights,long_haul,weekly_round_trip,origin_airports,destination_airports,active
+BKI,BJS,Kota Kinabalu,Beijing,China,OUT,1,no,no,BKI,BJS PEK PKX,yes
+BKI,CKG,Kota Kinabalu,Chongqing,China,OUT,1,no,no,BKI,CKG,yes
+BKI,HKG,Kota Kinabalu,Hong Kong,East Asia,OUT,1,no,no,BKI,HKG,yes
+BKI,JKT,Kota Kinabalu,Jakarta (for Bandung),SE Asia/Oceania,OUT,1,no,no,BKI,CGK HLP JKT,yes
+BKI,SEL,Kota Kinabalu,Seoul,South Korea,OUT,1,no,no,BKI,GMP ICN SEL,yes
+BKI,SGN,Kota Kinabalu,Ho Chi Minh City,SE Asia/Oceania,OUT,1,no,no,BKI,SGN,yes
+BKI,SHA,Kota Kinabalu,Shanghai,East Asia,OUT,1,no,no,BKI,PVG SHA,yes
+BKI,TPE,Kota Kinabalu,Taipei,East Asia,OUT,1,no,no,BKI,TPE,yes
+BWN,BJS,Brunei (BWN),Beijing,China,OUT,1,no,no,BWN,BJS PEK PKX,yes
+BWN,BKK,Brunei (BWN),Bangkok,SE Asia/Oceania,OUT,1,no,no,BWN,BKK DMK,yes
+BWN,DXB,Brunei (BWN),Dubai,UAE,OUT,1,yes,no,BWN,DXB,yes
+BWN,HKG,Brunei (BWN),Hong Kong,East Asia,OUT,1,no,no,BWN,HKG,yes
+BWN,JKT,Brunei (BWN),Jakarta (for Bandung),SE Asia/Oceania,OUT,1,no,no,BWN,CGK HLP JKT,yes
+BWN,LON,Brunei (BWN),London,UK,OUT,1,yes,yes,BWN,LCY LGW LHR LON LTN STN,yes
+BWN,MEL,Brunei (BWN),Melbourne,SE Asia/Oceania,OUT,1,yes,no,BWN,MEL,yes
+BWN,SEL,Brunei (BWN),Seoul,South Korea,OUT,1,no,no,BWN,GMP ICN SEL,yes
+BWN,SGN,Brunei (BWN),Ho Chi Minh City,SE Asia/Oceania,OUT,1,no,no,BWN,SGN,yes
+BWN,TPE,Brunei (BWN),Taipei,East Asia,OUT,1,no,no,BWN,TPE,yes
+BWN,TYO,Brunei (BWN),Tokyo,Japan,OUT,1,no,no,BWN,HND NRT TYO,yes
+KUL,BJS,Kuala Lumpur,Beijing,China,OUT,1,no,no,KUL,BJS PEK PKX,yes
+KUL,BKK,Kuala Lumpur,Bangkok,SE Asia/Oceania,OUT,1,no,no,KUL,BKK DMK,yes
+KUL,CKG,Kuala Lumpur,Chongqing,China,OUT,1,no,no,KUL,CKG,yes
+KUL,CNX,Kuala Lumpur,Chiang Mai,SE Asia/Oceania,OUT,1,no,no,KUL,CNX,yes
+KUL,CTU,Kuala Lumpur,Chengdu,China,OUT,1,no,no,KUL,CTU TFU,yes
+KUL,DAD,Kuala Lumpur,Da Nang,SE Asia/Oceania,OUT,1,no,no,KUL,DAD,yes
+KUL,DPS,Kuala Lumpur,Bali,SE Asia/Oceania,OUT,1,no,no,KUL,DPS,yes
+KUL,DXB,Kuala Lumpur,Dubai,UAE,OUT,1,yes,no,KUL,DXB,yes
+KUL,FUK,Kuala Lumpur,Fukuoka,Japan,OUT,1,no,no,KUL,FUK,yes
+KUL,HAN,Kuala Lumpur,Hanoi,SE Asia/Oceania,OUT,1,no,no,KUL,HAN,yes
+KUL,HKG,Kuala Lumpur,Hong Kong,East Asia,OUT,1,no,no,KUL,HKG,yes
+KUL,HKT,Kuala Lumpur,Phuket,SE Asia/Oceania,OUT,1,no,no,KUL,HKT,yes
+KUL,IST,Kuala Lumpur,Istanbul,Europe extras,OUT,1,yes,yes,KUL,IST SAW,yes
+KUL,JKT,Kuala Lumpur,Jakarta (for Bandung),SE Asia/Oceania,OUT,1,no,no,KUL,CGK HLP JKT,yes
+KUL,KMG,Kuala Lumpur,Kunming (Yunnan),China,OUT,1,no,no,KUL,KMG,yes
+KUL,KWL,Kuala Lumpur,Guilin,China,OUT,1,no,no,KUL,KWL,yes
+KUL,LON,Kuala Lumpur,London,UK,OUT,1,yes,no,KUL,LCY LGW LHR LON LTN STN,yes
+KUL,MEL,Kuala Lumpur,Melbourne,SE Asia/Oceania,OUT,1,yes,no,KUL,MEL,yes
+KUL,MLE,Kuala Lumpur,Maldives (Male),Indian Ocean,OUT,1,no,no,KUL,MLE,yes
+KUL,OSA,Kuala Lumpur,Osaka,Japan,OUT,1,no,no,KUL,ITM KIX OSA,yes
+KUL,PAR,Kuala Lumpur,Paris,Europe extras,OUT,1,yes,no,KUL,CDG ORY PAR,yes
+KUL,PER,Kuala Lumpur,Perth,SE Asia/Oceania,OUT,1,no,no,KUL,PER,yes
+KUL,SEL,Kuala Lumpur,Seoul,South Korea,OUT,1,no,no,KUL,GMP ICN SEL,yes
+KUL,SGN,Kuala Lumpur,Ho Chi Minh City,SE Asia/Oceania,OUT,1,no,no,KUL,SGN,yes
+KUL,SHA,Kuala Lumpur,Shanghai,East Asia,OUT,1,no,no,KUL,PVG SHA,yes
+KUL,SIA,Kuala Lumpur,Xi'an,China,OUT,1,no,no,KUL,SIA XIY,yes
+KUL,SPK,Kuala Lumpur,Sapporo,Japan,OUT,1,no,no,KUL,CTS SPK,yes
+KUL,SYD,Kuala Lumpur,Sydney,SE Asia/Oceania,OUT,1,yes,no,KUL,SYD,yes
+KUL,TPE,Kuala Lumpur,Taipei,East Asia,OUT,1,no,no,KUL,TPE,yes
+KUL,TYO,Kuala Lumpur,Tokyo,Japan,OUT,1,no,no,KUL,HND NRT TYO,yes
+SIN,BJS,Singapore,Beijing,China,OUT,1,no,no,SIN,BJS PEK PKX,yes
+SIN,BKK,Singapore,Bangkok,SE Asia/Oceania,OUT,1,no,no,SIN,BKK DMK,yes
+SIN,CJU,Singapore,Jeju,South Korea,OUT,1,no,no,SIN,CJU,yes
+SIN,CKG,Singapore,Chongqing,China,OUT,1,no,no,SIN,CKG,yes
+SIN,CNX,Singapore,Chiang Mai,SE Asia/Oceania,OUT,1,no,no,SIN,CNX,yes
+SIN,CTU,Singapore,Chengdu,China,OUT,1,no,no,SIN,CTU TFU,yes
+SIN,DAD,Singapore,Da Nang,SE Asia/Oceania,OUT,1,no,no,SIN,DAD,yes
+SIN,DPS,Singapore,Bali,SE Asia/Oceania,OUT,1,no,no,SIN,DPS,yes
+SIN,DXB,Singapore,Dubai,UAE,OUT,1,yes,no,SIN,DXB,yes
+SIN,FUK,Singapore,Fukuoka,Japan,OUT,1,no,no,SIN,FUK,yes
+SIN,HAN,Singapore,Hanoi,SE Asia/Oceania,OUT,1,no,no,SIN,HAN,yes
+SIN,HKG,Singapore,Hong Kong,East Asia,OUT,1,no,no,SIN,HKG,yes
+SIN,HKT,Singapore,Phuket,SE Asia/Oceania,OUT,1,no,no,SIN,HKT,yes
+SIN,IST,Singapore,Istanbul,Europe extras,OUT,1,yes,yes,SIN,IST SAW,yes
+SIN,JKT,Singapore,Jakarta (for Bandung),SE Asia/Oceania,OUT,1,no,no,SIN,CGK HLP JKT,yes
+SIN,KMG,Singapore,Kunming (Yunnan),China,OUT,1,no,no,SIN,KMG,yes
+SIN,LJG,Singapore,Lijiang (Yunnan),China,OUT,1,no,no,SIN,LJG,yes
+SIN,LON,Singapore,London,UK,OUT,1,yes,no,SIN,LCY LGW LHR LON LTN STN,yes
+SIN,MEL,Singapore,Melbourne,SE Asia/Oceania,OUT,1,yes,no,SIN,MEL,yes
+SIN,MLE,Singapore,Maldives (Male),Indian Ocean,OUT,1,no,no,SIN,MLE,yes
+SIN,OSA,Singapore,Osaka,Japan,OUT,1,no,no,SIN,ITM KIX OSA,yes
+SIN,PAR,Singapore,Paris,Europe extras,OUT,1,yes,no,SIN,CDG ORY PAR,yes
+SIN,PER,Singapore,Perth,SE Asia/Oceania,OUT,1,no,no,SIN,PER,yes
+SIN,ROM,Singapore,Rome,Italy,OUT,1,yes,yes,SIN,CIA FCO ROM,yes
+SIN,SEL,Singapore,Seoul,South Korea,OUT,1,no,no,SIN,GMP ICN SEL,yes
+SIN,SGN,Singapore,Ho Chi Minh City,SE Asia/Oceania,OUT,1,no,no,SIN,SGN,yes
+SIN,SHA,Singapore,Shanghai,East Asia,OUT,1,no,no,SIN,PVG SHA,yes
+SIN,SIA,Singapore,Xi'an,China,OUT,1,no,no,SIN,SIA XIY,yes
+SIN,SPK,Singapore,Sapporo,Japan,OUT,1,no,no,SIN,CTS SPK,yes
+SIN,SYD,Singapore,Sydney,SE Asia/Oceania,OUT,1,yes,no,SIN,SYD,yes
+SIN,TPE,Singapore,Taipei,East Asia,OUT,1,no,no,SIN,TPE,yes
+SIN,TYO,Singapore,Tokyo,Japan,OUT,1,no,no,SIN,HND NRT TYO,yes
+SIN,ZRH,Singapore,Zurich,Europe extras,OUT,1,yes,no,SIN,ZRH,yes
+BJS,BKI,Beijing,Kota Kinabalu,China,BACK,1,no,no,BJS PEK PKX,BKI,yes
+BJS,BWN,Beijing,Brunei (BWN),China,BACK,1,no,no,BJS PEK PKX,BWN,yes
+BJS,KUL,Beijing,Kuala Lumpur,China,BACK,1,no,no,BJS PEK PKX,KUL,yes
+BJS,SIN,Beijing,Singapore,China,BACK,1,no,no,BJS PEK PKX,SIN,yes
+BKK,BWN,Bangkok,Brunei (BWN),SE Asia/Oceania,BACK,1,no,no,BKK DMK,BWN,yes
+BKK,KUL,Bangkok,Kuala Lumpur,SE Asia/Oceania,BACK,1,no,no,BKK DMK,KUL,yes
+BKK,SIN,Bangkok,Singapore,SE Asia/Oceania,BACK,1,no,no,BKK DMK,SIN,yes
+CJU,SIN,Jeju,Singapore,South Korea,BACK,1,no,no,CJU,SIN,yes
+CKG,BKI,Chongqing,Kota Kinabalu,China,BACK,1,no,no,CKG,BKI,yes
+CKG,KUL,Chongqing,Kuala Lumpur,China,BACK,1,no,no,CKG,KUL,yes
+CKG,SIN,Chongqing,Singapore,China,BACK,1,no,no,CKG,SIN,yes
+CNX,KUL,Chiang Mai,Kuala Lumpur,SE Asia/Oceania,BACK,1,no,no,CNX,KUL,yes
+CNX,SIN,Chiang Mai,Singapore,SE Asia/Oceania,BACK,1,no,no,CNX,SIN,yes
+CTU,KUL,Chengdu,Kuala Lumpur,China,BACK,1,no,no,CTU TFU,KUL,yes
+CTU,SIN,Chengdu,Singapore,China,BACK,1,no,no,CTU TFU,SIN,yes
+DAD,KUL,Da Nang,Kuala Lumpur,SE Asia/Oceania,BACK,1,no,no,DAD,KUL,yes
+DAD,SIN,Da Nang,Singapore,SE Asia/Oceania,BACK,1,no,no,DAD,SIN,yes
+DPS,KUL,Bali,Kuala Lumpur,SE Asia/Oceania,BACK,1,no,no,DPS,KUL,yes
+DPS,SIN,Bali,Singapore,SE Asia/Oceania,BACK,1,no,no,DPS,SIN,yes
+DXB,BWN,Dubai,Brunei (BWN),UAE,BACK,1,yes,no,DXB,BWN,yes
+DXB,KUL,Dubai,Kuala Lumpur,UAE,BACK,1,yes,no,DXB,KUL,yes
+DXB,SIN,Dubai,Singapore,UAE,BACK,1,yes,no,DXB,SIN,yes
+FUK,KUL,Fukuoka,Kuala Lumpur,Japan,BACK,1,no,no,FUK,KUL,yes
+FUK,SIN,Fukuoka,Singapore,Japan,BACK,1,no,no,FUK,SIN,yes
+HAN,KUL,Hanoi,Kuala Lumpur,SE Asia/Oceania,BACK,1,no,no,HAN,KUL,yes
+HAN,SIN,Hanoi,Singapore,SE Asia/Oceania,BACK,1,no,no,HAN,SIN,yes
+HKG,BKI,Hong Kong,Kota Kinabalu,East Asia,BACK,1,no,no,HKG,BKI,yes
+HKG,BWN,Hong Kong,Brunei (BWN),East Asia,BACK,1,no,no,HKG,BWN,yes
+HKG,KUL,Hong Kong,Kuala Lumpur,East Asia,BACK,1,no,no,HKG,KUL,yes
+HKG,SIN,Hong Kong,Singapore,East Asia,BACK,1,no,no,HKG,SIN,yes
+HKT,KUL,Phuket,Kuala Lumpur,SE Asia/Oceania,BACK,1,no,no,HKT,KUL,yes
+HKT,SIN,Phuket,Singapore,SE Asia/Oceania,BACK,1,no,no,HKT,SIN,yes
+IST,KUL,Istanbul,Kuala Lumpur,Europe extras,BACK,1,yes,no,IST SAW,KUL,yes
+IST,SIN,Istanbul,Singapore,Europe extras,BACK,1,yes,no,IST SAW,SIN,yes
+JKT,BKI,Jakarta (for Bandung),Kota Kinabalu,SE Asia/Oceania,BACK,1,no,no,CGK HLP JKT,BKI,yes
+JKT,BWN,Jakarta (for Bandung),Brunei (BWN),SE Asia/Oceania,BACK,1,no,no,CGK HLP JKT,BWN,yes
+JKT,KUL,Jakarta (for Bandung),Kuala Lumpur,SE Asia/Oceania,BACK,1,no,no,CGK HLP JKT,KUL,yes
+JKT,SIN,Jakarta (for Bandung),Singapore,SE Asia/Oceania,BACK,1,no,no,CGK HLP JKT,SIN,yes
+KMG,KUL,Kunming (Yunnan),Kuala Lumpur,China,BACK,1,no,no,KMG,KUL,yes
+KMG,SIN,Kunming (Yunnan),Singapore,China,BACK,1,no,no,KMG,SIN,yes
+KWL,KUL,Guilin,Kuala Lumpur,China,BACK,1,no,no,KWL,KUL,yes
+LJG,SIN,Lijiang (Yunnan),Singapore,China,BACK,1,no,no,LJG,SIN,yes
+LON,BWN,London,Brunei (BWN),UK,BACK,1,yes,no,LCY LGW LHR LON LTN STN,BWN,yes
+LON,KUL,London,Kuala Lumpur,UK,BACK,1,yes,no,LCY LGW LHR LON LTN STN,KUL,yes
+LON,SIN,London,Singapore,UK,BACK,1,yes,no,LCY LGW LHR LON LTN STN,SIN,yes
+MEL,BWN,Melbourne,Brunei (BWN),SE Asia/Oceania,BACK,1,yes,no,MEL,BWN,yes
+MEL,KUL,Melbourne,Kuala Lumpur,SE Asia/Oceania,BACK,1,yes,no,MEL,KUL,yes
+MEL,SIN,Melbourne,Singapore,SE Asia/Oceania,BACK,1,yes,no,MEL,SIN,yes
+MLE,KUL,Maldives (Male),Kuala Lumpur,Indian Ocean,BACK,1,no,no,MLE,KUL,yes
+MLE,SIN,Maldives (Male),Singapore,Indian Ocean,BACK,1,no,no,MLE,SIN,yes
+OSA,KUL,Osaka,Kuala Lumpur,Japan,BACK,1,no,no,ITM KIX OSA,KUL,yes
+OSA,SIN,Osaka,Singapore,Japan,BACK,1,no,no,ITM KIX OSA,SIN,yes
+PAR,KUL,Paris,Kuala Lumpur,Europe extras,BACK,1,yes,no,CDG ORY PAR,KUL,yes
+PAR,SIN,Paris,Singapore,Europe extras,BACK,1,yes,no,CDG ORY PAR,SIN,yes
+PER,KUL,Perth,Kuala Lumpur,SE Asia/Oceania,BACK,1,no,no,PER,KUL,yes
+PER,SIN,Perth,Singapore,SE Asia/Oceania,BACK,1,no,no,PER,SIN,yes
+ROM,SIN,Rome,Singapore,Italy,BACK,1,yes,no,CIA FCO ROM,SIN,yes
+SEL,BKI,Seoul,Kota Kinabalu,South Korea,BACK,1,no,no,GMP ICN SEL,BKI,yes
+SEL,BWN,Seoul,Brunei (BWN),South Korea,BACK,1,no,no,GMP ICN SEL,BWN,yes
+SEL,KUL,Seoul,Kuala Lumpur,South Korea,BACK,1,no,no,GMP ICN SEL,KUL,yes
+SEL,SIN,Seoul,Singapore,South Korea,BACK,1,no,no,GMP ICN SEL,SIN,yes
+SGN,BKI,Ho Chi Minh City,Kota Kinabalu,SE Asia/Oceania,BACK,1,no,no,SGN,BKI,yes
+SGN,BWN,Ho Chi Minh City,Brunei (BWN),SE Asia/Oceania,BACK,1,no,no,SGN,BWN,yes
+SGN,KUL,Ho Chi Minh City,Kuala Lumpur,SE Asia/Oceania,BACK,1,no,no,SGN,KUL,yes
+SGN,SIN,Ho Chi Minh City,Singapore,SE Asia/Oceania,BACK,1,no,no,SGN,SIN,yes
+SHA,BKI,Shanghai,Kota Kinabalu,East Asia,BACK,1,no,no,PVG SHA,BKI,yes
+SHA,KUL,Shanghai,Kuala Lumpur,East Asia,BACK,1,no,no,PVG SHA,KUL,yes
+SHA,SIN,Shanghai,Singapore,East Asia,BACK,1,no,no,PVG SHA,SIN,yes
+SIA,KUL,Xi'an,Kuala Lumpur,China,BACK,1,no,no,SIA XIY,KUL,yes
+SIA,SIN,Xi'an,Singapore,China,BACK,1,no,no,SIA XIY,SIN,yes
+SPK,KUL,Sapporo,Kuala Lumpur,Japan,BACK,1,no,no,CTS SPK,KUL,yes
+SPK,SIN,Sapporo,Singapore,Japan,BACK,1,no,no,CTS SPK,SIN,yes
+SYD,KUL,Sydney,Kuala Lumpur,SE Asia/Oceania,BACK,1,yes,no,SYD,KUL,yes
+SYD,SIN,Sydney,Singapore,SE Asia/Oceania,BACK,1,yes,no,SYD,SIN,yes
+TPE,BKI,Taipei,Kota Kinabalu,East Asia,BACK,1,no,no,TPE,BKI,yes
+TPE,BWN,Taipei,Brunei (BWN),East Asia,BACK,1,no,no,TPE,BWN,yes
+TPE,KUL,Taipei,Kuala Lumpur,East Asia,BACK,1,no,no,TPE,KUL,yes
+TPE,SIN,Taipei,Singapore,East Asia,BACK,1,no,no,TPE,SIN,yes
+TYO,BWN,Tokyo,Brunei (BWN),Japan,BACK,1,no,no,HND NRT TYO,BWN,yes
+TYO,KUL,Tokyo,Kuala Lumpur,Japan,BACK,1,no,no,HND NRT TYO,KUL,yes
+TYO,SIN,Tokyo,Singapore,Japan,BACK,1,no,no,HND NRT TYO,SIN,yes
+ZRH,SIN,Zurich,Singapore,Europe extras,BACK,1,yes,no,ZRH,SIN,yes
+BKI,BWN,Kota Kinabalu,Brunei (BWN),Hub,FEED,1,no,no,BKI,BWN,yes
+BKI,KUL,Kota Kinabalu,Kuala Lumpur,Hub,FEED,1,no,no,BKI,KUL,yes
+BKI,SIN,Kota Kinabalu,Singapore,Hub,FEED,1,no,no,BKI,SIN,yes
+BWN,BKI,Brunei (BWN),Kota Kinabalu,Hub,FEED,1,no,no,BWN,BKI,yes
+BWN,KUL,Brunei (BWN),Kuala Lumpur,Hub,FEED,1,no,no,BWN,KUL,yes
+BWN,SIN,Brunei (BWN),Singapore,Hub,FEED,1,no,no,BWN,SIN,yes
+KUL,BKI,Kuala Lumpur,Kota Kinabalu,Hub,FEED,1,no,no,KUL,BKI,yes
+KUL,BWN,Kuala Lumpur,Brunei (BWN),Hub,FEED,1,no,no,KUL,BWN,yes
+KUL,MYY,Kuala Lumpur,Miri (MYY),Hub,FEED,1,no,no,KUL,MYY,yes
+MYY,KUL,Miri (MYY),Kuala Lumpur,Hub,FEED,1,no,no,MYY,KUL,yes
+MYY,SIN,Miri (MYY),Singapore,Hub,FEED,1,no,no,MYY,SIN,yes
+SIN,BKI,Singapore,Kota Kinabalu,Hub,FEED,1,no,no,SIN,BKI,yes
+SIN,BWN,Singapore,Brunei (BWN),Hub,FEED,1,no,no,SIN,BWN,yes
+SIN,MYY,Singapore,Miri (MYY),Hub,FEED,1,no,no,SIN,MYY,yes
+BEG,DXB,Belgrade,Dubai,UAE,GATE,2,no,no,BEG,DXB,yes
+BEG,IST,Belgrade,Istanbul,Europe extras,GATE,2,no,no,BEG,IST SAW,yes
+BEG,LON,Belgrade,London,UK,GATE,2,no,no,BEG,LCY LGW LHR LON LTN STN,yes
+BEG,PAR,Belgrade,Paris,Europe extras,GATE,2,no,no,BEG,CDG ORY PAR,yes
+CTA,DXB,Catania (Sicily),Dubai,UAE,GATE,2,no,no,CTA,DXB,yes
+CTA,IST,Catania (Sicily),Istanbul,Europe extras,GATE,2,no,no,CTA,IST SAW,yes
+CTA,LON,Catania (Sicily),London,UK,GATE,2,no,no,CTA,LCY LGW LHR LON LTN STN,yes
+CTA,PAR,Catania (Sicily),Paris,Europe extras,GATE,2,no,no,CTA,CDG ORY PAR,yes
+CTA,ROM,Catania (Sicily),Rome,Italy,GATE,2,no,no,CTA,CIA FCO ROM,yes
+DXB,BEG,Dubai,Belgrade,Balkans,GATE,2,no,no,DXB,BEG,yes
+DXB,CTA,Dubai,Catania (Sicily),Italy,GATE,2,no,no,DXB,CTA,yes
+DXB,OSL,Dubai,Oslo,Norway,GATE,2,no,no,DXB,OSL,yes
+DXB,SJJ,Dubai,Sarajevo,Balkans,GATE,2,no,no,DXB,SJJ,yes
+DXB,TIA,Dubai,Tirana,Balkans,GATE,2,no,no,DXB,TIA,yes
+DXB,VCE,Dubai,Venice,Italy,GATE,2,no,no,DXB,TSF VCE,yes
+DXB,ZAG,Dubai,Zagreb,Balkans,GATE,2,no,no,DXB,ZAG,yes
+IST,BEG,Istanbul,Belgrade,Balkans,GATE,2,no,no,IST SAW,BEG,yes
+IST,CTA,Istanbul,Catania (Sicily),Italy,GATE,2,no,no,IST SAW,CTA,yes
+IST,OSL,Istanbul,Oslo,Norway,GATE,2,no,no,IST SAW,OSL,yes
+IST,PMO,Istanbul,Palermo (Sicily),Italy,GATE,2,no,no,IST SAW,PMO,yes
+IST,SJJ,Istanbul,Sarajevo,Balkans,GATE,2,no,no,IST SAW,SJJ,yes
+IST,TIA,Istanbul,Tirana,Balkans,GATE,2,no,no,IST SAW,TIA,yes
+IST,VCE,Istanbul,Venice,Italy,GATE,2,no,no,IST SAW,TSF VCE,yes
+IST,ZAG,Istanbul,Zagreb,Balkans,GATE,2,no,no,IST SAW,ZAG,yes
+LON,BEG,London,Belgrade,Balkans,GATE,2,no,no,LCY LGW LHR LON LTN STN,BEG,yes
+LON,CTA,London,Catania (Sicily),Italy,GATE,2,no,no,LCY LGW LHR LON LTN STN,CTA,yes
+LON,OSL,London,Oslo,Norway,GATE,2,no,no,LCY LGW LHR LON LTN STN,OSL,yes
+LON,PMO,London,Palermo (Sicily),Italy,GATE,2,no,no,LCY LGW LHR LON LTN STN,PMO,yes
+LON,SJJ,London,Sarajevo,Balkans,GATE,2,no,no,LCY LGW LHR LON LTN STN,SJJ,yes
+LON,TIA,London,Tirana,Balkans,GATE,2,no,no,LCY LGW LHR LON LTN STN,TIA,yes
+LON,VCE,London,Venice,Italy,GATE,2,no,no,LCY LGW LHR LON LTN STN,TSF VCE,yes
+LON,ZAG,London,Zagreb,Balkans,GATE,2,no,no,LCY LGW LHR LON LTN STN,ZAG,yes
+OSL,DXB,Oslo,Dubai,UAE,GATE,2,no,no,OSL,DXB,yes
+OSL,IST,Oslo,Istanbul,Europe extras,GATE,2,no,no,OSL,IST SAW,yes
+OSL,LON,Oslo,London,UK,GATE,2,no,no,OSL,LCY LGW LHR LON LTN STN,yes
+OSL,PAR,Oslo,Paris,Europe extras,GATE,2,no,no,OSL,CDG ORY PAR,yes
+PAR,BEG,Paris,Belgrade,Balkans,GATE,2,no,no,CDG ORY PAR,BEG,yes
+PAR,CTA,Paris,Catania (Sicily),Italy,GATE,2,no,no,CDG ORY PAR,CTA,yes
+PAR,OSL,Paris,Oslo,Norway,GATE,2,no,no,CDG ORY PAR,OSL,yes
+PAR,PMO,Paris,Palermo (Sicily),Italy,GATE,2,no,no,CDG ORY PAR,PMO,yes
+PAR,TIA,Paris,Tirana,Balkans,GATE,2,no,no,CDG ORY PAR,TIA,yes
+PAR,VCE,Paris,Venice,Italy,GATE,2,no,no,CDG ORY PAR,TSF VCE,yes
+PAR,ZAG,Paris,Zagreb,Balkans,GATE,2,no,no,CDG ORY PAR,ZAG,yes
+PMO,IST,Palermo (Sicily),Istanbul,Europe extras,GATE,2,no,no,PMO,IST SAW,yes
+PMO,LON,Palermo (Sicily),London,UK,GATE,2,no,no,PMO,LCY LGW LHR LON LTN STN,yes
+PMO,PAR,Palermo (Sicily),Paris,Europe extras,GATE,2,no,no,PMO,CDG ORY PAR,yes
+PMO,ROM,Palermo (Sicily),Rome,Italy,GATE,2,no,no,PMO,CIA FCO ROM,yes
+ROM,CTA,Rome,Catania (Sicily),Italy,GATE,2,no,no,CIA FCO ROM,CTA,yes
+ROM,PMO,Rome,Palermo (Sicily),Italy,GATE,2,no,no,CIA FCO ROM,PMO,yes
+ROM,VCE,Rome,Venice,Italy,GATE,2,no,no,CIA FCO ROM,TSF VCE,yes
+SJJ,DXB,Sarajevo,Dubai,UAE,GATE,2,no,no,SJJ,DXB,yes
+SJJ,IST,Sarajevo,Istanbul,Europe extras,GATE,2,no,no,SJJ,IST SAW,yes
+SJJ,LON,Sarajevo,London,UK,GATE,2,no,no,SJJ,LCY LGW LHR LON LTN STN,yes
+TIA,DXB,Tirana,Dubai,UAE,GATE,2,no,no,TIA,DXB,yes
+TIA,IST,Tirana,Istanbul,Europe extras,GATE,2,no,no,TIA,IST SAW,yes
+TIA,LON,Tirana,London,UK,GATE,2,no,no,TIA,LCY LGW LHR LON LTN STN,yes
+TIA,PAR,Tirana,Paris,Europe extras,GATE,2,no,no,TIA,CDG ORY PAR,yes
+VCE,DXB,Venice,Dubai,UAE,GATE,2,no,no,TSF VCE,DXB,yes
+VCE,IST,Venice,Istanbul,Europe extras,GATE,2,no,no,TSF VCE,IST SAW,yes
+VCE,LON,Venice,London,UK,GATE,2,no,no,TSF VCE,LCY LGW LHR LON LTN STN,yes
+VCE,PAR,Venice,Paris,Europe extras,GATE,2,no,no,TSF VCE,CDG ORY PAR,yes
+VCE,ROM,Venice,Rome,Italy,GATE,2,no,no,TSF VCE,CIA FCO ROM,yes
+ZAG,DXB,Zagreb,Dubai,UAE,GATE,2,no,no,ZAG,DXB,yes
+ZAG,IST,Zagreb,Istanbul,Europe extras,GATE,2,no,no,ZAG,IST SAW,yes
+ZAG,LON,Zagreb,London,UK,GATE,2,no,no,ZAG,LCY LGW LHR LON LTN STN,yes
+ZAG,PAR,Zagreb,Paris,Europe extras,GATE,2,no,no,ZAG,CDG ORY PAR,yes
+BEG,OSL,Belgrade,Oslo,Norway,HOP,8,no,no,BEG,OSL,yes
+BEG,ROM,Belgrade,Rome,Italy,HOP,8,no,no,BEG,CIA FCO ROM,yes
+BEG,TIA,Belgrade,Tirana,Balkans,HOP,8,no,no,BEG,TIA,yes
+BEG,ZAG,Belgrade,Zagreb,Balkans,HOP,8,no,no,BEG,ZAG,yes
+BEG,ZRH,Belgrade,Zurich,Europe extras,HOP,8,no,no,BEG,ZRH,yes
+BJS,CJU,Beijing,Jeju,South Korea,HOP,8,no,no,BJS PEK PKX,CJU,yes
+BJS,CKG,Beijing,Chongqing,China,HOP,8,no,no,BJS PEK PKX,CKG,yes
+BJS,CTU,Beijing,Chengdu,China,HOP,8,no,no,BJS PEK PKX,CTU TFU,yes
+BJS,HKG,Beijing,Hong Kong,East Asia,HOP,8,no,no,BJS PEK PKX,HKG,yes
+BJS,KMG,Beijing,Kunming (Yunnan),China,HOP,8,no,no,BJS PEK PKX,KMG,yes
+BJS,KWL,Beijing,Guilin,China,HOP,8,no,no,BJS PEK PKX,KWL,yes
+BJS,LJG,Beijing,Lijiang (Yunnan),China,HOP,8,no,no,BJS PEK PKX,LJG,yes
+BJS,OSA,Beijing,Osaka,Japan,HOP,8,no,no,BJS PEK PKX,ITM KIX OSA,yes
+BJS,SEL,Beijing,Seoul,South Korea,HOP,8,no,no,BJS PEK PKX,GMP ICN SEL,yes
+BJS,SHA,Beijing,Shanghai,East Asia,HOP,8,no,no,BJS PEK PKX,PVG SHA,yes
+BJS,SIA,Beijing,Xi'an,China,HOP,8,no,no,BJS PEK PKX,SIA XIY,yes
+BJS,TPE,Beijing,Taipei,East Asia,HOP,8,no,no,BJS PEK PKX,TPE,yes
+BJS,TYO,Beijing,Tokyo,Japan,HOP,8,no,no,BJS PEK PKX,HND NRT TYO,yes
+BKK,CNX,Bangkok,Chiang Mai,SE Asia/Oceania,HOP,8,no,no,BKK DMK,CNX,yes
+BKK,DAD,Bangkok,Da Nang,SE Asia/Oceania,HOP,8,no,no,BKK DMK,DAD,yes
+BKK,DPS,Bangkok,Bali,SE Asia/Oceania,HOP,8,no,no,BKK DMK,DPS,yes
+BKK,HAN,Bangkok,Hanoi,SE Asia/Oceania,HOP,8,no,no,BKK DMK,HAN,yes
+BKK,HKT,Bangkok,Phuket,SE Asia/Oceania,HOP,8,no,no,BKK DMK,HKT,yes
+BKK,JKT,Bangkok,Jakarta (for Bandung),SE Asia/Oceania,HOP,8,no,no,BKK DMK,CGK HLP JKT,yes
+BKK,SGN,Bangkok,Ho Chi Minh City,SE Asia/Oceania,HOP,8,no,no,BKK DMK,SGN,yes
+CJU,BJS,Jeju,Beijing,China,HOP,8,no,no,CJU,BJS PEK PKX,yes
+CJU,HKG,Jeju,Hong Kong,East Asia,HOP,8,no,no,CJU,HKG,yes
+CJU,OSA,Jeju,Osaka,Japan,HOP,8,no,no,CJU,ITM KIX OSA,yes
+CJU,SEL,Jeju,Seoul,South Korea,HOP,8,no,no,CJU,GMP ICN SEL,yes
+CJU,SHA,Jeju,Shanghai,East Asia,HOP,8,no,no,CJU,PVG SHA,yes
+CJU,TPE,Jeju,Taipei,East Asia,HOP,8,no,no,CJU,TPE,yes
+CJU,TYO,Jeju,Tokyo,Japan,HOP,8,no,no,CJU,HND NRT TYO,yes
+CKG,BJS,Chongqing,Beijing,China,HOP,8,no,no,CKG,BJS PEK PKX,yes
+CKG,HKG,Chongqing,Hong Kong,East Asia,HOP,8,no,no,CKG,HKG,yes
+CKG,KMG,Chongqing,Kunming (Yunnan),China,HOP,8,no,no,CKG,KMG,yes
+CKG,KWL,Chongqing,Guilin,China,HOP,8,no,no,CKG,KWL,yes
+CKG,LJG,Chongqing,Lijiang (Yunnan),China,HOP,8,no,no,CKG,LJG,yes
+CKG,OSA,Chongqing,Osaka,Japan,HOP,8,no,no,CKG,ITM KIX OSA,yes
+CKG,SEL,Chongqing,Seoul,South Korea,HOP,8,no,no,CKG,GMP ICN SEL,yes
+CKG,SHA,Chongqing,Shanghai,East Asia,HOP,8,no,no,CKG,PVG SHA,yes
+CKG,SIA,Chongqing,Xi'an,China,HOP,8,no,no,CKG,SIA XIY,yes
+CKG,TPE,Chongqing,Taipei,East Asia,HOP,8,no,no,CKG,TPE,yes
+CNX,BKK,Chiang Mai,Bangkok,SE Asia/Oceania,HOP,8,no,no,CNX,BKK DMK,yes
+CNX,HKT,Chiang Mai,Phuket,SE Asia/Oceania,HOP,8,no,no,CNX,HKT,yes
+CTA,VCE,Catania (Sicily),Venice,Italy,HOP,8,no,no,CTA,TSF VCE,yes
+CTU,BJS,Chengdu,Beijing,China,HOP,8,no,no,CTU TFU,BJS PEK PKX,yes
+CTU,HKG,Chengdu,Hong Kong,East Asia,HOP,8,no,no,CTU TFU,HKG,yes
+CTU,KMG,Chengdu,Kunming (Yunnan),China,HOP,8,no,no,CTU TFU,KMG,yes
+CTU,KWL,Chengdu,Guilin,China,HOP,8,no,no,CTU TFU,KWL,yes
+CTU,LJG,Chengdu,Lijiang (Yunnan),China,HOP,8,no,no,CTU TFU,LJG,yes
+CTU,OSA,Chengdu,Osaka,Japan,HOP,8,no,no,CTU TFU,ITM KIX OSA,yes
+CTU,SEL,Chengdu,Seoul,South Korea,HOP,8,no,no,CTU TFU,GMP ICN SEL,yes
+CTU,SHA,Chengdu,Shanghai,East Asia,HOP,8,no,no,CTU TFU,PVG SHA,yes
+CTU,SIA,Chengdu,Xi'an,China,HOP,8,no,no,CTU TFU,SIA XIY,yes
+CTU,TPE,Chengdu,Taipei,East Asia,HOP,8,no,no,CTU TFU,TPE,yes
+CTU,TYO,Chengdu,Tokyo,Japan,HOP,8,no,no,CTU TFU,HND NRT TYO,yes
+DAD,BKK,Da Nang,Bangkok,SE Asia/Oceania,HOP,8,no,no,DAD,BKK DMK,yes
+DAD,HAN,Da Nang,Hanoi,SE Asia/Oceania,HOP,8,no,no,DAD,HAN,yes
+DAD,SGN,Da Nang,Ho Chi Minh City,SE Asia/Oceania,HOP,8,no,no,DAD,SGN,yes
+DPS,BKK,Bali,Bangkok,SE Asia/Oceania,HOP,8,no,no,DPS,BKK DMK,yes
+DPS,JKT,Bali,Jakarta (for Bandung),SE Asia/Oceania,HOP,8,no,no,DPS,CGK HLP JKT,yes
+DPS,SGN,Bali,Ho Chi Minh City,SE Asia/Oceania,HOP,8,no,no,DPS,SGN,yes
+DXB,IST,Dubai,Istanbul,Europe extras,HOP,8,no,no,DXB,IST SAW,yes
+DXB,LON,Dubai,London,UK,HOP,8,no,no,DXB,LCY LGW LHR LON LTN STN,yes
+DXB,MLE,Dubai,Maldives (Male),Indian Ocean,HOP,8,no,no,DXB,MLE,yes
+DXB,PAR,Dubai,Paris,Europe extras,HOP,8,no,no,DXB,CDG ORY PAR,yes
+DXB,ROM,Dubai,Rome,Italy,HOP,8,no,no,DXB,CIA FCO ROM,yes
+DXB,ZRH,Dubai,Zurich,Europe extras,HOP,8,no,no,DXB,ZRH,yes
+FUK,HKG,Fukuoka,Hong Kong,East Asia,HOP,8,no,no,FUK,HKG,yes
+FUK,OSA,Fukuoka,Osaka,Japan,HOP,8,no,no,FUK,ITM KIX OSA,yes
+FUK,SEL,Fukuoka,Seoul,South Korea,HOP,8,no,no,FUK,GMP ICN SEL,yes
+FUK,SPK,Fukuoka,Sapporo,Japan,HOP,8,no,no,FUK,CTS SPK,yes
+FUK,TPE,Fukuoka,Taipei,East Asia,HOP,8,no,no,FUK,TPE,yes
+FUK,TYO,Fukuoka,Tokyo,Japan,HOP,8,no,no,FUK,HND NRT TYO,yes
+HAN,BKK,Hanoi,Bangkok,SE Asia/Oceania,HOP,8,no,no,HAN,BKK DMK,yes
+HAN,DAD,Hanoi,Da Nang,SE Asia/Oceania,HOP,8,no,no,HAN,DAD,yes
+HAN,SGN,Hanoi,Ho Chi Minh City,SE Asia/Oceania,HOP,8,no,no,HAN,SGN,yes
+HKG,BJS,Hong Kong,Beijing,China,HOP,8,no,no,HKG,BJS PEK PKX,yes
+HKG,CJU,Hong Kong,Jeju,South Korea,HOP,8,no,no,HKG,CJU,yes
+HKG,CKG,Hong Kong,Chongqing,China,HOP,8,no,no,HKG,CKG,yes
+HKG,CTU,Hong Kong,Chengdu,China,HOP,8,no,no,HKG,CTU TFU,yes
+HKG,FUK,Hong Kong,Fukuoka,Japan,HOP,8,no,no,HKG,FUK,yes
+HKG,KMG,Hong Kong,Kunming (Yunnan),China,HOP,8,no,no,HKG,KMG,yes
+HKG,KWL,Hong Kong,Guilin,China,HOP,8,no,no,HKG,KWL,yes
+HKG,OSA,Hong Kong,Osaka,Japan,HOP,8,no,no,HKG,ITM KIX OSA,yes
+HKG,SEL,Hong Kong,Seoul,South Korea,HOP,8,no,no,HKG,GMP ICN SEL,yes
+HKG,SHA,Hong Kong,Shanghai,East Asia,HOP,8,no,no,HKG,PVG SHA,yes
+HKG,SIA,Hong Kong,Xi'an,China,HOP,8,no,no,HKG,SIA XIY,yes
+HKG,SPK,Hong Kong,Sapporo,Japan,HOP,8,no,no,HKG,CTS SPK,yes
+HKG,TPE,Hong Kong,Taipei,East Asia,HOP,8,no,no,HKG,TPE,yes
+HKG,TYO,Hong Kong,Tokyo,Japan,HOP,8,no,no,HKG,HND NRT TYO,yes
+HKT,BKK,Phuket,Bangkok,SE Asia/Oceania,HOP,8,no,no,HKT,BKK DMK,yes
+HKT,CNX,Phuket,Chiang Mai,SE Asia/Oceania,HOP,8,no,no,HKT,CNX,yes
+IST,DXB,Istanbul,Dubai,UAE,HOP,8,no,no,IST SAW,DXB,yes
+IST,LON,Istanbul,London,UK,HOP,8,no,no,IST SAW,LCY LGW LHR LON LTN STN,yes
+IST,MLE,Istanbul,Maldives (Male),Indian Ocean,HOP,8,no,no,IST SAW,MLE,yes
+IST,PAR,Istanbul,Paris,Europe extras,HOP,8,no,no,IST SAW,CDG ORY PAR,yes
+IST,ROM,Istanbul,Rome,Italy,HOP,8,no,no,IST SAW,CIA FCO ROM,yes
+IST,ZRH,Istanbul,Zurich,Europe extras,HOP,8,no,no,IST SAW,ZRH,yes
+JKT,BKK,Jakarta (for Bandung),Bangkok,SE Asia/Oceania,HOP,8,no,no,CGK HLP JKT,BKK DMK,yes
+JKT,DPS,Jakarta (for Bandung),Bali,SE Asia/Oceania,HOP,8,no,no,CGK HLP JKT,DPS,yes
+JKT,MEL,Jakarta (for Bandung),Melbourne,SE Asia/Oceania,HOP,8,no,no,CGK HLP JKT,MEL,yes
+JKT,SGN,Jakarta (for Bandung),Ho Chi Minh City,SE Asia/Oceania,HOP,8,no,no,CGK HLP JKT,SGN,yes
+JKT,SYD,Jakarta (for Bandung),Sydney,SE Asia/Oceania,HOP,8,no,no,CGK HLP JKT,SYD,yes
+KMG,BJS,Kunming (Yunnan),Beijing,China,HOP,8,no,no,KMG,BJS PEK PKX,yes
+KMG,CKG,Kunming (Yunnan),Chongqing,China,HOP,8,no,no,KMG,CKG,yes
+KMG,CTU,Kunming (Yunnan),Chengdu,China,HOP,8,no,no,KMG,CTU TFU,yes
+KMG,HKG,Kunming (Yunnan),Hong Kong,East Asia,HOP,8,no,no,KMG,HKG,yes
+KMG,KWL,Kunming (Yunnan),Guilin,China,HOP,8,no,no,KMG,KWL,yes
+KMG,LJG,Kunming (Yunnan),Lijiang (Yunnan),China,HOP,8,no,no,KMG,LJG,yes
+KMG,SEL,Kunming (Yunnan),Seoul,South Korea,HOP,8,no,no,KMG,GMP ICN SEL,yes
+KMG,SHA,Kunming (Yunnan),Shanghai,East Asia,HOP,8,no,no,KMG,PVG SHA,yes
+KMG,SIA,Kunming (Yunnan),Xi'an,China,HOP,8,no,no,KMG,SIA XIY,yes
+KMG,TPE,Kunming (Yunnan),Taipei,East Asia,HOP,8,no,no,KMG,TPE,yes
+KWL,BJS,Guilin,Beijing,China,HOP,8,no,no,KWL,BJS PEK PKX,yes
+KWL,CKG,Guilin,Chongqing,China,HOP,8,no,no,KWL,CKG,yes
+KWL,CTU,Guilin,Chengdu,China,HOP,8,no,no,KWL,CTU TFU,yes
+KWL,HKG,Guilin,Hong Kong,East Asia,HOP,8,no,no,KWL,HKG,yes
+KWL,KMG,Guilin,Kunming (Yunnan),China,HOP,8,no,no,KWL,KMG,yes
+KWL,LJG,Guilin,Lijiang (Yunnan),China,HOP,8,no,no,KWL,LJG,yes
+KWL,SHA,Guilin,Shanghai,East Asia,HOP,8,no,no,KWL,PVG SHA,yes
+KWL,SIA,Guilin,Xi'an,China,HOP,8,no,no,KWL,SIA XIY,yes
+LJG,BJS,Lijiang (Yunnan),Beijing,China,HOP,8,no,no,LJG,BJS PEK PKX,yes
+LJG,CKG,Lijiang (Yunnan),Chongqing,China,HOP,8,no,no,LJG,CKG,yes
+LJG,CTU,Lijiang (Yunnan),Chengdu,China,HOP,8,no,no,LJG,CTU TFU,yes
+LJG,KMG,Lijiang (Yunnan),Kunming (Yunnan),China,HOP,8,no,no,LJG,KMG,yes
+LJG,KWL,Lijiang (Yunnan),Guilin,China,HOP,8,no,no,LJG,KWL,yes
+LJG,SHA,Lijiang (Yunnan),Shanghai,East Asia,HOP,8,no,no,LJG,PVG SHA,yes
+LJG,SIA,Lijiang (Yunnan),Xi'an,China,HOP,8,no,no,LJG,SIA XIY,yes
+LON,DXB,London,Dubai,UAE,HOP,8,no,no,LCY LGW LHR LON LTN STN,DXB,yes
+LON,IST,London,Istanbul,Europe extras,HOP,8,no,no,LCY LGW LHR LON LTN STN,IST SAW,yes
+LON,MLE,London,Maldives (Male),Indian Ocean,HOP,8,no,no,LCY LGW LHR LON LTN STN,MLE,yes
+LON,PAR,London,Paris,Europe extras,HOP,8,no,no,LCY LGW LHR LON LTN STN,CDG ORY PAR,yes
+LON,ROM,London,Rome,Italy,HOP,8,no,no,LCY LGW LHR LON LTN STN,CIA FCO ROM,yes
+LON,ZRH,London,Zurich,Europe extras,HOP,8,no,no,LCY LGW LHR LON LTN STN,ZRH,yes
+MEL,JKT,Melbourne,Jakarta (for Bandung),SE Asia/Oceania,HOP,8,no,no,MEL,CGK HLP JKT,yes
+MEL,PER,Melbourne,Perth,SE Asia/Oceania,HOP,8,no,no,MEL,PER,yes
+MEL,SYD,Melbourne,Sydney,SE Asia/Oceania,HOP,8,no,no,MEL,SYD,yes
+MLE,DXB,Maldives (Male),Dubai,UAE,HOP,8,no,no,MLE,DXB,yes
+MLE,IST,Maldives (Male),Istanbul,Europe extras,HOP,8,no,no,MLE,IST SAW,yes
+MLE,LON,Maldives (Male),London,UK,HOP,8,no,no,MLE,LCY LGW LHR LON LTN STN,yes
+OSA,BJS,Osaka,Beijing,China,HOP,8,no,no,ITM KIX OSA,BJS PEK PKX,yes
+OSA,CJU,Osaka,Jeju,South Korea,HOP,8,no,no,ITM KIX OSA,CJU,yes
+OSA,CKG,Osaka,Chongqing,China,HOP,8,no,no,ITM KIX OSA,CKG,yes
+OSA,CTU,Osaka,Chengdu,China,HOP,8,no,no,ITM KIX OSA,CTU TFU,yes
+OSA,FUK,Osaka,Fukuoka,Japan,HOP,8,no,no,ITM KIX OSA,FUK,yes
+OSA,HKG,Osaka,Hong Kong,East Asia,HOP,8,no,no,ITM KIX OSA,HKG,yes
+OSA,SEL,Osaka,Seoul,South Korea,HOP,8,no,no,ITM KIX OSA,GMP ICN SEL,yes
+OSA,SHA,Osaka,Shanghai,East Asia,HOP,8,no,no,ITM KIX OSA,PVG SHA,yes
+OSA,SPK,Osaka,Sapporo,Japan,HOP,8,no,no,ITM KIX OSA,CTS SPK,yes
+OSA,TPE,Osaka,Taipei,East Asia,HOP,8,no,no,ITM KIX OSA,TPE,yes
+OSA,TYO,Osaka,Tokyo,Japan,HOP,8,no,no,ITM KIX OSA,HND NRT TYO,yes
+OSL,BEG,Oslo,Belgrade,Balkans,HOP,8,no,no,OSL,BEG,yes
+OSL,ROM,Oslo,Rome,Italy,HOP,8,no,no,OSL,CIA FCO ROM,yes
+OSL,ZAG,Oslo,Zagreb,Balkans,HOP,8,no,no,OSL,ZAG,yes
+OSL,ZRH,Oslo,Zurich,Europe extras,HOP,8,no,no,OSL,ZRH,yes
+PAR,DXB,Paris,Dubai,UAE,HOP,8,no,no,CDG ORY PAR,DXB,yes
+PAR,IST,Paris,Istanbul,Europe extras,HOP,8,no,no,CDG ORY PAR,IST SAW,yes
+PAR,LON,Paris,London,UK,HOP,8,no,no,CDG ORY PAR,LCY LGW LHR LON LTN STN,yes
+PAR,ROM,Paris,Rome,Italy,HOP,8,no,no,CDG ORY PAR,CIA FCO ROM,yes
+PAR,ZRH,Paris,Zurich,Europe extras,HOP,8,no,no,CDG ORY PAR,ZRH,yes
+PER,MEL,Perth,Melbourne,SE Asia/Oceania,HOP,8,no,no,PER,MEL,yes
+PER,SYD,Perth,Sydney,SE Asia/Oceania,HOP,8,no,no,PER,SYD,yes
+PMO,VCE,Palermo (Sicily),Venice,Italy,HOP,8,no,no,PMO,TSF VCE,yes
+ROM,BEG,Rome,Belgrade,Balkans,HOP,8,no,no,CIA FCO ROM,BEG,yes
+ROM,DXB,Rome,Dubai,UAE,HOP,8,no,no,CIA FCO ROM,DXB,yes
+ROM,IST,Rome,Istanbul,Europe extras,HOP,8,no,no,CIA FCO ROM,IST SAW,yes
+ROM,LON,Rome,London,UK,HOP,8,no,no,CIA FCO ROM,LCY LGW LHR LON LTN STN,yes
+ROM,OSL,Rome,Oslo,Norway,HOP,8,no,no,CIA FCO ROM,OSL,yes
+ROM,PAR,Rome,Paris,Europe extras,HOP,8,no,no,CIA FCO ROM,CDG ORY PAR,yes
+ROM,TIA,Rome,Tirana,Balkans,HOP,8,no,no,CIA FCO ROM,TIA,yes
+ROM,ZRH,Rome,Zurich,Europe extras,HOP,8,no,no,CIA FCO ROM,ZRH,yes
+SEL,BJS,Seoul,Beijing,China,HOP,8,no,no,GMP ICN SEL,BJS PEK PKX,yes
+SEL,CJU,Seoul,Jeju,South Korea,HOP,8,no,no,GMP ICN SEL,CJU,yes
+SEL,CKG,Seoul,Chongqing,China,HOP,8,no,no,GMP ICN SEL,CKG,yes
+SEL,CTU,Seoul,Chengdu,China,HOP,8,no,no,GMP ICN SEL,CTU TFU,yes
+SEL,FUK,Seoul,Fukuoka,Japan,HOP,8,no,no,GMP ICN SEL,FUK,yes
+SEL,HKG,Seoul,Hong Kong,East Asia,HOP,8,no,no,GMP ICN SEL,HKG,yes
+SEL,KMG,Seoul,Kunming (Yunnan),China,HOP,8,no,no,GMP ICN SEL,KMG,yes
+SEL,OSA,Seoul,Osaka,Japan,HOP,8,no,no,GMP ICN SEL,ITM KIX OSA,yes
+SEL,SHA,Seoul,Shanghai,East Asia,HOP,8,no,no,GMP ICN SEL,PVG SHA,yes
+SEL,SIA,Seoul,Xi'an,China,HOP,8,no,no,GMP ICN SEL,SIA XIY,yes
+SEL,SPK,Seoul,Sapporo,Japan,HOP,8,no,no,GMP ICN SEL,CTS SPK,yes
+SEL,TPE,Seoul,Taipei,East Asia,HOP,8,no,no,GMP ICN SEL,TPE,yes
+SEL,TYO,Seoul,Tokyo,Japan,HOP,8,no,no,GMP ICN SEL,HND NRT TYO,yes
+SGN,BKK,Ho Chi Minh City,Bangkok,SE Asia/Oceania,HOP,8,no,no,SGN,BKK DMK,yes
+SGN,DAD,Ho Chi Minh City,Da Nang,SE Asia/Oceania,HOP,8,no,no,SGN,DAD,yes
+SGN,DPS,Ho Chi Minh City,Bali,SE Asia/Oceania,HOP,8,no,no,SGN,DPS,yes
+SGN,HAN,Ho Chi Minh City,Hanoi,SE Asia/Oceania,HOP,8,no,no,SGN,HAN,yes
+SGN,JKT,Ho Chi Minh City,Jakarta (for Bandung),SE Asia/Oceania,HOP,8,no,no,SGN,CGK HLP JKT,yes
+SHA,BJS,Shanghai,Beijing,China,HOP,8,no,no,PVG SHA,BJS PEK PKX,yes
+SHA,CJU,Shanghai,Jeju,South Korea,HOP,8,no,no,PVG SHA,CJU,yes
+SHA,CKG,Shanghai,Chongqing,China,HOP,8,no,no,PVG SHA,CKG,yes
+SHA,CTU,Shanghai,Chengdu,China,HOP,8,no,no,PVG SHA,CTU TFU,yes
+SHA,HKG,Shanghai,Hong Kong,East Asia,HOP,8,no,no,PVG SHA,HKG,yes
+SHA,KMG,Shanghai,Kunming (Yunnan),China,HOP,8,no,no,PVG SHA,KMG,yes
+SHA,KWL,Shanghai,Guilin,China,HOP,8,no,no,PVG SHA,KWL,yes
+SHA,LJG,Shanghai,Lijiang (Yunnan),China,HOP,8,no,no,PVG SHA,LJG,yes
+SHA,OSA,Shanghai,Osaka,Japan,HOP,8,no,no,PVG SHA,ITM KIX OSA,yes
+SHA,SEL,Shanghai,Seoul,South Korea,HOP,8,no,no,PVG SHA,GMP ICN SEL,yes
+SHA,SIA,Shanghai,Xi'an,China,HOP,8,no,no,PVG SHA,SIA XIY,yes
+SHA,TPE,Shanghai,Taipei,East Asia,HOP,8,no,no,PVG SHA,TPE,yes
+SHA,TYO,Shanghai,Tokyo,Japan,HOP,8,no,no,PVG SHA,HND NRT TYO,yes
+SIA,BJS,Xi'an,Beijing,China,HOP,8,no,no,SIA XIY,BJS PEK PKX,yes
+SIA,CKG,Xi'an,Chongqing,China,HOP,8,no,no,SIA XIY,CKG,yes
+SIA,CTU,Xi'an,Chengdu,China,HOP,8,no,no,SIA XIY,CTU TFU,yes
+SIA,HKG,Xi'an,Hong Kong,East Asia,HOP,8,no,no,SIA XIY,HKG,yes
+SIA,KMG,Xi'an,Kunming (Yunnan),China,HOP,8,no,no,SIA XIY,KMG,yes
+SIA,KWL,Xi'an,Guilin,China,HOP,8,no,no,SIA XIY,KWL,yes
+SIA,LJG,Xi'an,Lijiang (Yunnan),China,HOP,8,no,no,SIA XIY,LJG,yes
+SIA,SEL,Xi'an,Seoul,South Korea,HOP,8,no,no,SIA XIY,GMP ICN SEL,yes
+SIA,SHA,Xi'an,Shanghai,East Asia,HOP,8,no,no,SIA XIY,PVG SHA,yes
+SIA,TPE,Xi'an,Taipei,East Asia,HOP,8,no,no,SIA XIY,TPE,yes
+SPK,FUK,Sapporo,Fukuoka,Japan,HOP,8,no,no,CTS SPK,FUK,yes
+SPK,HKG,Sapporo,Hong Kong,East Asia,HOP,8,no,no,CTS SPK,HKG,yes
+SPK,OSA,Sapporo,Osaka,Japan,HOP,8,no,no,CTS SPK,ITM KIX OSA,yes
+SPK,SEL,Sapporo,Seoul,South Korea,HOP,8,no,no,CTS SPK,GMP ICN SEL,yes
+SPK,TPE,Sapporo,Taipei,East Asia,HOP,8,no,no,CTS SPK,TPE,yes
+SPK,TYO,Sapporo,Tokyo,Japan,HOP,8,no,no,CTS SPK,HND NRT TYO,yes
+SYD,JKT,Sydney,Jakarta (for Bandung),SE Asia/Oceania,HOP,8,no,no,SYD,CGK HLP JKT,yes
+SYD,MEL,Sydney,Melbourne,SE Asia/Oceania,HOP,8,no,no,SYD,MEL,yes
+SYD,PER,Sydney,Perth,SE Asia/Oceania,HOP,8,no,no,SYD,PER,yes
+TIA,BEG,Tirana,Belgrade,Balkans,HOP,8,no,no,TIA,BEG,yes
+TIA,ROM,Tirana,Rome,Italy,HOP,8,no,no,TIA,CIA FCO ROM,yes
+TIA,ZRH,Tirana,Zurich,Europe extras,HOP,8,no,no,TIA,ZRH,yes
+TPE,BJS,Taipei,Beijing,China,HOP,8,no,no,TPE,BJS PEK PKX,yes
+TPE,CJU,Taipei,Jeju,South Korea,HOP,8,no,no,TPE,CJU,yes
+TPE,CKG,Taipei,Chongqing,China,HOP,8,no,no,TPE,CKG,yes
+TPE,CTU,Taipei,Chengdu,China,HOP,8,no,no,TPE,CTU TFU,yes
+TPE,FUK,Taipei,Fukuoka,Japan,HOP,8,no,no,TPE,FUK,yes
+TPE,HKG,Taipei,Hong Kong,East Asia,HOP,8,no,no,TPE,HKG,yes
+TPE,KMG,Taipei,Kunming (Yunnan),China,HOP,8,no,no,TPE,KMG,yes
+TPE,OSA,Taipei,Osaka,Japan,HOP,8,no,no,TPE,ITM KIX OSA,yes
+TPE,SEL,Taipei,Seoul,South Korea,HOP,8,no,no,TPE,GMP ICN SEL,yes
+TPE,SHA,Taipei,Shanghai,East Asia,HOP,8,no,no,TPE,PVG SHA,yes
+TPE,SIA,Taipei,Xi'an,China,HOP,8,no,no,TPE,SIA XIY,yes
+TPE,SPK,Taipei,Sapporo,Japan,HOP,8,no,no,TPE,CTS SPK,yes
+TPE,TYO,Taipei,Tokyo,Japan,HOP,8,no,no,TPE,HND NRT TYO,yes
+TYO,BJS,Tokyo,Beijing,China,HOP,8,no,no,HND NRT TYO,BJS PEK PKX,yes
+TYO,CJU,Tokyo,Jeju,South Korea,HOP,8,no,no,HND NRT TYO,CJU,yes
+TYO,CTU,Tokyo,Chengdu,China,HOP,8,no,no,HND NRT TYO,CTU TFU,yes
+TYO,FUK,Tokyo,Fukuoka,Japan,HOP,8,no,no,HND NRT TYO,FUK,yes
+TYO,HKG,Tokyo,Hong Kong,East Asia,HOP,8,no,no,HND NRT TYO,HKG,yes
+TYO,OSA,Tokyo,Osaka,Japan,HOP,8,no,no,HND NRT TYO,ITM KIX OSA,yes
+TYO,SEL,Tokyo,Seoul,South Korea,HOP,8,no,no,HND NRT TYO,GMP ICN SEL,yes
+TYO,SHA,Tokyo,Shanghai,East Asia,HOP,8,no,no,HND NRT TYO,PVG SHA,yes
+TYO,SPK,Tokyo,Sapporo,Japan,HOP,8,no,no,HND NRT TYO,CTS SPK,yes
+TYO,TPE,Tokyo,Taipei,East Asia,HOP,8,no,no,HND NRT TYO,TPE,yes
+VCE,CTA,Venice,Catania (Sicily),Italy,HOP,8,no,no,TSF VCE,CTA,yes
+VCE,PMO,Venice,Palermo (Sicily),Italy,HOP,8,no,no,TSF VCE,PMO,yes
+ZAG,BEG,Zagreb,Belgrade,Balkans,HOP,8,no,no,ZAG,BEG,yes
+ZAG,OSL,Zagreb,Oslo,Norway,HOP,8,no,no,ZAG,OSL,yes
+ZAG,ZRH,Zagreb,Zurich,Europe extras,HOP,8,no,no,ZAG,ZRH,yes
+ZRH,BEG,Zurich,Belgrade,Balkans,HOP,8,no,no,ZRH,BEG,yes
+ZRH,DXB,Zurich,Dubai,UAE,HOP,8,no,no,ZRH,DXB,yes
+ZRH,IST,Zurich,Istanbul,Europe extras,HOP,8,no,no,ZRH,IST SAW,yes
+ZRH,LON,Zurich,London,UK,HOP,8,no,no,ZRH,LCY LGW LHR LON LTN STN,yes
+ZRH,OSL,Zurich,Oslo,Norway,HOP,8,no,no,ZRH,OSL,yes
+ZRH,PAR,Zurich,Paris,Europe extras,HOP,8,no,no,ZRH,CDG ORY PAR,yes
+ZRH,ROM,Zurich,Rome,Italy,HOP,8,no,no,ZRH,CIA FCO ROM,yes
+ZRH,TIA,Zurich,Tirana,Balkans,HOP,8,no,no,ZRH,TIA,yes
+ZRH,ZAG,Zurich,Zagreb,Balkans,HOP,8,no,no,ZRH,ZAG,yes
