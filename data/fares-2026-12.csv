@@ -14083,3 +14083,5 @@ search_date,search_time_utc,job,source,quality,fare_type,origin,destination,trip
 2026-12-23,09:31,nightly-BKI,travelpayouts,cached,OUT,BKI,BJS,OW,2027-07-26,,,215,329.09,253.0,USD,1.30075,AK,0,BKI-PKX AK1560
 2026-12-23,09:31,nightly-BKI,travelpayouts,cached,OUT,BKI,CKG,OW,2027-01-10,,,18,197.71,152.0,USD,1.30075,OQ,0,BKI-CKG OQ2194
 2026-12-23,09:31,nightly-BKI,travelpayouts,cached,OUT,BKI,CKG,OW,2027-01-03,,,11,204.22,157.0,USD,1.30075,OQ,0,BKI-CKG OQ2194
+2026-12-23,09:43,weekly-ALL,serpapi,live,OUT,BWN,LON,RT,2026-12-25,2026-12-30,5,2,2295.82,1765.0,USD,1.30075,Royal Brunei,0,BWN-LHR BI 3
+2026-12-23,09:43,weekly-ALL,serpapi,live,OUT,BWN,LON,RT,2026-12-25,2027-01-03,9,2,2306.23,1773.0,USD,1.30075,Royal Brunei,0,BWN-LHR BI 3
