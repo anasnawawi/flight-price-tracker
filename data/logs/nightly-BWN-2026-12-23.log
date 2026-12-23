@@ -1,0 +1,2 @@
+run 2026-12-23 nightly-BWN source=travelpayouts fx=open.er-api.com routes=25
+done rows=9 requests=20 failures=0 (budget reached)

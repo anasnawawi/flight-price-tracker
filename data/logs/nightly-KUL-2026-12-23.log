@@ -1,0 +1,2 @@
+run 2026-12-23 nightly-KUL source=travelpayouts fx=open.er-api.com routes=63
+done rows=244 requests=20 failures=0 (budget reached)
