@@ -1,0 +1,2 @@
+run 2026-12-25 nightly-BKI source=travelpayouts fx=open.er-api.com routes=19
+done rows=223 requests=228 failures=0
