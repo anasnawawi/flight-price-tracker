@@ -245,3 +245,15 @@ td small{display:block;color:var(--muted);font:400 14px/1.4 var(--body)}
 .using{background:var(--soft);border-radius:8px;padding:8px 12px;margin:14px 0 0;font-size:15px}
 @media (max-width:720px){.daterow{display:grid;grid-template-columns:1fr 1fr;align-items:end}.daterow input,.daterow select{width:100%;min-width:0}.daterow label{min-width:0}.daterow .amount{grid-column:1/-1}.daterow .amount input{width:100%}.daterow .linkbtn{justify-self:start}.screen .datesec{padding:18px 16px}}
 .daterow [hidden]{display:none}
+
+/* travel dates are blue, the start city is a solid badge, prices stay pink */
+:root{--date:#1B55B8;--start-bg:#0E2A3B;--start-ink:#FFFFFF}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--date:#8FBCFF;--start-bg:#F2D16B;--start-ink:#1D1A08}}
+.dt{color:var(--date);font-weight:600}
+.buygrid .dt,.row .dt,.o-desc .dt{font-size:15.5px}
+.start{display:inline-flex;align-items:center;gap:5px;background:var(--start-bg);color:var(--start-ink);font-size:14px;padding:3px 10px 3px 8px;margin:5px 0 4px}
+.start svg{width:12px;height:12px;fill:currentColor;flex:none}
+:root{--start-bg:#FFCB3D;--start-ink:#241C00}
+.start{white-space:nowrap}
+@media (max-width:720px){.row{gap:2px 8px;padding:12px}.start{font-size:13.5px;padding:3px 9px 3px 7px;gap:4px}}
+@media (max-width:380px){.start{white-space:normal;border-radius:10px;line-height:1.25}}

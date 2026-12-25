@@ -19,17 +19,18 @@
   document.addEventListener("visibilitychange",function(){ if(!document.hidden&&S.db&&(FC.todayBN()!==S.db.today||S.db.newest<S.db.today)) load(); });
 
   /* ---------- wording ---------- */
-  function startTag(c){ return FC.STARTS.indexOf(c)<0?'':'<span class="start">Starts in '+esc(FC.STARTNAME[c])+'</span>'; }
+  function startTag(c){ return FC.STARTS.indexOf(c)<0?'':'<span class="start"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 15s5-4.9 5-8.8A5 5 0 0 0 3 6.2C3 10.1 8 15 8 15z"/></svg>Starts in '+esc(FC.STARTNAME[c])+'</span>'; }
   function route(t){ return t.legs.map(function(l,i){return (i?"":esc(N(l.o)))+' <i aria-hidden="true">→</i> '+esc(N(l.d));}).join(""); }
   function stops(t){ return t.flights===1?"Nonstop":t.flights+" flights on separate tickets"; }
   function when(t){ return t.last===t.date?F(t.date):F(t.date,true)+" to "+F(t.last); }
+  function dt(x){ return '<span class="dt">'+esc(x)+'</span>'; }   // every travel date gets the same colour
   function age(seen){ var n=S.db.today-seen; return n<=0?"Checked today":n===1?"Checked yesterday":"Checked "+F(seen,true); }
   function ageHtml(seen){ var old=S.db.today-seen>FC.CURRENT; return '<span'+(old?' class="old"':'')+'>'+esc(age(seen))+(old?", may have changed":"")+'</span>'; }
 
   /* ---------- 1. cheapest tickets today ---------- */
   function card(x){
     var t=x.t, o=x.others.map(function(q){return FC.STARTNAME[q.start]+" "+money(q.total);}).join(", ");
-    return '<button type="button" data-go="'+x.c+'" data-from="'+t.start+'"><span><b>'+esc(N(x.c))+'</b><small>'+esc(FC.country(x.c)+". "+stops(t))+'</small><small>'+esc(when(t))+'</small>'+startTag(t.start)+
+    return '<button type="button" data-go="'+x.c+'" data-from="'+t.start+'"><span><b>'+esc(N(x.c))+'</b><small>'+esc(FC.country(x.c))+'</small>'+startTag(t.start)+'<small>'+dt(when(t))+'</small><small>'+esc(stops(t))+'</small>'+
       '<small>'+(o?'Or from '+esc(o)+'. ':'')+ageHtml(t.seen)+'</small></span><span class="px">'+money(t.total)+'<small>one way</small></span></button>';
   }
   function paintBuy(){
@@ -48,11 +49,11 @@
     var d=new Date(Date.UTC(+m[3],m[2]-1,+m[1])); return d.getUTCMonth()===m[2]-1&&d.getUTCDate()===+m[1]?d.getTime()/864e5:null; }
   function dateRow(x){
     var note, price;
-    if(x.rt){ note='<small>Round-trip ticket, nonstop. '+esc(F(x.rt.out)+" to "+F(x.rt.back))+'</small>'; price="round trip"; }
-    else { note='<small>Out: '+esc(when(x.out)+". "+stops(x.out))+'</small>'+(x.home?'<small>Home: '+esc(when(x.home)+". "+stops(x.home))+'</small>':S.d2!==null?'<small class="old">No fare home is recorded near your return date.</small>':'');
+    if(x.rt){ note='<small>'+dt(F(x.rt.out,true)+" to "+F(x.rt.back))+'</small><small>Round-trip ticket, nonstop</small>'; price="round trip"; }
+    else { note='<small>Out: '+dt(when(x.out))+'. '+esc(stops(x.out))+'</small>'+(x.home?'<small>Home: '+dt(when(x.home))+'. '+esc(stops(x.home))+'</small>':S.d2!==null?'<small class="old">No fare home is recorded near your return date.</small>':'');
       price=x.home?"out and home":S.d2!==null?"outbound only":"one way"; }
     var o=x.others.filter(function(q){return q.full===x.full;}).map(function(q){return FC.STARTNAME[q.start]+" "+money(q.total);}).join(", ");
-    return '<button type="button" class="row" data-go="'+x.c+'" data-from="'+x.start+'"><span><b>'+esc(N(x.c))+'</b> <small>'+esc(FC.country(x.c))+'</small>'+note+startTag(x.start)+
+    return '<button type="button" class="row" data-go="'+x.c+'" data-from="'+x.start+'"><span><b>'+esc(N(x.c))+'</b> <small>'+esc(FC.country(x.c))+'</small>'+startTag(x.start)+note+
       '<small>'+(o?'Or from '+esc(o)+'. ':'')+ageHtml(x.seen)+'</small></span><span class="o-price px">'+money(x.total)+'<small>'+price+'</small></span></button>';
   }
   function dateError(){ var T=S.db.today;
@@ -149,9 +150,9 @@
   function budgetRow(x){
     var d=S.amt-x.total, gap=d>0?'<span class="gap under">'+money(d)+' under budget</span>':d<0?'<span class="gap over">'+money(-d)+' over budget</span>':'<span class="gap under">Exactly your budget</span>';
     var n=x.homeDay-(x.rt?x.rt.out:x.out.last), o=x.others.map(function(q){return FC.STARTNAME[q.start]+" "+money(q.total);}).join(", ");
-    return '<button type="button" class="row" data-go="'+x.c+'" data-from="'+x.start+'"><span><b>'+esc(N(x.c))+'</b> <small>'+esc(FC.country(x.c)+". "+n+" night"+(n===1?"":"s")+" away")+'</small>'+
-      (x.rt?'<small>Round-trip ticket, nonstop. '+esc(F(x.rt.out)+" to "+F(x.rt.back))+'</small>':'<small>Out: '+esc(when(x.out)+". "+stops(x.out))+'</small><small>Home: '+esc(when(x.home)+". "+stops(x.home))+'</small>')+startTag(x.start)+
-      (x.more.length?'<small>Other dates: '+esc(x.more.map(function(m){return F(m.out,true)+" to "+F(m.home,true)+", "+money(m.total);}).join("; "))+'</small>':'')+
+    return '<button type="button" class="row" data-go="'+x.c+'" data-from="'+x.start+'"><span><b>'+esc(N(x.c))+'</b> <small>'+esc(FC.country(x.c)+". "+n+" night"+(n===1?"":"s")+" away")+'</small>'+startTag(x.start)+
+      (x.rt?'<small>'+dt(F(x.rt.out,true)+" to "+F(x.rt.back))+'</small><small>Round-trip ticket, nonstop</small>':'<small>Out: '+dt(when(x.out))+'. '+esc(stops(x.out))+'</small><small>Home: '+dt(when(x.home))+'. '+esc(stops(x.home))+'</small>')+
+      (x.more.length?'<small>Other dates: '+x.more.map(function(m){return dt(F(m.out,true)+" to "+F(m.home,true))+", "+money(m.total);}).join("; ")+'</small>':'')+
       '<small>'+(o?'Or from '+esc(o)+'. ':'')+ageHtml(x.seen)+'</small></span><span class="o-price px">'+money(x.total)+'<small>out and home</small>'+gap.replace('class="gap','style="font:600 13px/1.3 var(--body);display:block;white-space:normal;max-width:11ch;margin-left:auto" class="gap')+'</span></button>';
   }
   function paintBudget(){
@@ -170,10 +171,10 @@
 
   /* ---------- 4. the chosen route ---------- */
   function optRow(t,attr,sel,tagStart){ var v=FC.verdict(t);
-    return '<button type="button" class="opt" '+attr+'="'+FC.key(t)+'" aria-pressed="'+sel+'" style="border-radius:10px"><span class="dot" aria-hidden="true"></span><span><span class="o-route">'+route(t)+'</span><span class="o-desc">'+esc(stops(t)+". "+when(t))+'</span>'+(tagStart?startTag(t.start):'')+'<span class="o-when">'+ageHtml(t.seen)+'</span></span><span class="tag '+v.cls+'">'+esc(v.tag)+'</span><span class="o-price px">'+money(t.total)+'<small>one way</small></span></button>'; }
+    return '<button type="button" class="opt" '+attr+'="'+FC.key(t)+'" aria-pressed="'+sel+'" style="border-radius:10px"><span class="dot" aria-hidden="true"></span><span><span class="o-route">'+route(t)+'</span><span class="o-desc">'+(tagStart?startTag(t.start)+'<br>':'')+dt(when(t))+'<br>'+esc(stops(t))+'</span>'+'<span class="o-when">'+ageHtml(t.seen)+'</span></span><span class="tag '+v.cls+'">'+esc(v.tag)+'</span><span class="o-price px">'+money(t.total)+'<small>one way</small></span></button>'; }
   function short(l,sel){ var r=l.slice(0,5); if(sel&&r.indexOf(sel)<0) r.push(sel); var n=l.filter(function(t){return t.flights===1;})[0]; if(n&&r.indexOf(n)<0) r.push(n); return r; }
   function byKey(l,k){ return l.filter(function(t){return FC.key(t)===k;})[0]||null; }
-  function legList(t){ return '<ol class="legs">'+t.legs.map(function(l){ return '<li><span class="od">'+esc(N(l.o))+'<i aria-hidden="true">→</i>'+esc(N(l.d))+'</span><span class="amt px">'+money(l.f.p)+'</span><span class="meta">'+esc(F(l.day))+'. '+ageHtml(l.f.seen)+'. Lowest seen for this date '+money(l.f.low)+'.<br><a href="'+esc(FC.live(l.o,l.d,l.day))+'" target="_blank" rel="noopener">Check the live price on Google Flights</a></span></li>'; }).join("")+'</ol>'; }
+  function legList(t){ return '<ol class="legs">'+t.legs.map(function(l){ return '<li><span class="od">'+esc(N(l.o))+'<i aria-hidden="true">→</i>'+esc(N(l.d))+'</span><span class="amt px">'+money(l.f.p)+'</span><span class="meta">'+dt(F(l.day))+'. '+ageHtml(l.f.seen)+'. Lowest seen for this date '+money(l.f.low)+'.<br><a href="'+esc(FC.live(l.o,l.d,l.day))+'" target="_blank" rel="noopener">Check the live price on Google Flights</a></span></li>'; }).join("")+'</ol>'; }
   function paintOut(){
     if(!S.to){ var m=reach(), top=Object.keys(m).sort(function(a,b){return m[a]-m[b];}).slice(0,8);
       $("out").innerHTML='<div class="panel"><h2>Where to?</h2><p>Choose a destination above, or start with one of the cheapest from '+esc(label(S.from))+'.</p><div class="chips">'+top.map(function(c){return '<button type="button" data-go="'+c+'"><b>'+esc(N(c))+'</b><small>'+esc(FC.country(c))+'</small><span class="px">'+money(m[c])+'</span></button>';}).join("")+'</div></div>'; return; }
@@ -181,8 +182,8 @@
     if(on&&S.trip==="rt"&&S.d2!==null) b=Math.min(b,S.d2+S.flex-1);
     starts().forEach(function(s){ outs=outs.concat(FC.ways(db,s,S.to,a,b)); }); outs.sort(function(x,y){return x.total-y.total;});
     var title=esc(label(S.from))+' to '+esc(N(S.to)), h="";
-    if(S.fix) h='<p class="using">Showing the budget trip you chose, '+esc(F(S.fix.out,true)+" to "+F(S.fix.home))+'. <button type="button" class="linkbtn" data-act="clear">Show any date</button></p>';
-    else if(on) h='<p class="using">Using your dates, '+esc(S.d2===null?F(S.d1):F(S.d1,true)+" to "+F(S.d2))+(S.flex?", "+S.flex+" days either side":"")+'. <button type="button" class="linkbtn" data-act="clear">Show any date</button></p>';
+    if(S.fix) h='<p class="using">Showing the budget trip you chose, '+dt(F(S.fix.out,true)+" to "+F(S.fix.home))+'. <button type="button" class="linkbtn" data-act="clear">Show any date</button></p>';
+    else if(on) h='<p class="using">Using your dates, '+dt(S.d2===null?F(S.d1):F(S.d1,true)+" to "+F(S.d2))+(S.flex?", "+S.flex+" days either side":"")+'. <button type="button" class="linkbtn" data-act="clear">Show any date</button></p>';
     else if(datesOn()) h='<p class="using">Showing any date. <button type="button" class="linkbtn" data-act="mydates">Use my dates from '+esc(F(S.d1,true))+'</button></p>';
     function ticketsFor(st){ return S.trip!=="rt"?[]:(db.rt[st+"-"+S.to]||[]).filter(function(q){ return S.fix?q.out===S.fix.out&&q.back===S.fix.home:!on||(q.out>=a&&q.out<=b&&(S.d2===null||Math.abs(q.back-S.d2)<=S.flex)); }).sort(function(x,y){return x.p-y.p;}); }
     if(!outs.length){ var only=null; starts().forEach(function(s){ var q=ticketsFor(s)[0]; if(q&&(!only||q.p<only.r.p)) only={s:s,r:q}; });
@@ -197,7 +198,7 @@
       home=(S.backKey&&byKey(backs,S.backKey))||FC.pick(backs);
       if(rt&&(S.backKey==="RT"||(!S.backKey&&(!home||rt.p<out.total+home.total)))) home=null; else if(home) rt=null;
       h+='<section class="sec"><h3>Choose your way home</h3><p class="lede">'+esc(S.fix?"Leaving "+F(ha):on&&S.d2!==null?"Leaving "+F(ha,true)+" to "+F(hb):"Leaving within 30 days of your outbound flight")+', ending in '+esc(N(out.start))+' where you started.</p><div class="opts">'+
-        (rts[0]?'<button type="button" class="opt" data-back="RT" aria-pressed="'+!home+'" style="border-radius:10px"><span class="dot" aria-hidden="true"></span><span><span class="o-route">One round-trip ticket</span><span class="o-desc">'+esc("Replaces both singles. "+F(rts[0].out)+" to "+F(rts[0].back))+'</span><span class="o-when">'+ageHtml(rts[0].seen)+'</span></span><span></span><span class="o-price px">'+money(rts[0].p)+'<small>both ways</small></span></button>':'')+
+        (rts[0]?'<button type="button" class="opt" data-back="RT" aria-pressed="'+!home+'" style="border-radius:10px"><span class="dot" aria-hidden="true"></span><span><span class="o-route">One round-trip ticket</span><span class="o-desc">'+dt(F(rts[0].out,true)+" to "+F(rts[0].back))+'<br>Replaces both singles'+'</span><span class="o-when">'+ageHtml(rts[0].seen)+'</span></span><span></span><span class="o-price px">'+money(rts[0].p)+'<small>both ways</small></span></button>':'')+
         short(backs,home).map(function(t){return optRow(t,"data-back",t===home,false);}).join("")+'</div>'+(backs.length||rts[0]?'':'<p class="note">No fare home is recorded for this period yet.</p>')+'</section>';
     }
     h+=plan(out,home,rt,out.start);
@@ -206,7 +207,7 @@
   function plan(out,home,rt,st){
     var total=rt?rt.p:out.total+(home?home.total:0), v=rt?null:FC.verdict(out), vh=home?FC.verdict(home):null;
     return '<article class="ticket"><div class="t-main"><h2>Your plan: '+esc(N(st))+' to '+esc(N(S.to))+(home||rt?' and back':S.trip==="rt"?', outbound only':', one way')+'</h2><div class="price">'+money(total)+' <small>'+(rt?'one round-trip ticket':(out.flights+(home?home.flights:0))+' single ticket'+(out.flights+(home?home.flights:0)>1?'s':''))+' per person</small></div>'+startTag(st)+
-      (rt?'<p class="grp">'+esc(F(rt.out)+" to "+F(rt.back))+'</p><p class="why">'+ageHtml(rt.seen)+'. <a href="'+esc(FC.live(st,S.to,rt.out,rt.back))+'" target="_blank" rel="noopener" style="color:var(--accent)">Check the live price on Google Flights</a></p>'
+      (rt?'<p class="grp">'+dt(F(rt.out,true)+" to "+F(rt.back))+'</p><p class="why">'+ageHtml(rt.seen)+'. <a href="'+esc(FC.live(st,S.to,rt.out,rt.back))+'" target="_blank" rel="noopener" style="color:var(--accent)">Check the live price on Google Flights</a></p>'
         :'<p class="grp">Way there <span class="px">'+money(out.total)+'</span></p>'+legList(out)+(home?'<p class="grp">Way home <span class="px">'+money(home.total)+'</span></p>'+legList(home):''))+'</div><aside class="t-stub" aria-label="Price check">'+
       (rt?'<div class="vd small s-idle"><p class="sig">Round-trip ticket</p><p>Changing one flight usually changes the whole ticket.</p></div>'
         :[["Way there",v]].concat(vh?[["Way home",vh]]:[]).map(function(x){return '<div class="vd small '+x[1].cls+'"><span class="dir">'+x[0]+'</span><p class="sig">'+esc(x[1].tag)+'</p><p>'+esc(x[1].text)+'</p></div>';}).join(""))+
@@ -218,7 +219,7 @@
     var c=known.map(function(m){return m.best;}).sort(function(x,y){return x.total-y.total;}).slice(0,3);
     return '<section class="sec"><h3>Cheapest months to fly to '+esc(N(S.to))+'</h3><p class="lede">Lowest recorded one-way fare from '+esc(label(S.from))+' for each month, in B$. A dash means no fare is recorded yet.</p><div class="months" role="img" aria-label="Lowest fare by travel month">'+
       ms.map(function(m){ return '<div class="m'+(m.best?m.best.total===min?' low':'':' nil')+'"><span class="v">'+(m.best?m.best.total:'–')+'</span><span class="col"'+(m.best?' style="--h:'+(m.best.total/max).toFixed(3)+'"':'')+'></span><span class="n">'+m.label+'<br>'+(m.year||'&nbsp;')+'</span></div>'; }).join("")+'</div>'+
-      '<p class="note">Cheapest days: '+c.map(function(t){return esc(F(t.date))+' from '+esc(N(t.start))+', '+money(t.total);}).join("; ")+'.</p></section>';
+      '<p class="note">Cheapest days: '+c.map(function(t){return dt(F(t.date))+' from '+esc(N(t.start))+', '+money(t.total);}).join("; ")+'.</p></section>';
   }
 
   document.addEventListener("click",function(ev){
