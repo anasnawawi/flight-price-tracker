@@ -15,23 +15,47 @@
 <div class="wrap">
   <header class="top"><h1>Fare Check</h1><p class="src" id="src"></p></header>
   <div id="stale"></div>
-  <div id="buy"><div class="panel"><h2><span class="spin"></span>Reading tonight’s fares</h2></div></div>
-  <section class="datesec" id="datesec" aria-label="Search by travel dates" hidden>
-    <h2>Or start from your travel dates</h2>
+  <main>
+  <section class="screen" id="s-today" aria-label="Cheapest tickets today"><div id="buy"><div class="panel"><h2><span class="spin"></span>Reading tonight’s fares</h2></div></div></section>
+  <section class="screen" id="s-dates" aria-label="Search by travel dates" hidden><div class="datesec">
+    <h2>Find tickets for your dates</h2>
     <p>Choose the day you leave and the day you come home. The list shows the cheapest tickets to every destination, starting in Brunei, Miri or Kota Kinabalu.</p>
     <div class="daterow">
       <label>Outbound date <input type="text" inputmode="numeric" id="d1" placeholder="DD/MM/YYYY" maxlength="10" autocomplete="off"></label>
       <label>Return date (optional) <input type="text" inputmode="numeric" id="d2" placeholder="DD/MM/YYYY" maxlength="10" autocomplete="off"></label>
-      <label>Flexibility <select id="flex"><option value="0">Exact dates</option><option value="3">3 days either side</option><option value="7">7 days either side</option></select></label>
+      <label>Flexibility <select id="flex"><option value="0">Exact dates</option><option value="3">Within 3 days</option><option value="7">Within 7 days</option></select></label>
       <button type="button" class="linkbtn" id="dclear">Clear dates</button>
     </div>
     <p class="err" id="derr" role="alert" hidden></p>
     <div id="dates" aria-live="polite"></div>
+  </div></section>
+  <section class="screen" id="s-places" aria-label="Search by destination" hidden>
+    <div id="seg"></div>
+    <section class="route" id="route" aria-label="Choose your route"></section>
+    <div id="out" aria-live="polite"></div>
   </section>
-  <div id="seg"></div>
-  <section class="route" id="route" aria-label="Choose your route"></section>
-  <main id="out" aria-live="polite"></main>
+  <section class="screen" id="s-budget" aria-label="Search by budget" hidden><div class="datesec">
+    <h2>Find a round trip for your budget</h2>
+    <p>Enter what you want to spend per person. The list shows the round trips closest to that amount. Leave the dates blank to search any date.</p>
+    <div class="daterow">
+      <label class="amount">Budget <span><b>B$</b><input type="text" inputmode="numeric" id="amt" placeholder="500" maxlength="6" autocomplete="off"></span></label>
+      <label>Outbound date (optional) <input type="text" inputmode="numeric" id="b1" placeholder="DD/MM/YYYY" maxlength="10" autocomplete="off"></label>
+      <label>Return date (optional) <input type="text" inputmode="numeric" id="b2" placeholder="DD/MM/YYYY" maxlength="10" autocomplete="off"></label>
+      <label>Flexibility <select id="bflex"><option value="0">Exact dates</option><option value="3">Within 3 days</option><option value="7">Within 7 days</option></select></label>
+      <label id="staybox">Nights away <select id="stay"><option value="2-15">Any, 2 to 15</option><option value="2-4">2 to 4</option><option value="5-8">5 to 8</option><option value="9-15">9 to 15</option></select></label>
+      <button type="button" class="linkbtn" id="bclear">Clear dates</button>
+    </div>
+    <p class="err" id="berr" role="alert" hidden></p>
+    <div id="budget" aria-live="polite"></div>
+  </div></section>
+  </main>
 </div>
+<nav class="tabbar" id="tabbar" aria-label="Ways to find tickets">
+  <a href="#today" data-tab="today"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12.6V4a1 1 0 0 1 1-1h8.6L21 11.4a1.5 1.5 0 0 1 0 2.1L13.5 21a1.5 1.5 0 0 1-2.1 0z"/><circle cx="7.8" cy="7.8" r="1.4"/></svg>Today</a>
+  <a href="#dates" data-tab="dates"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 2.8V7M16 2.8V7"/></svg>Dates</a>
+  <a href="#places" data-tab="places"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.5s7-6.6 7-12a7 7 0 0 0-14 0c0 5.4 7 12 7 12z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Destination</a>
+  <a href="#budget" data-tab="budget"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.500h14.500A1.5 1.5 0 0 1 20 8v10.500a1.5 1.5 0 0 1-1.5 1.500h-13A1.5 1.5 0 0 1 4 18.500zM4 6.5 15.5 3v3.5"/><circle cx="16" cy="13.2" r="1.2"/></svg>Budget</a>
+</nav>
 <script src="/core.js"></script>
 <script src="/app.js"></script>
 </body>

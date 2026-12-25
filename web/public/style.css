@@ -226,3 +226,22 @@ td small{display:block;color:var(--muted);font:400 14px/1.4 var(--body)}
 .err{color:var(--wait);font-size:14px;margin:8px 0 0}
 #dates p.note{margin-top:12px}
 .opt[aria-pressed="true"]{border-color:var(--accent)}
+
+/* tab bar: always in reach at the bottom of the screen */
+.wrap{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+.screen[hidden]{display:none}
+.screen .seg{margin-top:18px}
+.tabbar{position:fixed;z-index:30;left:0;right:0;bottom:0;display:flex;justify-content:center;background:var(--surface);border-top:1px solid var(--line);padding:4px 6px calc(4px + env(safe-area-inset-bottom,0px))}
+.tabbar a{flex:1 1 0;max-width:150px;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--muted);text-decoration:none;font-size:13px;font-weight:600;line-height:1.1;border-radius:10px;-webkit-tap-highlight-color:transparent}
+.tabbar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tabbar a[aria-current]{color:var(--accent)}
+.tabbar a[aria-current] svg{fill:var(--soft)}
+.tabbar a:focus-visible{outline-offset:-3px}
+.amount>span{display:flex;align-items:center;border:1px solid var(--line);border-radius:8px;background:var(--paper);padding-left:10px;color:var(--ink)}
+.amount b{font:700 20px/1 var(--cond)}
+.daterow .amount input{border:0;background:none;width:6.5em;font:700 22px/1.2 var(--cond)}
+.amount>span:focus-within{outline:3px solid var(--accent);outline-offset:2px}.amount input:focus-visible{outline:0}
+.gap{font-weight:600}.gap.under{color:var(--buy)}.gap.over{color:var(--wait)}
+.using{background:var(--soft);border-radius:8px;padding:8px 12px;margin:14px 0 0;font-size:15px}
+@media (max-width:720px){.daterow{display:grid;grid-template-columns:1fr 1fr;align-items:end}.daterow input,.daterow select{width:100%;min-width:0}.daterow label{min-width:0}.daterow .amount{grid-column:1/-1}.daterow .amount input{width:100%}.daterow .linkbtn{justify-self:start}.screen .datesec{padding:18px 16px}}
+.daterow [hidden]{display:none}

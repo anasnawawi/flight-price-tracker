@@ -153,6 +153,41 @@ var FC = (function(){
     step(o,[],[o],0,0);
     return Object.keys(best).map(function(k){return best[k];}).sort(function(x,y){return x.total-y.total||x.flights-y.flights;});
   }
+  // Everything a budget search needs, worked out once per data load: for each start and city,
+  // the best trip there and the best trip home for every day the first flight can leave.
+  function roundTable(db){
+    var home={}, out={};
+    function flat(r){ var a=[]; Object.keys(r||{}).forEach(function(d){ var m=null,l=r[d]; l.forEach(function(x){ if(!m||x.c<m.c) m=x; });
+      var cap=m.c*1.1; l=l.filter(function(x){return x.c<=cap;}); a.push({day:+d,c:l[0].c,s:l[0]}); }); return a.sort(function(x,y){return x.day-y.day;}); }   // l is ordered fewest flights first
+    STARTS.forEach(function(s){ var m=inTo(db,s); home[s]={}; Object.keys(m).forEach(function(c){ home[s][c]=flat(m[c]); }); });
+    Object.keys(db.air).forEach(function(c){ if(STARTS.indexOf(c)>=0) return; var m=inTo(db,c);
+      STARTS.forEach(function(s){ if(m[s]) (out[c]=out[c]||{})[s]=flat(m[s]).map(function(x){ x.last=unroll(x.s).pop().day; return x; }); }); });
+    return {home:home,out:out,rt:db.rt,today:db.today};
+  }
+  // The lowest round trip to each city, for q={out,home,flex,min,max}: dates may be null, min and max are nights away.
+  // Result per city: best trip, up to two other date pairs, and the best from the other start cities.
+  function rounds(tab,q){
+    var T=tab.today+1, res=[], cities={};
+    Object.keys(tab.out).forEach(function(c){cities[c]=1;}); Object.keys(tab.rt).forEach(function(k){ if(STARTS.indexOf(k.slice(0,3))>=0&&STARTS.indexOf(k.slice(4))<0) cities[k.slice(4)]=1; });
+    var a=q.out===null?T:Math.max(T,q.out-q.flex), b=q.out===null?Infinity:q.out+q.flex;
+    var ha=q.home===null?-Infinity:q.home-q.flex, hb=q.home===null?Infinity:q.home+q.flex;
+    var lo=q.home===null?q.min:1, hi=q.home===null?q.max:q.out===null?q.max:Infinity; if(q.home!==null&&q.out===null) lo=q.min;
+    Object.keys(cities).forEach(function(c){ var per=[];
+      STARTS.forEach(function(s){ var list=[], O=(tab.out[c]||{})[s]||[], H=(tab.home[s]||{})[c]||[];
+        O.forEach(function(o){ if(o.day<a||o.day>b) return; var m=null;
+          H.forEach(function(h){ var n=h.day-o.last; if(n<lo||n>hi||h.day<ha||h.day>hb) return; if(!m||h.c<m.c) m=h; });
+          if(m) list.push({total:o.c+m.c,o:o,h:m,out:o.day,home:m.day}); });
+        (tab.rt[s+"-"+c]||[]).forEach(function(r){ var n=r.back-r.out; if(r.out<a||r.out>b||r.back<ha||r.back>hb||n<lo||n>hi) return; list.push({total:r.p,rt:r,out:r.out,home:r.back}); });
+        if(!list.length) return; list.sort(function(x,y){return x.total-y.total||x.out-y.out;});
+        var top=list[0], more=[]; list.forEach(function(x){ if(more.length<2&&[top].concat(more).every(function(z){return Math.abs(z.out-x.out)>=4;})) more.push(x); });
+        var e={c:c,start:s,total:top.total,rt:top.rt||null,outDay:top.out,homeDay:top.home,more:more.map(function(x){return {total:x.total,out:x.out,home:x.home};})};
+        if(!top.rt){ e.out=trip(unroll(top.o.s)); e.home=trip(unroll(top.h.s)); }
+        e.seen=top.rt?top.rt.seen:Math.min(e.out.seen,e.home.seen); per.push(e); });
+      if(per.length){ per.sort(function(x,y){return x.total-y.total;}); per[0].others=per.slice(1); res.push(per[0]); } });
+    return res;
+  }
+  // nearest to the budget first; at most 10% over it
+  function budget(list,amount){ return list.filter(function(x){return x.total<=amount*1.1;}).sort(function(x,y){return Math.abs(x.total-amount)-Math.abs(y.total-amount)||x.total-y.total;}); }
   // cheapest first-flight day in each of the next 12 months for one or more starts
   function months(db,starts,d){
     var map=inTo(db,d), y=+dayIso(db.today).slice(0,4), m=+dayIso(db.today).slice(5,7)-1, out=[], idx={};
@@ -172,7 +207,7 @@ var FC = (function(){
   function country(c){ return PLACES[c]?PLACES[c][1]:""; }
   function airport(c){ return PLACES[c]?PLACES[c][2]:"Airport code "+c; }
   function live(o,d,day,back){ return "https://www.google.com/travel/flights?q="+encodeURIComponent("Flights from "+o+" to "+d+" on "+dayIso(day)+(back?" through "+dayIso(back):" one way")); }
-  return {STARTS:STARTS,STARTNAME:STARTNAME,CURRENT:CURRENT,parse:parse,currentOnly:currentOnly,board:board,byDates:byDates,ways:ways,months:months,
+  return {STARTS:STARTS,STARTNAME:STARTNAME,CURRENT:CURRENT,parse:parse,currentOnly:currentOnly,board:board,byDates:byDates,ways:ways,months:months,roundTable:roundTable,rounds:rounds,budget:budget,
     pick:pick,verdict:verdict,key:key,name:name,country:country,airport:airport,live:live,dayNum:dayNum,dayIso:dayIso,todayBN:todayBN,fmt:fmt};
 })();
 if(typeof module!=="undefined") module.exports=FC;

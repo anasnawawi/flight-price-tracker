@@ -2,14 +2,14 @@
   // GitHub holds the newest file the nightly job saved; /app.json is the copy from the last deploy.
   var LIVE="https://raw.githubusercontent.com/anasnawawi/flight-price-tracker/main/summaries/app.json";
   var $=function(id){return document.getElementById(id);}, N=FC.name, F=FC.fmt, ANY="ANY";
-  var S={doc:null,db:null,cur:null,from:ANY,to:null,trip:"rt",d1:null,d2:null,flex:3,dAll:false,bAll:false,outKey:null,backKey:null,open:null,back:null};
+  var S={doc:null,db:null,cur:null,from:ANY,to:null,trip:"rt",d1:null,d2:null,flex:3,dAll:false,bAll:false,outKey:null,backKey:null,open:null,back:null,tab:"today",useDates:false,fix:null,amt:null,b1:null,b2:null,bflex:3,stay:"2-15",gAll:false};
   function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
   function money(n){ return "B$"+Math.round(n).toLocaleString("en"); }
   function store(k,v){ try{ if(v===undefined) return JSON.parse(localStorage.getItem(k)); localStorage.setItem(k,JSON.stringify(v)); }catch(e){ return null; } }
   function get(u){ return fetch(u,{cache:"no-cache"}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }); }
 
   /* ---------- loading ---------- */
-  function use(doc){ S.doc=doc; S.db=FC.parse(doc,FC.todayBN()); S.cur=FC.currentOnly(S.db); S.board=S.old=null; S.back={}; }
+  function use(doc){ S.doc=doc; S.db=FC.parse(doc,FC.todayBN()); S.cur=FC.currentOnly(S.db); S.board=S.old=S.table=null; S.back={}; }
   function load(){
     get(LIVE).catch(function(){ return get("/app.json"); }).then(function(d){ use(d); paint(); }).catch(function(){
       if(!S.db) $("buy").innerHTML='<div class="panel"><h2>The fares did not load</h2><p>Check your connection, then try again.</p><button class="btn" type="button" id="retry">Try again</button></div>'; });
@@ -62,7 +62,6 @@
     return ""; }
   function datesOn(){ return S.d1!==null&&!dateError(); }
   function paintDates(){
-    $("datesec").hidden=false;
     if(document.activeElement!==$("d1")) $("d1").value=toDMY(S.d1); if(document.activeElement!==$("d2")) $("d2").value=toDMY(S.d2);
     $("flex").value=S.flex; $("dclear").hidden=S.d1===null&&S.d2===null;
     var e=S.derr||dateError(); $("derr").textContent=e; $("derr").hidden=!e;
@@ -76,14 +75,14 @@
         '<p class="note">Unless it says round-trip ticket, each price adds single tickets together. You check in again at every change, and a missed connection is not covered.</p>'; }
     $("dates").innerHTML=h;
   }
-  function autoSlash(el){ el.addEventListener("input",function(){ var d=el.value.replace(/\D/g,"").slice(0,8);
-    el.value=d.length>4?d.slice(0,2)+"/"+d.slice(2,4)+"/"+d.slice(4):d.length>2?d.slice(0,2)+"/"+d.slice(2):d; if(d.length===8) readDates(); }); }
+  function autoSlash(el,done){ el.addEventListener("input",function(){ var d=el.value.replace(/\D/g,"").slice(0,8);
+    el.value=d.length>4?d.slice(0,2)+"/"+d.slice(2,4)+"/"+d.slice(4):d.length>2?d.slice(0,2)+"/"+d.slice(2):d; if(d.length===8) done(); }); }
   var lastRead="";
   function readDates(){ var a=$("d1").value, b=$("d2").value, x=fromDMY(a), y=fromDMY(b), k=[a,b,S.flex].join("|");
     if(k===lastRead) return; lastRead=k;   // leaving a field without a change must not redraw the list under the finger
     S.derr=(a&&x===null)||(b&&y===null)?"Enter each date as DD/MM/YYYY, for example 11/03/2027.":"";
-    if(!S.derr){ if(x!==null) S.trip=y!==null?"rt":"ow"; S.d1=x; S.d2=y; } S.outKey=S.backKey=null; S.dAll=false; S.now=false; store("fc-dates",{a:S.d1,b:S.d2,f:S.flex}); paint(); }
-  ["d1","d2"].forEach(function(i){ autoSlash($(i)); $(i).addEventListener("change",readDates); });
+    if(!S.derr){ S.d1=x; S.d2=y; } S.outKey=S.backKey=null; S.dAll=false; S.now=false; store("fc-dates",{a:S.d1,b:S.d2,f:S.flex}); paint(); }
+  ["d1","d2"].forEach(function(i){ autoSlash($(i),readDates); $(i).addEventListener("change",readDates); });
   $("flex").addEventListener("change",function(){ S.flex=+$("flex").value; readDates(); });
   $("dclear").addEventListener("click",function(){ S.d1=S.d2=null; $("d1").value=$("d2").value=""; readDates(); });
 
@@ -109,13 +108,26 @@
   function fill(q){ q=q.trim().toLowerCase();
     shown=options(S.open).filter(function(o){return !q||(label(o.c)+" "+FC.country(o.c)+" "+(o.c===ANY?"":FC.airport(o.c))+" "+o.c).toLowerCase().indexOf(q)>=0;}); hi=0;
     $("route").querySelector(".pop ul").innerHTML=shown.length?shown.map(function(o,i){ return '<li role="option" data-c="'+o.c+'" aria-selected="'+(i===0)+'"><span><b>'+esc(label(o.c))+'</b><small>'+(o.c===ANY?'Whichever start is cheapest':esc(FC.country(o.c)+". "+FC.airport(o.c)))+'</small></span>'+(o.p?'<span class="hint">from <span class="px">'+money(o.p)+'</span></span>':'')+'</li>'; }).join(""):'<li class="none">No tracked city matches.</li>'; }
-  function setHash(){ try{ history.replaceState(null,"",S.to?"#"+S.from+"-"+S.to+(S.trip==="rt"?"-RT":""):location.pathname); }catch(e){} }
-  function readHash(){ var m=/^#([A-Z]{3})-([A-Z]{3})(-RT)?$/.exec(location.hash); if(m){ S.from=m[1]; S.to=m[2]; S.trip=m[3]?"rt":"ow"; } }
-  function choose(k,c){ S[k]=c; S.now=false; S.open=null; S.outKey=S.backKey=null; if(k==="from"&&S.to&&reach()[S.to]===undefined) S.to=null; setHash(); paint(); }
-  $("seg").addEventListener("click",function(ev){ var b=ev.target.closest("[data-trip]"); if(b){ S.trip=b.dataset.trip; S.outKey=S.backKey=null; setHash(); paintSeg(); paintOut(); } });
+  /* ---------- tabs, and the phone's Back button ---------- */
+  var TABS=["today","dates","places","budget"], scroll={};
+  function hashNow(){ return S.tab!=="places"?"#"+S.tab:S.to?"#"+S.from+"-"+S.to+(S.trip==="rt"?"-RT":""):"#places"; }
+  function snap(){ return {tab:S.tab,from:S.from,to:S.to,trip:S.trip,now:S.now,fix:S.fix,useDates:S.useDates,outKey:S.outKey,backKey:S.backKey}; }
+  function setHash(push){ try{ history[push?"pushState":"replaceState"](snap(),"",hashNow()); }catch(e){} }
+  function readHash(){ var h=location.hash.slice(1), m=/^([A-Z]{3})-([A-Z]{3})(-RT)?$/.exec(h);
+    if(m){ S.tab="places"; S.from=m[1]; S.to=m[2]; S.trip=m[3]?"rt":"ow"; S.now=S.useDates=false; S.fix=S.outKey=S.backKey=null; } else S.tab=TABS.indexOf(h)>=0?h:"today"; }
+  function go(tab){   // a second tap on the open tab goes to its top
+    if(tab===S.tab){ window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"}); return; }
+    scroll[S.tab]=window.scrollY; S.tab=tab; S.open=null; setHash(true); paint(); window.scrollTo(0,scroll[tab]||0); }
+  if("scrollRestoration" in history) history.scrollRestoration="manual";
+  window.addEventListener("popstate",function(ev){ scroll[S.tab]=window.scrollY; S.open=null;
+    if(ev.state&&ev.state.tab) Object.keys(ev.state).forEach(function(k){S[k]=ev.state[k];}); else readHash();
+    if(S.db){ paint(); window.scrollTo(0,scroll[S.tab]||0); } });
+  $("tabbar").addEventListener("click",function(ev){ var a=ev.target.closest("[data-tab]"); if(!a||ev.metaKey||ev.ctrlKey) return; ev.preventDefault(); if(S.db) go(a.dataset.tab); });
+  function choose(k,c){ S[k]=c; S.now=false; S.fix=null; S.open=null; S.outKey=S.backKey=null; if(k==="from"&&S.to&&reach()[S.to]===undefined) S.to=null; setHash(); paint(); }
+  $("seg").addEventListener("click",function(ev){ var b=ev.target.closest("[data-trip]"); if(b){ S.trip=b.dataset.trip; S.fix=null; S.outKey=S.backKey=null; setHash(); paintSeg(); paintOut(); } });
   $("route").addEventListener("click",function(ev){
     var li=ev.target.closest("li[data-c]"); if(li){ choose(S.open,li.dataset.c); return; }
-    if(ev.target.closest("#swap")){ if(S.to&&S.db.adj[S.to]){ var f=S.from===ANY?"BWN":S.from; S.from=S.to; S.to=f; S.open=null; S.outKey=S.backKey=null; if(reach()[S.to]===undefined) S.to=null; setHash(); paint(); } return; }
+    if(ev.target.closest("#swap")){ if(S.to&&S.db.adj[S.to]){ var f=S.from===ANY?"BWN":S.from; S.from=S.to; S.to=f; S.fix=null; S.now=false; S.open=null; S.outKey=S.backKey=null; if(reach()[S.to]===undefined) S.to=null; setHash(); paint(); } return; }
     var b=ev.target.closest(".pick"); if(b){ var k=b.parentNode.dataset.k; S.open=S.open===k?null:k; paintRoute(); } });
   $("route").addEventListener("input",function(ev){ if(ev.target.matches(".pop input")) fill(ev.target.value); });
   $("route").addEventListener("keydown",function(ev){ if(!S.open) return;
@@ -124,6 +136,37 @@
       [].forEach.call($("route").querySelectorAll(".pop li"),function(li,i){ li.setAttribute("aria-selected",i===hi); if(i===hi) li.scrollIntoView({block:"nearest"}); }); }
     if(ev.key==="Enter"&&shown[hi]&&ev.target.matches(".pop input")){ ev.preventDefault(); choose(S.open,shown[hi].c); } });
   document.addEventListener("click",function(ev){ if(S.open&&!ev.target.closest(".field")){ S.open=null; paintRoute(); } });
+
+  /* ---------- budget: round trips closest to an amount ---------- */
+  function readBudget(){ var a=$("b1").value, b=$("b2").value, x=fromDMY(a), y=fromDMY(b), T=S.db.today, n=parseInt($("amt").value.replace(/\D/g,""),10)||null, st=$("stay").value, fl=+$("bflex").value;
+    var k=[n,a,b,fl,st].join("|"); if(k===S.bKey) return; S.bKey=k;
+    S.berr=(a&&x===null)||(b&&y===null)?"Enter each date as DD/MM/YYYY, for example 11/03/2027.":x!==null&&x<=T?"Choose an outbound date after today.":y!==null&&y<=(x===null?T:x)?"The return date must be after the outbound date.":"";
+    S.amt=n; S.bflex=fl; S.stay=st; if(!S.berr){ S.b1=x; S.b2=y; } S.gAll=false; store("fc-budget",{amt:S.amt,a:S.b1,b:S.b2,f:S.bflex,s:S.stay}); paintBudget(); }
+  $("amt").addEventListener("input",function(){ $("amt").value=$("amt").value.replace(/\D/g,""); if(S.db) readBudget(); });
+  ["b1","b2"].forEach(function(i){ autoSlash($(i),readBudget); $(i).addEventListener("change",readBudget); });
+  ["bflex","stay"].forEach(function(i){ $(i).addEventListener("change",readBudget); });
+  $("bclear").addEventListener("click",function(){ $("b1").value=$("b2").value=""; readBudget(); });
+  function budgetRow(x){
+    var d=S.amt-x.total, gap=d>0?'<span class="gap under">'+money(d)+' under budget</span>':d<0?'<span class="gap over">'+money(-d)+' over budget</span>':'<span class="gap under">Exactly your budget</span>';
+    var n=x.homeDay-(x.rt?x.rt.out:x.out.last), o=x.others.map(function(q){return FC.STARTNAME[q.start]+" "+money(q.total);}).join(", ");
+    return '<button type="button" class="row" data-go="'+x.c+'" data-from="'+x.start+'"><span><b>'+esc(N(x.c))+'</b> <small>'+esc(FC.country(x.c)+". "+n+" night"+(n===1?"":"s")+" away")+'</small>'+
+      (x.rt?'<small>Round-trip ticket, nonstop. '+esc(F(x.rt.out)+" to "+F(x.rt.back))+'</small>':'<small>Out: '+esc(when(x.out)+". "+stops(x.out))+'</small><small>Home: '+esc(when(x.home)+". "+stops(x.home))+'</small>')+startTag(x.start)+
+      (x.more.length?'<small>Other dates: '+esc(x.more.map(function(m){return F(m.out,true)+" to "+F(m.home,true)+", "+money(m.total);}).join("; "))+'</small>':'')+
+      '<small>'+(o?'Or from '+esc(o)+'. ':'')+ageHtml(x.seen)+'</small></span><span class="o-price px">'+money(x.total)+'<small>out and home</small>'+gap.replace('class="gap','style="font:600 13px/1.3 var(--body);display:block;white-space:normal;max-width:11ch;margin-left:auto" class="gap')+'</span></button>';
+  }
+  function paintBudget(){
+    $("staybox").hidden=S.b1!==null&&S.b2!==null; $("bclear").hidden=!$("b1").value&&!$("b2").value; $("berr").textContent=S.berr||""; $("berr").hidden=!S.berr;
+    if(S.berr||!S.amt){ $("budget").innerHTML=""; return; }
+    if(!S.table) S.table=FC.roundTable(S.cur);
+    var st=S.stay.split("-"), all=FC.rounds(S.table,{out:S.b1,home:S.b2,flex:S.bflex,min:+st[0],max:+st[1]}), R=S.found=FC.budget(all,S.amt), h="";
+    var low=all.slice().sort(function(x,y){return x.total-y.total;})[0], wide=(S.b1!==null||S.b2!==null)&&S.bflex<7?' <button type="button" class="linkbtn" data-act="bwide">Search 7 days either side</button>':'';
+    if(!low) h='<p class="note">No round trip is recorded for these dates yet. Try other dates or more nights.'+wide+'</p>';
+    else if(!R.length) h='<p class="note">No round trip is close to '+money(S.amt)+'. The lowest one recorded is '+esc(N(low.c))+' at '+money(low.total)+', starting in '+esc(FC.STARTNAME[low.start])+'.'+wide+'</p>';
+    else h='<div class="rows">'+(S.gAll?R:R.slice(0,10)).map(budgetRow).join("")+'</div>'+
+      (R.length>10?'<p class="more"><button type="button" class="linkbtn" data-act="gall">'+(S.gAll?"Show the 10 closest":"Show all "+R.length+" destinations")+'</button></p>':'')+
+      '<p class="note">Each destination shows its lowest round trip checked in the last '+FC.CURRENT+' days. Results can be up to 10% over your budget. Unless it says round-trip ticket, the price adds single tickets together, and a missed connection is not covered. Bags and the trip to Miri or Kota Kinabalu are not included.</p>';
+    $("budget").innerHTML=h;
+  }
 
   /* ---------- 4. the chosen route ---------- */
   function optRow(t,attr,sel,tagStart){ var v=FC.verdict(t);
@@ -134,23 +177,26 @@
   function paintOut(){
     if(!S.to){ var m=reach(), top=Object.keys(m).sort(function(a,b){return m[a]-m[b];}).slice(0,8);
       $("out").innerHTML='<div class="panel"><h2>Where to?</h2><p>Choose a destination above, or start with one of the cheapest from '+esc(label(S.from))+'.</p><div class="chips">'+top.map(function(c){return '<button type="button" data-go="'+c+'"><b>'+esc(N(c))+'</b><small>'+esc(FC.country(c))+'</small><span class="px">'+money(m[c])+'</span></button>';}).join("")+'</div></div>'; return; }
-    var db=S.now?S.cur:S.db, T=S.db.today, on=datesOn(), a=on?Math.max(T+1,S.d1-S.flex):T+1, b=on?S.d1+S.flex:T+400, outs=[];
+    var db=S.now?S.cur:S.db, T=S.db.today, on=S.useDates&&!S.fix&&datesOn(), a=S.fix?S.fix.out:on?Math.max(T+1,S.d1-S.flex):T+1, b=S.fix?S.fix.out:on?S.d1+S.flex:T+400, outs=[];
     if(on&&S.trip==="rt"&&S.d2!==null) b=Math.min(b,S.d2+S.flex-1);
     starts().forEach(function(s){ outs=outs.concat(FC.ways(db,s,S.to,a,b)); }); outs.sort(function(x,y){return x.total-y.total;});
     var title=esc(label(S.from))+' to '+esc(N(S.to)), h="";
-    function ticketsFor(st){ return S.trip!=="rt"?[]:(db.rt[st+"-"+S.to]||[]).filter(function(q){ return !on||(q.out>=a&&q.out<=b&&(S.d2===null||Math.abs(q.back-S.d2)<=S.flex)); }).sort(function(x,y){return x.p-y.p;}); }
+    if(S.fix) h='<p class="using">Showing the budget trip you chose, '+esc(F(S.fix.out,true)+" to "+F(S.fix.home))+'. <button type="button" class="linkbtn" data-act="clear">Show any date</button></p>';
+    else if(on) h='<p class="using">Using your dates, '+esc(S.d2===null?F(S.d1):F(S.d1,true)+" to "+F(S.d2))+(S.flex?", "+S.flex+" days either side":"")+'. <button type="button" class="linkbtn" data-act="clear">Show any date</button></p>';
+    else if(datesOn()) h='<p class="using">Showing any date. <button type="button" class="linkbtn" data-act="mydates">Use my dates from '+esc(F(S.d1,true))+'</button></p>';
+    function ticketsFor(st){ return S.trip!=="rt"?[]:(db.rt[st+"-"+S.to]||[]).filter(function(q){ return S.fix?q.out===S.fix.out&&q.back===S.fix.home:!on||(q.out>=a&&q.out<=b&&(S.d2===null||Math.abs(q.back-S.d2)<=S.flex)); }).sort(function(x,y){return x.p-y.p;}); }
     if(!outs.length){ var only=null; starts().forEach(function(s){ var q=ticketsFor(s)[0]; if(q&&(!only||q.p<only.r.p)) only={s:s,r:q}; });
-      if(only){ $("out").innerHTML='<section class="sec"><h3>Only a round-trip ticket is recorded</h3><p class="lede">No single outbound fare is recorded for these dates.</p></section>'+plan(null,null,only.r,only.s)+monthSec(); return; } $("out").innerHTML='<div class="panel"><h2>No outbound fare recorded for these dates</h2><p>The tracker has no price from '+title+' between '+esc(F(a,true)+" and "+F(b))+'.</p>'+(S.flex<7?'<button class="btn" type="button" data-act="wide">Search 7 days either side</button>':'')+'<button class="btn alt" type="button" data-act="clear">Show any date</button></div>'+monthSec(); return; }
+      if(only){ $("out").innerHTML=h+'<section class="sec"><h3>Only a round-trip ticket is recorded</h3><p class="lede">No single outbound fare is recorded for these dates.</p></section>'+plan(null,null,only.r,only.s)+monthSec(); return; } $("out").innerHTML=h+'<div class="panel"><h2>No outbound fare recorded for these dates</h2><p>The tracker has no price from '+title+' between '+esc(F(a,true)+" and "+F(b))+'.</p>'+(S.flex<7?'<button class="btn" type="button" data-act="wide">Search 7 days either side</button>':'')+'<button class="btn alt" type="button" data-act="clear">Show any date</button></div>'+monthSec(); return; }
     var out=(S.outKey&&byKey(outs,S.outKey))||FC.pick(outs);
-    h+='<section class="sec"><h3>Choose your way there</h3><p class="lede">'+outs.length+' tracked way'+(outs.length===1?'':'s')+(on?', '+esc(F(a,true)+" to "+F(b)):', each on its cheapest date')+'.</p><div class="opts">'+short(outs,out).map(function(t){return optRow(t,"data-out",t===out,true);}).join("")+'</div>'+(S.now?'<p class="more">Only fares checked in the last '+FC.CURRENT+' days are shown. <button type="button" class="linkbtn" data-act="older">Include older prices</button></p>':'')+'</section>';
+    h+='<section class="sec"><h3>Choose your way there</h3><p class="lede">'+outs.length+' tracked way'+(outs.length===1?'':'s')+(S.fix?', leaving '+esc(F(a)):on?', '+esc(F(a,true)+" to "+F(b)):', each on its cheapest date')+'.</p><div class="opts">'+short(outs,out).map(function(t){return optRow(t,"data-out",t===out,true);}).join("")+'</div>'+(S.now&&!S.fix?'<p class="more">Only fares checked in the last '+FC.CURRENT+' days are shown. <button type="button" class="linkbtn" data-act="older">Include older prices</button></p>':'')+'</section>';
     var home=null, rt=null;
     if(S.trip==="rt"){
-      var ha=out.last+1, hb=out.last+30; if(on&&S.d2!==null){ ha=Math.max(ha,S.d2-S.flex); hb=S.d2+S.flex; }
+      var ha=out.last+1, hb=out.last+30; if(S.fix) ha=hb=S.fix.home; else if(on&&S.d2!==null){ ha=Math.max(ha,S.d2-S.flex); hb=S.d2+S.flex; }
       var backs=FC.ways(db,S.to,out.start,ha,hb);
       var rts=ticketsFor(out.start); rt=rts[0]||null;
       home=(S.backKey&&byKey(backs,S.backKey))||FC.pick(backs);
       if(rt&&(S.backKey==="RT"||(!S.backKey&&(!home||rt.p<out.total+home.total)))) home=null; else if(home) rt=null;
-      h+='<section class="sec"><h3>Choose your way home</h3><p class="lede">'+esc(on&&S.d2!==null?"Leaving "+F(ha,true)+" to "+F(hb):"Leaving within 30 days of your outbound flight")+', ending in '+esc(N(out.start))+' where you started.</p><div class="opts">'+
+      h+='<section class="sec"><h3>Choose your way home</h3><p class="lede">'+esc(S.fix?"Leaving "+F(ha):on&&S.d2!==null?"Leaving "+F(ha,true)+" to "+F(hb):"Leaving within 30 days of your outbound flight")+', ending in '+esc(N(out.start))+' where you started.</p><div class="opts">'+
         (rts[0]?'<button type="button" class="opt" data-back="RT" aria-pressed="'+!home+'" style="border-radius:10px"><span class="dot" aria-hidden="true"></span><span><span class="o-route">One round-trip ticket</span><span class="o-desc">'+esc("Replaces both singles. "+F(rts[0].out)+" to "+F(rts[0].back))+'</span><span class="o-when">'+ageHtml(rts[0].seen)+'</span></span><span></span><span class="o-price px">'+money(rts[0].p)+'<small>both ways</small></span></button>':'')+
         short(backs,home).map(function(t){return optRow(t,"data-back",t===home,false);}).join("")+'</div>'+(backs.length||rts[0]?'':'<p class="note">No fare home is recorded for this period yet.</p>')+'</section>';
     }
@@ -176,22 +222,33 @@
   }
 
   document.addEventListener("click",function(ev){
-    var g=ev.target.closest("[data-go]"); if(g){ var fromBoard=!!g.closest("#buy"); if(g.dataset.from) S.from=g.dataset.from;
-      if(fromBoard){ S.trip="ow"; S.d1=S.d2=null; S.derr=""; $("d1").value=$("d2").value=""; lastRead=["","",S.flex].join("|"); } else if(g.closest("#dates")) S.trip=S.d2!==null?"rt":"ow";
-      S.to=g.dataset.go; S.now=fromBoard&&S.board.some(function(x){return x.c===S.to;}); S.open=null; S.outKey=S.backKey=null; setHash(); paint(); $("seg").scrollIntoView({block:"start"}); return; }
+    var g=ev.target.closest("[data-go]"); if(g){ var src=S.tab; if(g.dataset.from) S.from=g.dataset.from; S.to=g.dataset.go; S.open=null; S.outKey=S.backKey=S.fix=null; S.now=false; S.useDates=false;
+      if(src==="today"){ S.trip="ow"; S.now=S.board.some(function(x){return x.c===S.to;}); }
+      if(src==="dates"){ S.trip=S.d2!==null?"rt":"ow"; S.useDates=true; }
+      if(src==="budget"){ var x=S.found.filter(function(q){return q.c===S.to;})[0]; S.trip="rt"; S.now=true; S.fix={out:x.outDay,home:x.homeDay}; S.outKey=x.rt?null:FC.key(x.out); S.backKey=x.rt?"RT":FC.key(x.home); }
+      if(src!=="places") scroll[src]=window.scrollY; S.tab="places"; setHash(src!=="places"); paint(); window.scrollTo(0,0); return; }
     var o=ev.target.closest("[data-out]"); if(o){ S.outKey=o.dataset.out; S.backKey=null; paintOut(); return; }
     var b=ev.target.closest("[data-back]"); if(b){ S.backKey=b.dataset.back; paintOut(); return; }
     var x=ev.target.closest("[data-act]"); if(!x) return; var k=x.dataset.act;
     if(k==="ball"){ S.bAll=!S.bAll; paintBuy(); } if(k==="dall"){ S.dAll=!S.dAll; paintDates(); }
-    if(k==="older"){ S.now=false; S.outKey=S.backKey=null; paintOut(); } if(k==="wide"){ S.flex=7; readDates(); } if(k==="clear"){ $("d1").value=$("d2").value=""; readDates(); }
+    if(k==="older"){ S.now=false; S.outKey=S.backKey=null; paintOut(); } if(k==="wide"){ S.flex=7; readDates(); }
+    if(k==="clear"){ S.useDates=false; S.fix=null; S.now=false; S.outKey=S.backKey=null; setHash(); paintOut(); }
+    if(k==="mydates"){ S.useDates=true; S.trip=S.d2!==null?"rt":"ow"; S.outKey=S.backKey=null; setHash(); paintSeg(); paintOut(); }
+    if(k==="gall"){ S.gAll=!S.gAll; paintBudget(); } if(k==="bwide"){ S.bflex=7; $("bflex").value=7; readBudget(); }
   });
   function paint(){
     var y=window.scrollY, n=S.db.today-S.db.newest;
     $("src").textContent="Fares last checked "+F(S.db.newest)+". "+S.db.count+" routes tracked.";
     $("stale").innerHTML=n>1?'<p class="stale">The newest prices are '+n+' days old. The nightly search may have stopped.</p>':'';
-    paintBuy(); paintDates(); paintSeg(); paintRoute(); paintOut(); window.scrollTo(0,y);
+    TABS.forEach(function(t){ $("s-"+t).hidden=t!==S.tab; });
+    [].forEach.call($("tabbar").children,function(a){ if(a.dataset.tab===S.tab) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
+    if(S.tab==="today") paintBuy(); else if(S.tab==="dates") paintDates(); else if(S.tab==="budget") paintBudget(); else { paintSeg(); paintRoute(); paintOut(); }
+    window.scrollTo(0,y);
   }
   var sd=store("fc-dates"); if(sd&&typeof sd.a==="number"&&sd.a>FC.todayBN()){ S.d1=sd.a; S.d2=typeof sd.b==="number"?sd.b:null; } if(sd&&[0,3,7].indexOf(sd.f)>=0) S.flex=sd.f;
-  readHash(); window.addEventListener("hashchange",function(){ readHash(); if(S.db) paint(); });
+  var sb=store("fc-budget"); if(sb){ if(sb.amt>0) S.amt=sb.amt; if([0,3,7].indexOf(sb.f)>=0) S.bflex=sb.f; if(/^(2-15|2-4|5-8|9-15)$/.test(sb.s)) S.stay=sb.s;
+    if(sb.a>FC.todayBN()) S.b1=sb.a; if(sb.b>FC.todayBN()) S.b2=sb.b; }
+  $("amt").value=S.amt||""; $("b1").value=toDMY(S.b1); $("b2").value=toDMY(S.b2); $("bflex").value=S.bflex; $("stay").value=S.stay;
+  var hs=history.state; if(hs&&hs.tab) Object.keys(hs).forEach(function(k){S[k]=hs[k];}); else readHash(); setHash();
   load();
 })();
