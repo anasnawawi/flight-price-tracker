@@ -1,0 +1,4 @@
+run 2026-12-26 nightly-KUL source=travelpayouts fx=open.er-api.com routes=63
+fail route KUL-SIA: HTTP Error 400: Bad Request
+fail route SIA-KUL: HTTP Error 400: Bad Request
+done rows=3803 requests=734 failures=2
