@@ -1,0 +1,3 @@
+run 2026-12-27 weekly-ALL source=serpapi fx=open.er-api.com routes=4
+monthly round-trip limit 250, 247 left this month
+done rows=34 requests=48 failures=0
