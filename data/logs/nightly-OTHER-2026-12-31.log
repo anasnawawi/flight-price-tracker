@@ -1,0 +1,5 @@
+run 2026-12-31 nightly-OTHER source=travelpayouts fx=open.er-api.com routes=65
+fail route BJS-SIA: HTTP Error 400: Bad Request
+fail route HKG-SIA: HTTP Error 400: Bad Request
+fail route SIA-KMG: HTTP Error 400: Bad Request
+done rows=3250 requests=747 failures=3

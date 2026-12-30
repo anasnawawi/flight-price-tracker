@@ -1,0 +1,2 @@
+run 2026-12-31 nightly-MYY source=travelpayouts fx=open.er-api.com routes=2
+done rows=9 requests=24 failures=0
