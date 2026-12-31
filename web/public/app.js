@@ -174,7 +174,7 @@
   /* ---------- 4. the chosen route ---------- */
   function optRow(t,attr,sel,tagStart){ var v=FC.verdict(t);
     return '<button type="button" class="opt" '+attr+'="'+FC.key(t)+'" aria-pressed="'+sel+'" style="border-radius:10px"><span class="dot" aria-hidden="true"></span><span><span class="o-route">'+route(t)+'</span><span class="o-desc">'+(tagStart?startTag(t.start)+'<br>':'')+dt(when(t))+'<br>'+esc(stops(t))+'</span>'+'<span class="o-when">'+ageHtml(t.seen)+'</span></span><span class="tag '+v.cls+'">'+esc(v.tag)+'</span><span class="o-price px">'+money(t.total)+'<small>one way</small></span></button>'; }
-  function short(l,sel){ var r=l.slice(0,5); if(sel&&r.indexOf(sel)<0) r.push(sel); var n=l.filter(function(t){return t.flights===1&&!t.stops;})[0]; if(n&&r.indexOf(n)<0) r.push(n); return r; }
+  function short(l,sel){ var r=l.slice(0,5); if(sel&&r.indexOf(sel)<0) r.push(sel); var n=l.filter(function(t){return t.flights===1;})[0]; if(n&&r.indexOf(n)<0) r.push(n); return r; }
   function byKey(l,k){ return l.filter(function(t){return FC.key(t)===k;})[0]||null; }
   function legList(t){ return '<ol class="legs">'+t.legs.map(function(l){ return '<li><span class="od">'+esc(N(l.o))+'<i aria-hidden="true">→</i>'+esc(N(l.d))+'</span><span class="amt px">'+money(l.f.p)+'</span><span class="meta">'+dt(F(l.day))+'. '+(l.f.s?'One ticket, '+l.f.s+' stop'+(l.f.s>1?'s':'')+'. ':'')+ageHtml(l.f.seen)+'. Lowest seen for this date '+money(l.f.low)+'.<br><a href="'+esc(FC.live(l.o,l.d,l.day))+'" target="_blank" rel="noopener">Check the live price on Google Flights</a></span></li>'; }).join("")+'</ol>'; }
   function paintOut(){
