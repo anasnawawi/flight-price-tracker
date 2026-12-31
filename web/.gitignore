@@ -2,3 +2,4 @@ node_modules/
 .vercel/
 public/app.json
 public/history.json
+public/buy.json

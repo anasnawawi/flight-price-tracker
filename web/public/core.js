@@ -29,6 +29,7 @@ var FC = (function(){
   var STARTS=["BWN","MYY","BKI"];             // Brunei, plus the two airports reachable by road
   var STARTNAME={BWN:"Brunei",MYY:"Miri",BKI:"Kota Kinabalu"};
   var MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"], DOW=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+  var LONG=["January","February","March","April","May","June","July","August","September","October","November","December"];
   var MAXF=3, CURRENT=7;                      // a full search cycle takes 7 nights, so older than that is not current
 
   // latitude, longitude: used only to reject silly detours
@@ -42,7 +43,7 @@ var FC = (function(){
   function fmt(n,noYear){ var d=new Date(n*864e5); return DOW[d.getUTCDay()]+" "+d.getUTCDate()+" "+MON[d.getUTCMonth()]+(noYear?"":" "+d.getUTCFullYear()); }
 
   function parse(doc,today){
-    var b=dayNum(doc.built), db={built:b,today:today,adj:{},into:{},rt:{},timing:{},count:0,newest:0,air:{}};
+    var b=dayNum(doc.built), db={lead:doc.lead||[],built:b,today:today,adj:{},into:{},rt:{},timing:{},count:0,newest:0,air:{}};
     Object.keys(doc.routes).forEach(function(k){
       var o=k.slice(0,3), d=k.slice(4), x=doc.routes[k], e={o:o,d:d,km:km(o,d),f:{}}, any=false; db.count++;
       x.o.forEach(function(r){ var day=b+r[0], seen=b+r[2]; if(seen>db.newest) db.newest=seen;
@@ -196,17 +197,35 @@ var FC = (function(){
   // cheapest first-flight day in each of the next 12 months for one or more starts
   function months(db,starts,d){
     var map=inTo(db,d,starts), y=+dayIso(db.today).slice(0,4), m=+dayIso(db.today).slice(5,7)-1, out=[], idx={};
-    for(var i=0;i<12;i++){ var yy=y+Math.floor((m+i)/12), mm=(m+i)%12; idx[yy+"-"+mm]=i; out.push({label:MON[mm],year:(i===0||mm===0)?"’"+String(yy).slice(2):"",best:null}); }
+    for(var i=0;i<12;i++){ var yy=y+Math.floor((m+i)/12), mm=(m+i)%12; idx[yy+"-"+mm]=i; out.push({key:yy+"-"+(mm<9?"0":"")+(mm+1),name:LONG[mm]+" "+yy,label:MON[mm],year:(i===0||mm===0)?"’"+String(yy).slice(2):"",best:null}); }
     starts.forEach(function(s){ var r=map[s]||{}; Object.keys(r).forEach(function(day){ var iso=dayIso(+day), i=idx[(+iso.slice(0,4))+"-"+(+iso.slice(5,7)-1)];
       if(i===undefined) return; r[day].forEach(function(x){ if(!out[i].best||x.c<out[i].best.total) out[i].best=trip(unroll(x)); }); }); });
     return out;
   }
-  // Price now against the lowest in the nightly record.
+  var METHOD="2027-01-01", ENOUGH=30, STRONG=90;   // nights searched the same way; nights needed for a verdict
+  // Price now against the nightly record. A verdict needs ENOUGH nights searched the same way.
   function standing(nights,c,now,today){
-    var all={p:now,day:today}, n=0;
-    Object.keys(nights||{}).sort().forEach(function(k){ var r=nights[k][c], d=dayNum(k); if(!r||d>today) return;
-      n++; if(r[0]<all.p||(r[0]===all.p&&d<all.day)) all={p:r[0],day:d}; });
-    return {all:all,n:n,over:now/all.p-1,good:n>=7&&now<=all.p*1.05};
+    function scan(from){ var all={p:now,day:today}, n=0; Object.keys(nights||{}).sort().forEach(function(k){ var r=nights[k][c], d=dayNum(k); if(!r||d>today||k<from) return;
+      n++; if(r[0]<all.p||(r[0]===all.p&&d<all.day)) all={p:r[0],day:d}; }); return {all:all,n:n}; }
+    var same=scan(METHOD), any=scan(""), ok=same.n>=ENOUGH, use=ok?same:any, over=now/use.all.p-1;
+    return {all:use.all,n:same.n,seen:any.n,over:over,near:any.n>=7&&over<=.05,good:ok&&over<=.05};
+  }
+  // When to buy for one travel month ("2027-11"). Google Flights: international fares are usually in their low
+  // range 50 to 133 days before departure. The record adds whether today's price is low for that month.
+  function buyGuide(buy,c,key,price,today){
+    var first=dayNum(key+"-01"), left=first-today, g={from:first-133,to:first-50,left:left,n:0,low:null,over:null};
+    var s=buy&&buy.dest&&buy.dest[c]&&buy.dest[c][key];
+    if(s){ g.n=s.n; s.h.forEach(function(x){ if(!g.low||x[1]<g.low.p) g.low={p:x[1],day:dayNum(buy.since)+x[0]}; }); if(price!==null&&price<g.low.p) g.low={p:price,day:today}; }
+    if(price!==null&&g.low) g.over=price/g.low.p-1;
+    var ok=g.n>=ENOUGH&&g.over!==null; g.near=ok&&g.over<=.05;
+    g.evidence=g.n>=STRONG?"Good evidence, "+g.n+" nights":g.n>=ENOUGH?"Early evidence, "+g.n+" nights":"Still learning, "+g.n+" of "+ENOUGH+" nights";
+    var win=fmt(g.from,true)+" to "+fmt(g.to), pct=ok?Math.round(100*g.over):0;
+    if(price===null){ g.cls="s-idle"; g.tag="No fare recorded"; g.text="Usual low period: "+win+"."; }
+    else if(left<30){ g.cls="s-buy"; g.tag="Buy soon"; g.text="Fares usually rise in the last 30 days."; }
+    else if(left<50){ g.cls="s-buy"; g.tag="Buy soon"; g.text="The usual low period ended "+fmt(g.to)+". Fares usually rise from here."; }
+    else if(left<=133){ g.cls=ok&&!g.near?"s-wait":"s-buy"; g.tag=g.near?"Best time to buy":ok?pct+"% above its low":"In the usual low period"; g.text="Buy by "+fmt(g.to)+"."+(ok&&!g.near?" It has been as low as B$"+g.low.p+".":""); }
+    else { g.cls=g.near?"s-buy":"s-idle"; g.tag=g.near?"Low so far":"Early"; g.text="Usual low period: "+win+"."+(g.near?" Buying now is also reasonable.":""); }
+    return g;
   }
   function verdict(t){   // against the lowest price ever seen for the same flights on the same dates
     var low=0, n=Infinity; t.legs.forEach(function(l){ low+=l.f.low; n=Math.min(n,l.f.n); });
@@ -220,6 +239,6 @@ var FC = (function(){
   function airport(c){ return PLACES[c]?PLACES[c][2]:"Airport code "+c; }
   function live(o,d,day,back){ return "https://www.google.com/travel/flights?q="+encodeURIComponent("Flights from "+o+" to "+d+" on "+dayIso(day)+(back?" through "+dayIso(back):" one way")); }
   return {STARTS:STARTS,STARTNAME:STARTNAME,CURRENT:CURRENT,parse:parse,currentOnly:currentOnly,board:board,byDates:byDates,ways:ways,months:months,lowest:lowest,roundTable:roundTable,rounds:rounds,budget:budget,
-    pick:pick,verdict:verdict,standing:standing,LONGMON:["January","February","March","April","May","June","July","August","September","October","November","December"],key:key,name:name,country:country,airport:airport,live:live,dayNum:dayNum,dayIso:dayIso,todayBN:todayBN,fmt:fmt};
+    pick:pick,verdict:verdict,standing:standing,buyGuide:buyGuide,ENOUGH:ENOUGH,LONGMON:LONG,key:key,name:name,country:country,airport:airport,live:live,dayNum:dayNum,dayIso:dayIso,todayBN:todayBN,fmt:fmt};
 })();
 if(typeof module!=="undefined") module.exports=FC;

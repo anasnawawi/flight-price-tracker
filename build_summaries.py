@@ -4,6 +4,7 @@
   summaries/index.json                 list of routes with their cheapest upcoming one-way fare
   summaries/routes/BWN-TYO.json        one file per route (small enough for a phone browser)
   summaries/app.json                   every route in one compact file; the website (web/) reads this
+  summaries/buy.json                   cheapest price per destination and travel month over time (same script)
   summaries/history.json               cheapest price per destination for each night (web/history.cjs adds a row)
 
 Per route file:
@@ -26,7 +27,7 @@ one-way. Those must be shown as TWO SINGLE FARES, NOT A ROUND-TRIP TICKET.
 Rows marked demo are always skipped. Old-tracker rows marked legacy_stored_copy (nights when the
 old tracker read stored copies of pages, not live pages) are skipped unless --include-suspect.
 """
-import argparse, csv, datetime as dt, glob, json, os, statistics, subprocess
+import argparse, csv, datetime as dt, glob, json, math, os, statistics, subprocess
 from collections import defaultdict
 
 BUCKETS = [(0, 14, "0-2 wk"), (15, 28, "2-4 wk"), (29, 56, "4-8 wk"), (57, 84, "8-12 wk"),
@@ -38,6 +39,35 @@ def bucket(days):
         if lo <= days <= hi:
             return name
     return None
+
+
+# Fares are only compared night to night when both nights were searched the same way.
+SAME_METHOD = ["2026-12-23", "2027-01-01"]   # Travelpayouts starts; more caches and tickets with stops added
+LEAD = [(1, 7), (8, 14), (15, 30), (31, 60), (61, 150), (151, 330)]
+
+
+def lead_curve(night_min):
+    """How prices move as departure gets closer, over all routes: for each "days before departure"
+    range, [from, to, average % change across the whole range, price pairs used].
+    Each pair is the same route and travel date on two nights at most 10 days apart."""
+    era = lambda n: sum(n >= s for s in SAME_METHOD)
+    ord_ = lambda s: dt.date.fromisoformat(s).toordinal()
+    tot = {b: [0.0, 0, 0] for b in LEAD}
+    for (route, trip, dep), found in night_min.items():
+        ns = sorted(found)
+        if trip != "OW" or len(ns) < 2:
+            continue
+        for a, b in zip(ns, ns[1:]):
+            gap, left = ord_(b) - ord_(a), ord_(dep) - ord_(b)
+            if gap > 10 or not era(a) or era(a) != era(b):
+                continue
+            pa, pb = (min(v[0] for v in found[n].values()) for n in (a, b))
+            for lo, hi in LEAD:
+                if lo <= left <= hi:
+                    t = tot[lo, hi]
+                    t[0] += math.log(pb / pa); t[1] += gap; t[2] += 1
+    return [[lo, hi, round(100 * (math.exp(t[0] / t[1] * (hi - lo + 1)) - 1), 1), t[2]]
+            for (lo, hi), t in tot.items() if t[2] >= 500]
 
 
 def main():
@@ -133,7 +163,7 @@ def main():
     with open(os.path.join(a.out, "index.json"), "w") as f:
         json.dump({"built": today, "currency": "BND", "routes": index}, f, separators=(",", ":"))
     with open(os.path.join(a.out, "app.json"), "w") as f:
-        json.dump({"built": today, "currency": "BND", "routes": app}, f, separators=(",", ":"))
+        json.dump({"built": today, "currency": "BND", "lead": lead_curve(night_min), "routes": app}, f, separators=(",", ":"))
     print(f"built {len(index)} route files in {a.out}/routes")
     # The nightly price record for the site's Charts tab. A failure here must never stop the fares being saved.
     try:

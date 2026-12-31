@@ -15,6 +15,7 @@ few long-haul routes. Prices are in BND. Data feeds a calendar web app (built se
 | `merge_results.py` | Joins the parallel jobs' output into `data/`, three files a month from January 2027 (`fares-YYYY-MM-01`, `-11`, `-21`). |
 | `web/` | The Fare Check website (static, hosted on Vercel). Reads `summaries/app.json`. |
 | `build_summaries.py` | Writes small per-route JSON files in `summaries/` for the app. |
+| `web/history.cjs` | Run by `build_summaries.py`. Keeps `summaries/history.json` (cheapest price per destination each night) and `summaries/buy.json` (the same for each travel month, from 1 Jan 2027). The "when to buy" guide needs 30 nights of it. Do not delete these files. |
 | `data/` | The archive: CSV files by search date, exchange rates, job logs. |
 | `legacy/` | Notes on the old Google Drive data, and the rows that could not be moved. |
 | `.github/workflows/` | `nightly.yml` (2 AM Brunei, 6 parallel jobs) and `weekly.yml` (Sunday 4 AM Brunei). |
