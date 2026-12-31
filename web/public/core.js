@@ -196,6 +196,14 @@ var FC = (function(){
       if(i===undefined) return; r[day].forEach(function(x){ if(!out[i].best||x.c<out[i].best.total) out[i].best=trip(unroll(x)); }); }); });
     return out;
   }
+  // Price now against the nightly record: the low for this calendar month, and the lowest ever recorded.
+  function standing(nights,c,now,today){
+    var month=dayIso(today).slice(0,7), m={p:now,day:today,n:0}, all={p:now,day:today,n:0};
+    Object.keys(nights||{}).sort().forEach(function(k){ var r=nights[k][c], d=dayNum(k); if(!r||d>today) return;
+      all.n++; if(r[0]<all.p||(r[0]===all.p&&d<all.day)) all={p:r[0],day:d,n:all.n};
+      if(k.slice(0,7)===month){ m.n++; if(r[0]<m.p||(r[0]===m.p&&d<m.day)) m={p:r[0],day:d,n:m.n}; } });
+    return {month:m,all:all,atLow:now<=m.p,over:now/all.p-1,good:all.n>=7&&now<=all.p*1.05};
+  }
   function verdict(t){   // against the lowest price ever seen for the same flights on the same dates
     var low=0, n=Infinity; t.legs.forEach(function(l){ low+=l.f.low; n=Math.min(n,l.f.n); });
     var over=Math.round(100*(t.total-low)/low);
@@ -208,6 +216,6 @@ var FC = (function(){
   function airport(c){ return PLACES[c]?PLACES[c][2]:"Airport code "+c; }
   function live(o,d,day,back){ return "https://www.google.com/travel/flights?q="+encodeURIComponent("Flights from "+o+" to "+d+" on "+dayIso(day)+(back?" through "+dayIso(back):" one way")); }
   return {STARTS:STARTS,STARTNAME:STARTNAME,CURRENT:CURRENT,parse:parse,currentOnly:currentOnly,board:board,byDates:byDates,ways:ways,months:months,roundTable:roundTable,rounds:rounds,budget:budget,
-    pick:pick,verdict:verdict,key:key,name:name,country:country,airport:airport,live:live,dayNum:dayNum,dayIso:dayIso,todayBN:todayBN,fmt:fmt};
+    pick:pick,verdict:verdict,standing:standing,LONGMON:["January","February","March","April","May","June","July","August","September","October","November","December"],key:key,name:name,country:country,airport:airport,live:live,dayNum:dayNum,dayIso:dayIso,todayBN:todayBN,fmt:fmt};
 })();
 if(typeof module!=="undefined") module.exports=FC;

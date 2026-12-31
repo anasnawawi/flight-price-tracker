@@ -4,6 +4,7 @@
   summaries/index.json                 list of routes with their cheapest upcoming one-way fare
   summaries/routes/BWN-TYO.json        one file per route (small enough for a phone browser)
   summaries/app.json                   every route in one compact file; the website (web/) reads this
+  summaries/history.json               cheapest price per destination for each night (web/history.cjs adds a row)
 
 Per route file:
   one_way["2027-03-14"] = {price, seen, first_seen, first_seen_days_before, low, low_seen, nights}
@@ -23,7 +24,7 @@ one-way. Those must be shown as TWO SINGLE FARES, NOT A ROUND-TRIP TICKET.
 Rows marked demo are always skipped. Old-tracker rows marked legacy_stored_copy (nights when the
 old tracker read stored copies of pages, not live pages) are skipped unless --include-suspect.
 """
-import argparse, csv, datetime as dt, glob, json, os, statistics
+import argparse, csv, datetime as dt, glob, json, os, statistics, subprocess
 from collections import defaultdict
 
 BUCKETS = [(0, 14, "0-2 wk"), (15, 28, "2-4 wk"), (29, 56, "4-8 wk"), (57, 84, "8-12 wk"),
@@ -126,6 +127,12 @@ def main():
     with open(os.path.join(a.out, "app.json"), "w") as f:
         json.dump({"built": today, "currency": "BND", "routes": app}, f, separators=(",", ":"))
     print(f"built {len(index)} route files in {a.out}/routes")
+    # The nightly price record for the site's Charts tab. A failure here must never stop the fares being saved.
+    try:
+        script = os.path.join(os.path.dirname(os.path.abspath(__file__)), "web", "history.cjs")
+        subprocess.run(["node", script, os.path.abspath(a.out)], check=True, timeout=120)
+    except Exception as e:
+        print(f"WARNING: history.json not updated: {e}")
 
 
 if __name__ == "__main__":

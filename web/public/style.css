@@ -257,3 +257,16 @@ td small{display:block;color:var(--muted);font:400 14px/1.4 var(--body)}
 .start{white-space:nowrap}
 @media (max-width:720px){.row{gap:2px 8px;padding:12px}.start{font-size:13.5px;padding:3px 9px 3px 7px;gap:4px}}
 @media (max-width:380px){.start{white-space:normal;border-radius:10px;line-height:1.25}}
+
+/* charts tab */
+.row .wide{grid-column:1/-1;min-width:0}
+.row .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.row .months{height:150px;margin-top:8px}
+.charts{margin-top:10px}
+.cnt{color:var(--muted);font-weight:500}
+#charts>.note{margin-top:14px}
+@media (min-width:900px){.rows.charts{grid-template-columns:1fr 1fr}}
+@media (max-width:720px){#s-charts .daterow{grid-template-columns:1fr}}
+@media (max-width:380px){.tabbar{padding-left:2px;padding-right:2px}.tabbar a{font-size:11.5px}}
+@media (max-width:720px){.row .months{gap:1px;margin-left:-6px;margin-right:-6px}.row .months .v{font-size:11.5px;letter-spacing:-.02em}}
+@media (max-width:380px){.row .months .v{font-size:10px}.row .months .n{font-size:10px}}

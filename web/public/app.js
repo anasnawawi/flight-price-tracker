@@ -1,17 +1,18 @@
 (function(){
   // GitHub holds the newest file the nightly job saved; /app.json is the copy from the last deploy.
-  var LIVE="https://raw.githubusercontent.com/anasnawawi/flight-price-tracker/main/summaries/app.json";
+  var LIVE="https://raw.githubusercontent.com/anasnawawi/flight-price-tracker/main/summaries/";
   var $=function(id){return document.getElementById(id);}, N=FC.name, F=FC.fmt, ANY="ANY";
-  var S={doc:null,db:null,cur:null,from:ANY,to:null,trip:"rt",d1:null,d2:null,flex:3,dAll:false,bAll:false,outKey:null,backKey:null,open:null,back:null,tab:"today",useDates:false,fix:null,amt:null,b1:null,b2:null,bflex:3,stay:"2-15",gAll:false};
+  var S={doc:null,db:null,cur:null,from:ANY,to:null,trip:"rt",d1:null,d2:null,flex:3,dAll:false,bAll:false,outKey:null,backKey:null,open:null,back:null,tab:"today",useDates:false,fix:null,amt:null,b1:null,b2:null,bflex:3,stay:"2-15",gAll:false,csort:"best",nights:{}};
   function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
   function money(n){ return "B$"+Math.round(n).toLocaleString("en"); }
   function store(k,v){ try{ if(v===undefined) return JSON.parse(localStorage.getItem(k)); localStorage.setItem(k,JSON.stringify(v)); }catch(e){ return null; } }
   function get(u){ return fetch(u,{cache:"no-cache"}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }); }
 
   /* ---------- loading ---------- */
-  function use(doc){ S.doc=doc; S.db=FC.parse(doc,FC.todayBN()); S.cur=FC.currentOnly(S.db); S.board=S.old=S.table=null; S.back={}; }
+  function use(doc){ S.doc=doc; S.db=FC.parse(doc,FC.todayBN()); S.cur=FC.currentOnly(S.db); S.board=S.old=S.table=S.cards=null; S.back={}; }
+  function file(n){ return get(LIVE+n).catch(function(){ return get("/"+n); }); }
   function load(){
-    get(LIVE).catch(function(){ return get("/app.json"); }).then(function(d){ use(d); paint(); }).catch(function(){
+    Promise.all([file("app.json"),file("history.json").catch(function(){ return {nights:{}}; })]).then(function(d){ S.nights=d[1].nights; use(d[0]); paint(); }).catch(function(){
       if(!S.db) $("buy").innerHTML='<div class="panel"><h2>The fares did not load</h2><p>Check your connection, then try again.</p><button class="btn" type="button" id="retry">Try again</button></div>'; });
   }
   document.addEventListener("click",function(ev){ if(ev.target.id==="retry") load(); });
@@ -33,9 +34,10 @@
     return '<button type="button" data-go="'+x.c+'" data-from="'+t.start+'"><span><b>'+esc(N(x.c))+'</b><small>'+esc(FC.country(x.c))+'</small>'+startTag(t.start)+'<small>'+dt(when(t))+'</small><small>'+esc(stops(t))+'</small>'+
       '<small>'+(o?'Or from '+esc(o)+'. ':'')+ageHtml(t.seen)+'</small></span><span class="px">'+money(t.total)+'<small>one way</small></span></button>';
   }
+  function boardNow(){ if(!S.board){ S.board=FC.board(S.cur); var have={}; S.board.forEach(function(x){have[x.c]=1;});
+      S.old=FC.board(S.db).filter(function(x){return !have[x.c];}); } return S.board; }
   function paintBuy(){
-    if(!S.board){ S.board=FC.board(S.cur); var have={}; S.board.forEach(function(x){have[x.c]=1;});
-      S.old=FC.board(S.db).filter(function(x){return !have[x.c];}); }
+    boardNow();
     var list=S.bAll?S.board:S.board.slice(0,12), h='<section class="buynow"><h2>Cheapest tickets if you buy today</h2><p>'+esc(F(S.db.today))+'. The lowest one-way fare to each destination on any coming date, starting in Brunei, Miri or Kota Kinabalu. The cost to reach Miri or Kota Kinabalu is not included.</p>';
     h+=list.length?'<div class="buygrid">'+list.map(card).join("")+'</div>':'<p>No fare has been checked in the last '+FC.CURRENT+' days.</p>';
     if(S.board.length>12) h+='<p class="more"><button type="button" class="linkbtn" data-act="ball">'+(S.bAll?"Show the 12 cheapest":"Show all "+S.board.length+" destinations")+'</button></p>';
@@ -110,7 +112,7 @@
     shown=options(S.open).filter(function(o){return !q||(label(o.c)+" "+FC.country(o.c)+" "+(o.c===ANY?"":FC.airport(o.c))+" "+o.c).toLowerCase().indexOf(q)>=0;}); hi=0;
     $("route").querySelector(".pop ul").innerHTML=shown.length?shown.map(function(o,i){ return '<li role="option" data-c="'+o.c+'" aria-selected="'+(i===0)+'"><span><b>'+esc(label(o.c))+'</b><small>'+(o.c===ANY?'Whichever start is cheapest':esc(FC.country(o.c)+". "+FC.airport(o.c)))+'</small></span>'+(o.p?'<span class="hint">from <span class="px">'+money(o.p)+'</span></span>':'')+'</li>'; }).join(""):'<li class="none">No tracked city matches.</li>'; }
   /* ---------- tabs, and the phone's Back button ---------- */
-  var TABS=["today","dates","places","budget"], scroll={};
+  var TABS=["today","dates","places","budget","charts"], scroll={};
   function hashNow(){ return S.tab!=="places"?"#"+S.tab:S.to?"#"+S.from+"-"+S.to+(S.trip==="rt"?"-RT":""):"#places"; }
   function snap(){ return {tab:S.tab,from:S.from,to:S.to,trip:S.trip,now:S.now,fix:S.fix,useDates:S.useDates,outKey:S.outKey,backKey:S.backKey}; }
   function setHash(push){ try{ history[push?"pushState":"replaceState"](snap(),"",hashNow()); }catch(e){} }
@@ -213,18 +215,45 @@
         :[["Way there",v]].concat(vh?[["Way home",vh]]:[]).map(function(x){return '<div class="vd small '+x[1].cls+'"><span class="dir">'+x[0]+'</span><p class="sig">'+esc(x[1].tag)+'</p><p>'+esc(x[1].text)+'</p></div>';}).join(""))+
       '<p class="note">Tracked prices, not live quotes.'+((out.flights>1&&!rt)||(home&&home.flights>1)?' Separate tickets: leave time to collect bags and check in again. The tracker does not record flight times.':'')+'</p></aside></article>';
   }
+  function chart(ms){
+    var v=ms.filter(function(m){return m.best;}).map(function(m){return m.best.total;}), max=Math.max.apply(null,v), min=Math.min.apply(null,v);
+    return '<div class="months" role="img" aria-label="Lowest fare by travel month: '+esc(ms.filter(function(m){return m.best;}).map(function(m){return m.label+" "+money(m.best.total);}).join(", "))+'">'+
+      ms.map(function(m){ return '<div class="m'+(m.best?m.best.total===min?' low':'':' nil')+'"><span class="v">'+(m.best?m.best.total:'–')+'</span><span class="col"'+(m.best?' style="--h:'+(m.best.total/max).toFixed(3)+'"':'')+'></span><span class="n">'+m.label+'<br>'+(m.year||'&nbsp;')+'</span></div>'; }).join("")+'</div>';
+  }
+
+  /* ---------- every destination's chart ---------- */
+  function paintCharts(){
+    $("csort").value=S.csort; if(!S.cards) S.cards=boardNow().map(function(x){ return {x:x,c:x.c,p:x.t.total,s:FC.standing(S.nights,x.c,x.t.total,S.db.today),ms:FC.months(S.cur,FC.STARTS,x.c)}; });
+    var mon=FC.LONGMON[+FC.dayIso(S.db.today).slice(5,7)-1], cheap=function(a,b){return a.p-b.p;}, time=function(a,b){return Math.round(100*a.s.over)-Math.round(100*b.s.over)||cheap(a,b);};
+    var L=S.cards.slice().sort(S.csort==="price"?cheap:S.csort==="name"?function(a,b){return N(a.c).localeCompare(N(b.c));}:time);
+    var G=S.csort!=="best"?[["",L]]:[["At their lowest price this "+mon,L.filter(function(q){return q.s.atLow;})],["Best historical time to buy, but not at the "+mon+" low",L.filter(function(q){return !q.s.atLow&&q.s.good;})],["Above their "+mon+" low",L.filter(function(q){return !q.s.atLow&&!q.s.good;})]];
+    var nights=Object.keys(S.nights).filter(function(k){return k.slice(0,7)===FC.dayIso(S.db.today).slice(0,7);}).length, h="";
+    if(!nights) G=[["",L]];
+    if(!nights&&Object.keys(S.nights).length) h+='<p class="note">No night is recorded in '+mon+' yet, so the list shows the best time to buy first.</p>';
+    else if(!nights) h+='<p class="note">The nightly price record did not load, so the monthly lows cannot be shown.</p>';
+    else if(nights<7) h+='<p class="note">'+mon+' has only '+nights+' recorded night'+(nights===1?"":"s")+' so far, so many destinations are at their '+mon+' low. The best time to buy is the better guide early in a month.</p>';
+    G.forEach(function(g){ if(!g[1].length) return; h+=(g[0]?'<h3 class="old-h">'+esc(g[0])+' <span class="cnt">'+g[1].length+'</span></h3>':'')+'<div class="rows charts">'+g[1].map(function(q){ return chartCard(q,mon); }).join("")+'</div>'; });
+    $("charts").innerHTML=h+'<p class="note">“Best historical time to buy” means the price now is within 5% of the lowest recorded since '+esc(F(FC.dayNum(Object.keys(S.nights).sort()[0]||FC.dayIso(S.db.today))))+'. Past prices do not predict future prices. Fares from before 23 Dec 2026 came from a different source and covered fewer dates.</p>';
+  }
+  function chartCard(q,mon){
+    var t=q.x.t, s=q.s, tags="", pct=Math.round(100*s.over);
+    if(s.month.n) tags+=s.atLow?'<span class="tag s-buy">Lowest this '+mon+'</span>':'<span class="tag s-wait">'+money(q.p-s.month.p)+' above '+mon+' low</span>';
+    if(s.good) tags+='<span class="tag s-buy">Best historical time to buy</span>'; else if(s.all.n>=7) tags+='<span class="tag s-idle">'+pct+'% above lowest recorded</span>'; else tags+='<span class="tag s-idle">Too new to judge</span>';
+    var past=s.month.n?mon+" low: "+money(s.month.p)+", first seen "+F(s.month.day,true)+". Lowest recorded: "+money(s.all.p)+", "+F(s.all.day,true)+". ":"";
+    return '<button type="button" class="row" data-go="'+q.c+'" data-from="'+t.start+'"><span><b>'+esc(N(q.c))+'</b> <small>'+esc(FC.country(q.c))+'</small>'+startTag(t.start)+'<small>'+dt(when(t))+'</small></span><span class="o-price px">'+money(q.p)+'<small>one way now</small></span>'+
+      '<span class="wide tags">'+tags+'</span><span class="wide">'+chart(q.ms)+'</span><small class="wide">'+esc(past)+ageHtml(t.seen)+'</small></button>';
+  }
+  $("csort").addEventListener("change",function(){ S.csort=$("csort").value; store("fc-csort",S.csort); if(S.db) paintCharts(); });
   function monthSec(){
-    var ms=FC.months(S.db,starts(),S.to), known=ms.filter(function(m){return m.best;}); if(!known.length) return "";
-    var max=Math.max.apply(null,known.map(function(m){return m.best.total;})), min=Math.min.apply(null,known.map(function(m){return m.best.total;}));
+    var ms=FC.months(S.cur,starts(),S.to); if(!ms.some(function(m){return m.best;})) ms=FC.months(S.db,starts(),S.to); var known=ms.filter(function(m){return m.best;}); if(!known.length) return "";
     var c=known.map(function(m){return m.best;}).sort(function(x,y){return x.total-y.total;}).slice(0,3);
-    return '<section class="sec"><h3>Cheapest months to fly to '+esc(N(S.to))+'</h3><p class="lede">Lowest recorded one-way fare from '+esc(label(S.from))+' for each month, in B$. A dash means no fare is recorded yet.</p><div class="months" role="img" aria-label="Lowest fare by travel month">'+
-      ms.map(function(m){ return '<div class="m'+(m.best?m.best.total===min?' low':'':' nil')+'"><span class="v">'+(m.best?m.best.total:'–')+'</span><span class="col"'+(m.best?' style="--h:'+(m.best.total/max).toFixed(3)+'"':'')+'></span><span class="n">'+m.label+'<br>'+(m.year||'&nbsp;')+'</span></div>'; }).join("")+'</div>'+
+    return '<section class="sec"><h3>Cheapest months to fly to '+esc(N(S.to))+'</h3><p class="lede">Lowest recorded one-way fare from '+esc(label(S.from))+' for each month, in B$. A dash means no fare is recorded yet.</p>'+chart(ms)+
       '<p class="note">Cheapest days: '+c.map(function(t){return dt(F(t.date))+' from '+esc(N(t.start))+', '+money(t.total);}).join("; ")+'.</p></section>';
   }
 
   document.addEventListener("click",function(ev){
     var g=ev.target.closest("[data-go]"); if(g){ var src=S.tab; if(g.dataset.from) S.from=g.dataset.from; S.to=g.dataset.go; S.open=null; S.outKey=S.backKey=S.fix=null; S.now=false; S.useDates=false;
-      if(src==="today"){ S.trip="ow"; S.now=S.board.some(function(x){return x.c===S.to;}); }
+      if(src==="today"||src==="charts"){ S.trip="ow"; S.now=boardNow().some(function(x){return x.c===S.to;}); }
       if(src==="dates"){ S.trip=S.d2!==null?"rt":"ow"; S.useDates=true; }
       if(src==="budget"){ var x=S.found.filter(function(q){return q.c===S.to;})[0]; S.trip="rt"; S.now=true; S.fix={out:x.outDay,home:x.homeDay}; S.outKey=x.rt?null:FC.key(x.out); S.backKey=x.rt?"RT":FC.key(x.home); }
       if(src!=="places") scroll[src]=window.scrollY; S.tab="places"; setHash(src!=="places"); paint(); window.scrollTo(0,0); return; }
@@ -243,12 +272,13 @@
     $("stale").innerHTML=n>1?'<p class="stale">The newest prices are '+n+' days old. The nightly search may have stopped.</p>':'';
     TABS.forEach(function(t){ $("s-"+t).hidden=t!==S.tab; });
     [].forEach.call($("tabbar").children,function(a){ if(a.dataset.tab===S.tab) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
-    if(S.tab==="today") paintBuy(); else if(S.tab==="dates") paintDates(); else if(S.tab==="budget") paintBudget(); else { paintSeg(); paintRoute(); paintOut(); }
+    if(S.tab==="today") paintBuy(); else if(S.tab==="dates") paintDates(); else if(S.tab==="budget") paintBudget(); else if(S.tab==="charts") paintCharts(); else { paintSeg(); paintRoute(); paintOut(); }
     window.scrollTo(0,y);
   }
   var sd=store("fc-dates"); if(sd&&typeof sd.a==="number"&&sd.a>FC.todayBN()){ S.d1=sd.a; S.d2=typeof sd.b==="number"?sd.b:null; } if(sd&&[0,3,7].indexOf(sd.f)>=0) S.flex=sd.f;
   var sb=store("fc-budget"); if(sb){ if(sb.amt>0) S.amt=sb.amt; if([0,3,7].indexOf(sb.f)>=0) S.bflex=sb.f; if(/^(2-15|2-4|5-8|9-15)$/.test(sb.s)) S.stay=sb.s;
     if(sb.a>FC.todayBN()) S.b1=sb.a; if(sb.b>FC.todayBN()) S.b2=sb.b; }
+  var sc=store("fc-csort"); if(/^(best|time|price|name)$/.test(sc)) S.csort=sc;
   $("amt").value=S.amt||""; $("b1").value=toDMY(S.b1); $("b2").value=toDMY(S.b2); $("bflex").value=S.bflex; $("stay").value=S.stay;
   var hs=history.state; if(hs&&hs.tab) Object.keys(hs).forEach(function(k){S[k]=hs[k];}); else readHash(); setHash();
   load();

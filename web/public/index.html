@@ -48,6 +48,12 @@
     <p class="err" id="berr" role="alert" hidden></p>
     <div id="budget" aria-live="polite"></div>
   </div></section>
+  <section class="screen" id="s-charts" aria-label="Price charts for every destination" hidden><div class="datesec">
+    <h2>Price charts for every destination</h2>
+    <p>Each chart shows the lowest one-way fare for each travel month, starting in Brunei, Miri or Kota Kinabalu.</p>
+    <div class="daterow"><label>Sort by <select id="csort"><option value="best">Lowest this month, then best time to buy</option><option value="time">Best time to buy</option><option value="price">Lowest price</option><option value="name">Destination, A to Z</option></select></label></div>
+    <div id="charts" aria-live="polite"></div>
+  </div></section>
   </main>
 </div>
 <nav class="tabbar" id="tabbar" aria-label="Ways to find tickets">
@@ -55,6 +61,7 @@
   <a href="#dates" data-tab="dates"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 2.8V7M16 2.8V7"/></svg>Dates</a>
   <a href="#places" data-tab="places"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.5s7-6.6 7-12a7 7 0 0 0-14 0c0 5.4 7 12 7 12z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Destination</a>
   <a href="#budget" data-tab="budget"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.500h14.500A1.5 1.5 0 0 1 20 8v10.500a1.5 1.5 0 0 1-1.5 1.500h-13A1.5 1.5 0 0 1 4 18.500zM4 6.5 15.5 3v3.5"/><circle cx="16" cy="13.2" r="1.2"/></svg>Budget</a>
+  <a href="#charts" data-tab="charts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5h17M6.5 17v-5M12 17V5M17.5 17V9"/></svg>Charts</a>
 </nav>
 <script src="/core.js"></script>
 <script src="/app.js"></script>
