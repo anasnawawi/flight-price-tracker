@@ -1,0 +1,11 @@
+run 2027-01-01 nightly-MYY source=travelpayouts fx=open.er-api.com routes=46
+search default: 10 new dates, 0 cheaper
+search default connecting: 6 new dates, 0 cheaper
+search id connecting: 0 new dates, 0 cheaper
+search ru: 0 new dates, 0 cheaper
+search ru connecting: 0 new dates, 0 cheaper
+search sg: 0 new dates, 0 cheaper
+search sg connecting: 0 new dates, 0 cheaper
+search tw connecting: 0 new dates, 0 cheaper
+search vn connecting: 0 new dates, 0 cheaper
+done rows=16 requests=1562 failures=0

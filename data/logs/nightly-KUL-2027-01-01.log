@@ -1,0 +1,24 @@
+run 2027-01-01 nightly-KUL source=travelpayouts fx=open.er-api.com routes=65
+search ae: 0 new dates, 5 cheaper
+search au: 0 new dates, 11 cheaper
+search bn: 0 new dates, 1 cheaper
+search bn connecting: 0 new dates, 0 cheaper
+search cn: 0 new dates, 25 cheaper
+search default: 3788 new dates, 0 cheaper
+search default connecting: 20 new dates, 0 cheaper
+search fr: 0 new dates, 1 cheaper
+search gb: 0 new dates, 1 cheaper
+search hk: 1 new dates, 4 cheaper
+search id: 0 new dates, 48 cheaper
+search jp: 0 new dates, 9 cheaper
+search kr: 0 new dates, 9 cheaper
+search mv: 0 new dates, 7 cheaper
+search my: 0 new dates, 224 cheaper
+search nz: 0 new dates, 2 cheaper
+search ru: 0 new dates, 0 cheaper
+search ru connecting: 0 new dates, 0 cheaper
+search th: 0 new dates, 55 cheaper
+search tr: 0 new dates, 45 cheaper
+search tw: 0 new dates, 2 cheaper
+search vn: 0 new dates, 26 cheaper
+done rows=3805 requests=2200 failures=0

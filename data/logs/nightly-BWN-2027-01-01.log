@@ -1,0 +1,33 @@
+run 2027-01-01 nightly-BWN source=travelpayouts fx=open.er-api.com routes=58
+search ae connecting: 0 new dates, 0 cheaper
+search au: 0 new dates, 0 cheaper
+search au connecting: 0 new dates, 0 cheaper
+search bn: 0 new dates, 1 cheaper
+search bn connecting: 0 new dates, 0 cheaper
+search cn: 0 new dates, 0 cheaper
+search cn connecting: 0 new dates, 0 cheaper
+search default: 138 new dates, 0 cheaper
+search default connecting: 136 new dates, 0 cheaper
+search gb: 0 new dates, 0 cheaper
+search gb connecting: 0 new dates, 0 cheaper
+search hk: 0 new dates, 0 cheaper
+search hk connecting: 0 new dates, 0 cheaper
+search id: 0 new dates, 3 cheaper
+search id connecting: 1 new dates, 1 cheaper
+search jp: 0 new dates, 0 cheaper
+search jp connecting: 0 new dates, 0 cheaper
+search kr: 0 new dates, 1 cheaper
+search kr connecting: 0 new dates, 1 cheaper
+search my: 0 new dates, 1 cheaper
+search my connecting: 0 new dates, 0 cheaper
+search ru: 0 new dates, 0 cheaper
+search ru connecting: 0 new dates, 0 cheaper
+search sg: 0 new dates, 7 cheaper
+search sg connecting: 0 new dates, 3 cheaper
+search th: 0 new dates, 4 cheaper
+search th connecting: 0 new dates, 3 cheaper
+search tw: 0 new dates, 0 cheaper
+search tw connecting: 0 new dates, 0 cheaper
+search vn: 0 new dates, 0 cheaper
+search vn connecting: 0 new dates, 0 cheaper
+done rows=275 requests=2706 failures=0
