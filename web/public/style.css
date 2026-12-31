@@ -274,9 +274,28 @@ td small{display:block;color:var(--muted);font:400 14px/1.4 var(--body)}
 .row .tag{white-space:normal}
 
 /* when-to-buy guide */
-.guide{list-style:none;margin:10px 0 0;padding:0}
-.guide li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.guide{margin:10px 0 0;border-bottom:1px solid var(--line)}
+.guide details{border-top:1px solid var(--line)}
+.guide summary{display:flex;justify-content:space-between;gap:12px;padding:11px 0;cursor:pointer;list-style:none}
+.guide summary::-webkit-details-marker{display:none}
+.guide summary>span:first-child{position:relative;padding-left:20px}
+.guide summary>span:first-child::before{content:"";position:absolute;left:3px;top:8px;width:7px;height:7px;border:solid var(--accent);border-width:0 2px 2px 0;transform:rotate(-45deg)}
+.guide details[open] summary>span:first-child::before{transform:rotate(45deg);top:6px}
+.guide details[open] summary small{display:none}
 .guide small{display:block;color:var(--muted);font-size:14px}
 .gp{display:flex;flex-direction:column;align-items:flex-end;gap:4px;text-align:right;flex:none;max-width:46%}
 .gp .px{font-size:18px}.guide .tag{white-space:normal}
+.plan{width:100%;min-width:0;table-layout:fixed;border-collapse:collapse;font-size:15px;margin:4px 0 12px}
+.plan th,.plan td{text-align:left;vertical-align:top;padding:9px 0;border-top:1px solid var(--line)}
+.plan tr:first-child>*{border-top:0}
+.plan th{width:34%;padding-right:12px;font-weight:600;color:var(--muted)}
+.plan td{overflow-wrap:anywhere}.row .plan{background:none;margin-bottom:0}
+.guide .plan{background:var(--surface);border-radius:10px;border-collapse:separate;border-spacing:0;padding:4px 12px}
+.trend{margin:6px 0 0;max-width:340px}.trend svg{display:block;width:100%;height:auto}
+.trend path{fill:none;stroke:var(--price);stroke-width:2}.trend circle{fill:var(--price)}
+.trend figcaption{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--muted)}
+.row.still{cursor:default}.row.still:hover{border-color:transparent}
+.row .head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.row .linkbtn{justify-self:start;min-height:40px}
 #charts{margin-top:14px}
+.plan{box-sizing:border-box}.plan th,.plan td{border-bottom:0}

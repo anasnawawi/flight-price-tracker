@@ -56,12 +56,13 @@ var FC = (function(){
     return db;
   }
   // the same data with only fares searched in the last full cycle
-  function currentOnly(db){
+  // Counted from the newest search, so nothing drops out between midnight and the 2 AM run.
+  function currentOnly(db){ var ref=db.today-db.newest<=1?db.newest:db.today;
     var c={built:db.built,today:db.today,adj:{},into:{},rt:{},timing:db.timing,newest:db.newest,air:{}};
     Object.keys(db.adj).forEach(function(o){ db.adj[o].forEach(function(e){ var f={}, any=false;
-      Object.keys(e.f).forEach(function(d){ if(db.today-e.f[d].seen<=CURRENT){ f[d]=e.f[d]; any=true; } });
+      Object.keys(e.f).forEach(function(d){ if(ref-e.f[d].seen<=CURRENT){ f[d]=e.f[d]; any=true; } });
       if(any){ var n={o:e.o,d:e.d,km:e.km,f:f,days:Object.keys(f).map(Number)}; (c.adj[e.o]=c.adj[e.o]||[]).push(n); (c.into[e.d]=c.into[e.d]||[]).push(n); c.air[e.o]=c.air[e.d]=1; } }); });
-    Object.keys(db.rt).forEach(function(k){ var l=db.rt[k].filter(function(r){return db.today-r.seen<=CURRENT;}); if(l.length) c.rt[k]=l; });
+    Object.keys(db.rt).forEach(function(k){ var l=db.rt[k].filter(function(r){return ref-r.seen<=CURRENT;}); if(l.length) c.rt[k]=l; });
     return c;
   }
   function trip(legs){
@@ -213,18 +214,25 @@ var FC = (function(){
   // When to buy for one travel month ("2027-11"). Google Flights: international fares are usually in their low
   // range 50 to 133 days before departure. The record adds whether today's price is low for that month.
   function buyGuide(buy,c,key,price,today){
-    var first=dayNum(key+"-01"), left=first-today, g={from:first-133,to:first-50,left:left,n:0,low:null,over:null};
-    var s=buy&&buy.dest&&buy.dest[c]&&buy.dest[c][key];
-    if(s){ g.n=s.n; s.h.forEach(function(x){ if(!g.low||x[1]<g.low.p) g.low={p:x[1],day:dayNum(buy.since)+x[0]}; }); if(price!==null&&price<g.low.p) g.low={p:price,day:today}; }
+    var first=dayNum(key+"-01"), left=first-today, g={from:first-133,to:first-50,left:left,n:0,t:0,low:null,over:null,nights:[]};
+    var s=buy&&buy.dest&&buy.dest[c]&&buy.dest[c][key], since=buy?dayNum(buy.since):0;
+    if(s){ g.n=s.n; g.t=s.t; s.h.forEach(function(x,i){ if(x[1]===null) return; if(!g.low||x[1]<g.low.p) g.low={p:x[1],day:since+x[0]};
+        for(var d=x[0], e=i+1<s.h.length?s.h[i+1][0]-1:s.last; d<=e; d++) g.nights.push([since+d,x[1]]); });   // one price per night
+      if(price!==null&&g.low&&price<g.low.p) g.low={p:price,day:today}; }
     if(price!==null&&g.low) g.over=price/g.low.p-1;
-    var ok=g.n>=ENOUGH&&g.over!==null; g.near=ok&&g.over<=.05;
+    var ok=g.n>=ENOUGH&&g.over!==null, some=g.t>=5&&g.over!==null, at=some&&g.over<=.05, by=fmt(g.to); g.near=at;
     g.evidence=g.n>=STRONG?"Good evidence, "+g.n+" nights":g.n>=ENOUGH?"Early evidence, "+g.n+" nights":"Still learning, "+g.n+" of "+ENOUGH+" nights";
-    var win=fmt(g.from,true)+" to "+fmt(g.to), pct=ok?Math.round(100*g.over):0;
-    if(price===null){ g.cls="s-idle"; g.tag="No fare recorded"; g.text="Usual low period: "+win+"."; }
-    else if(left<30){ g.cls="s-buy"; g.tag="Buy soon"; g.text="Fares usually rise in the last 30 days."; }
-    else if(left<50){ g.cls="s-buy"; g.tag="Buy soon"; g.text="The usual low period ended "+fmt(g.to)+". Fares usually rise from here."; }
-    else if(left<=133){ g.cls=ok&&!g.near?"s-wait":"s-buy"; g.tag=g.near?"Best time to buy":ok?pct+"% above its low":"In the usual low period"; g.text="Buy by "+fmt(g.to)+"."+(ok&&!g.near?" It has been as low as B$"+g.low.p+".":""); }
-    else { g.cls=g.near?"s-buy":"s-idle"; g.tag=g.near?"Low so far":"Early"; g.text="Usual low period: "+win+"."+(g.near?" Buying now is also reasonable.":""); }
+    g.period=left<50?"Ended "+by:fmt(g.from)+" to "+by;
+    var pct=some?Math.round(100*g.over):0;
+    if(price===null){ g.cls="s-idle"; g.tag="No fare recorded"; g.text=left<50?"The usual low period ended "+by+".":"Usually buy from "+fmt(g.from,true)+" to "+by+"."; }
+    else if(left<30){ g.cls="s-buy"; g.tag="Buy soon"; g.text="Buy soon. Fares usually rise in the last 30 days."; }
+    else if(left<50){ g.cls="s-buy"; g.tag="Buy soon"; g.text="Buy soon. The usual low period has ended, and fares usually rise from here."; }
+    else if(left<=133){
+      if(at){ g.cls="s-buy"; g.tag=ok?"Best time to buy":"Reasonable to buy now"; g.text=(ok?"Now is a good time":"Now is reasonable")+". Buy by "+by+"."; }
+      else if(some){ g.cls="s-wait"; g.tag=pct+"% above its low"; g.text="Watch it. It has been as low as B$"+g.low.p+". Buy by "+by+"."; }
+      else { g.cls="s-buy"; g.tag="In the usual low period"; g.text="The usual low period is open. Buy by "+by+"."; } }
+    else { g.cls=ok&&at?"s-buy":"s-idle"; g.tag=ok&&at?"Low so far":some&&!at?pct+"% above its low":"No rush";
+      g.text="No rush. Watch it, and buy by "+by+"."+(g.low?" A fare clearly below B$"+g.low.p+" before "+fmt(g.from,true)+" is a good reason to buy early.":""); }
     return g;
   }
   function verdict(t){   // against the lowest price ever seen for the same flights on the same dates
@@ -239,6 +247,6 @@ var FC = (function(){
   function airport(c){ return PLACES[c]?PLACES[c][2]:"Airport code "+c; }
   function live(o,d,day,back){ return "https://www.google.com/travel/flights?q="+encodeURIComponent("Flights from "+o+" to "+d+" on "+dayIso(day)+(back?" through "+dayIso(back):" one way")); }
   return {STARTS:STARTS,STARTNAME:STARTNAME,CURRENT:CURRENT,parse:parse,currentOnly:currentOnly,board:board,byDates:byDates,ways:ways,months:months,lowest:lowest,roundTable:roundTable,rounds:rounds,budget:budget,
-    pick:pick,verdict:verdict,standing:standing,buyGuide:buyGuide,ENOUGH:ENOUGH,LONGMON:LONG,key:key,name:name,country:country,airport:airport,live:live,dayNum:dayNum,dayIso:dayIso,todayBN:todayBN,fmt:fmt};
+    pick:pick,verdict:verdict,standing:standing,buyGuide:buyGuide,METHOD:METHOD,ENOUGH:ENOUGH,LONGMON:LONG,key:key,name:name,country:country,airport:airport,live:live,dayNum:dayNum,dayIso:dayIso,todayBN:todayBN,fmt:fmt};
 })();
 if(typeof module!=="undefined") module.exports=FC;
