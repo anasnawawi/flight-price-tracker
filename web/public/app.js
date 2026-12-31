@@ -215,33 +215,32 @@
         :[["Way there",v]].concat(vh?[["Way home",vh]]:[]).map(function(x){return '<div class="vd small '+x[1].cls+'"><span class="dir">'+x[0]+'</span><p class="sig">'+esc(x[1].tag)+'</p><p>'+esc(x[1].text)+'</p></div>';}).join(""))+
       '<p class="note">Tracked prices, not live quotes.'+((out.flights>1&&!rt)||(home&&home.flights>1)?' Separate tickets: leave time to collect bags and check in again. The tracker does not record flight times.':'')+'</p></aside></article>';
   }
-  function chart(ms){
+  function chart(ms,at){
     var v=ms.filter(function(m){return m.best;}).map(function(m){return m.best.total;}), max=Math.max.apply(null,v), min=Math.min.apply(null,v);
     return '<div class="months" role="img" aria-label="Lowest fare by travel month: '+esc(ms.filter(function(m){return m.best;}).map(function(m){return m.label+" "+money(m.best.total);}).join(", "))+'">'+
-      ms.map(function(m){ return '<div class="m'+(m.best?m.best.total===min?' low':'':' nil')+'"><span class="v">'+(m.best?m.best.total:'–')+'</span><span class="col"'+(m.best?' style="--h:'+(m.best.total/max).toFixed(3)+'"':'')+'></span><span class="n">'+m.label+'<br>'+(m.year||'&nbsp;')+'</span></div>'; }).join("")+'</div>';
+      ms.map(function(m,i){ return '<div class="m'+(i===at?' cur':'')+(m.best?m.best.total===min?' low':'':' nil')+'"><span class="v">'+(m.best?m.best.total:'–')+'</span><span class="col"'+(m.best?' style="--h:'+(m.best.total/max).toFixed(3)+'"':'')+'></span><span class="n">'+m.label+'<br>'+(m.year||'&nbsp;')+'</span></div>'; }).join("")+'</div>';
   }
 
   /* ---------- every destination's chart ---------- */
   function paintCharts(){
-    $("csort").value=S.csort; if(!S.cards) S.cards=boardNow().map(function(x){ return {x:x,c:x.c,p:x.t.total,s:FC.standing(S.nights,x.c,x.t.total,S.db.today),ms:FC.months(S.cur,FC.STARTS,x.c)}; });
-    var mon=FC.LONGMON[+FC.dayIso(S.db.today).slice(5,7)-1], cheap=function(a,b){return a.p-b.p;}, time=function(a,b){return Math.round(100*a.s.over)-Math.round(100*b.s.over)||cheap(a,b);};
-    var L=S.cards.slice().sort(S.csort==="price"?cheap:S.csort==="name"?function(a,b){return N(a.c).localeCompare(N(b.c));}:time);
-    var G=S.csort!=="best"?[["",L]]:[["At their lowest price this "+mon,L.filter(function(q){return q.s.atLow;})],["Best historical time to buy, but not at the "+mon+" low",L.filter(function(q){return !q.s.atLow&&q.s.good;})],["Above their "+mon+" low",L.filter(function(q){return !q.s.atLow&&!q.s.good;})]];
-    var nights=Object.keys(S.nights).filter(function(k){return k.slice(0,7)===FC.dayIso(S.db.today).slice(0,7);}).length, h="";
-    if(!nights) G=[["",L]];
-    if(!nights&&Object.keys(S.nights).length) h+='<p class="note">No night is recorded in '+mon+' yet, so the list shows the best time to buy first.</p>';
-    else if(!nights) h+='<p class="note">The nightly price record did not load, so the monthly lows cannot be shown.</p>';
-    else if(nights<7) h+='<p class="note">'+mon+' has only '+nights+' recorded night'+(nights===1?"":"s")+' so far, so many destinations are at their '+mon+' low. The best time to buy is the better guide early in a month.</p>';
-    G.forEach(function(g){ if(!g[1].length) return; h+=(g[0]?'<h3 class="old-h">'+esc(g[0])+' <span class="cnt">'+g[1].length+'</span></h3>':'')+'<div class="rows charts">'+g[1].map(function(q){ return chartCard(q,mon); }).join("")+'</div>'; });
-    $("charts").innerHTML=h+'<p class="note">“Best historical time to buy” means the price now is within 5% of the lowest recorded since '+esc(F(FC.dayNum(Object.keys(S.nights).sort()[0]||FC.dayIso(S.db.today))))+'. Past prices do not predict future prices. Fares from before 23 Dec 2026 came from a different source and covered fewer dates.</p>';
+    $("csort").value=S.csort; 
+    if(!S.cards) S.cards=boardNow().map(function(x){ return {x:x,c:x.c,p:x.t.total,s:FC.standing(S.nights,x.c,x.t.total,S.db.today),ms:FC.months(S.cur,FC.STARTS,x.c)}; });
+    // the current travel month; on its last day nothing is left to fly, so the next month takes its place
+    var tom=FC.dayIso(S.db.today+1), now=FC.dayIso(S.db.today), at=tom.slice(0,7)===now.slice(0,7)?0:1, mon=FC.LONGMON[+tom.slice(5,7)-1];
+    S.cards.forEach(function(q){ var b=q.ms[at].best, v=q.ms.filter(function(m){return m.best;}).map(function(m){return m.best.total;}); q.m=b?b.total:null; q.low=Math.min.apply(null,v); q.is=q.m!==null&&q.m<=q.low; });
+    var cheap=function(a,b){return a.p-b.p;}, time=function(a,b){return Math.round(100*a.s.over)-Math.round(100*b.s.over)||cheap(a,b);};
+    var L=S.cards.slice().sort(S.csort==="price"?cheap:S.csort==="month"?function(a,b){return (a.m===null?1e9:a.m)-(b.m===null?1e9:b.m)||cheap(a,b);}:S.csort==="name"?function(a,b){return N(a.c).localeCompare(N(b.c));}:time);
+    var G=S.csort!=="best"?[["",L]]:[[mon+" is the cheapest month to fly",L.filter(function(q){return q.is;})],["Best historical time to buy, for another month",L.filter(function(q){return !q.is&&q.s.good;})],["Other destinations",L.filter(function(q){return !q.is&&!q.s.good;})]];
+    var h=at?'<p class="note">No days are left to fly in '+FC.LONGMON[+now.slice(5,7)-1]+', so the list uses '+mon+'.</p>':"", first=Object.keys(S.nights).sort()[0];
+    G.forEach(function(g){ if(!g[1].length) return; h+=(g[0]?'<h3 class="old-h">'+esc(g[0])+' <span class="cnt">'+g[1].length+'</span></h3>':'')+'<div class="rows charts">'+g[1].map(function(q){ return chartCard(q,mon,at); }).join("")+'</div>'; });
+    $("charts").innerHTML=h+'<p class="note">'+(first?'“Best historical time to buy” means the price now is within 5% of the lowest recorded since '+esc(F(FC.dayNum(first)))+'. Past prices do not predict future prices. Fares from before 23 Dec 2026 came from a different source and covered fewer dates.':'The nightly price record did not load, so the best time to buy cannot be shown.')+'</p>';
   }
-  function chartCard(q,mon){
-    var t=q.x.t, s=q.s, tags="", pct=Math.round(100*s.over);
-    if(s.month.n) tags+=s.atLow?'<span class="tag s-buy">Lowest this '+mon+'</span>':'<span class="tag s-wait">'+money(q.p-s.month.p)+' above '+mon+' low</span>';
-    if(s.good) tags+='<span class="tag s-buy">Best historical time to buy</span>'; else if(s.all.n>=7) tags+='<span class="tag s-idle">'+pct+'% above lowest recorded</span>'; else tags+='<span class="tag s-idle">Too new to judge</span>';
-    var past=s.month.n?mon+" low: "+money(s.month.p)+", first seen "+F(s.month.day,true)+". Lowest recorded: "+money(s.all.p)+", "+F(s.all.day,true)+". ":"";
+  function chartCard(q,mon,at){
+    var t=q.x.t, s=q.s, pct=Math.round(100*s.over);
+    var tags=q.is?'<span class="tag s-buy">'+mon+' is the cheapest month</span>':q.m===null?'<span class="tag s-idle">No '+mon+' fare recorded</span>':'<span class="tag s-wait">'+mon+': '+money(q.m)+', '+money(q.m-q.low)+' above the cheapest month</span>';
+    tags+=s.good?'<span class="tag s-buy">Best historical time to buy</span>':s.n>=7?'<span class="tag s-idle">'+pct+'% above lowest recorded</span>':'<span class="tag s-idle">Too new to judge</span>';
     return '<button type="button" class="row" data-go="'+q.c+'" data-from="'+t.start+'"><span><b>'+esc(N(q.c))+'</b> <small>'+esc(FC.country(q.c))+'</small>'+startTag(t.start)+'<small>'+dt(when(t))+'</small></span><span class="o-price px">'+money(q.p)+'<small>one way now</small></span>'+
-      '<span class="wide tags">'+tags+'</span><span class="wide">'+chart(q.ms)+'</span><small class="wide">'+esc(past)+ageHtml(t.seen)+'</small></button>';
+      '<span class="wide tags">'+tags+'</span><span class="wide">'+chart(q.ms,at)+'</span><small class="wide">'+(s.n?'Lowest recorded: '+money(s.all.p)+", "+esc(F(s.all.day,true))+'. ':'')+ageHtml(t.seen)+'</small></button>';
   }
   $("csort").addEventListener("change",function(){ S.csort=$("csort").value; store("fc-csort",S.csort); if(S.db) paintCharts(); });
   function monthSec(){
@@ -278,7 +277,7 @@
   var sd=store("fc-dates"); if(sd&&typeof sd.a==="number"&&sd.a>FC.todayBN()){ S.d1=sd.a; S.d2=typeof sd.b==="number"?sd.b:null; } if(sd&&[0,3,7].indexOf(sd.f)>=0) S.flex=sd.f;
   var sb=store("fc-budget"); if(sb){ if(sb.amt>0) S.amt=sb.amt; if([0,3,7].indexOf(sb.f)>=0) S.bflex=sb.f; if(/^(2-15|2-4|5-8|9-15)$/.test(sb.s)) S.stay=sb.s;
     if(sb.a>FC.todayBN()) S.b1=sb.a; if(sb.b>FC.todayBN()) S.b2=sb.b; }
-  var sc=store("fc-csort"); if(/^(best|time|price|name)$/.test(sc)) S.csort=sc;
+  var sc=store("fc-csort"); if(/^(best|time|month|price|name)$/.test(sc)) S.csort=sc;
   $("amt").value=S.amt||""; $("b1").value=toDMY(S.b1); $("b2").value=toDMY(S.b2); $("bflex").value=S.bflex; $("stay").value=S.stay;
   var hs=history.state; if(hs&&hs.tab) Object.keys(hs).forEach(function(k){S[k]=hs[k];}); else readHash(); setHash();
   load();

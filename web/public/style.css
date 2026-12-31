@@ -270,3 +270,5 @@ td small{display:block;color:var(--muted);font:400 14px/1.4 var(--body)}
 @media (max-width:380px){.tabbar{padding-left:2px;padding-right:2px}.tabbar a{font-size:11.5px}}
 @media (max-width:720px){.row .months{gap:1px;margin-left:-6px;margin-right:-6px}.row .months .v{font-size:11.5px;letter-spacing:-.02em}}
 @media (max-width:380px){.row .months .v{font-size:10px}.row .months .n{font-size:10px}}
+.months .m.cur .n{color:var(--date);font-weight:700}
+.row .tag{white-space:normal}
