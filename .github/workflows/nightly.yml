@@ -27,6 +27,7 @@ jobs:
     env:
       FARE_SOURCE: ${{ vars.FARE_SOURCE || 'travelpayouts' }}
       TRAVELPAYOUTS_TOKEN: ${{ secrets.TRAVELPAYOUTS_TOKEN }}
+      TP_EXTRA_MARKETS: ${{ vars.TP_EXTRA_MARKETS || 'yes' }}
       MAX_REQUESTS: ${{ github.event.inputs.max_requests || vars.MAX_REQUESTS || '0' }}
       REQUEST_DELAY: ${{ vars.REQUEST_DELAY || '0.7' }}   # 6 jobs share Travelpayouts' 600 a minute
     steps:

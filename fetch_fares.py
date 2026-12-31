@@ -12,7 +12,10 @@ Rotation (nightly):
   * travel dates 0-60 days ahead are searched every night;
   * travel dates 61-330 days ahead are split into 7 groups, one group a night, so each date
     is searched once a week;
-  * a route with every_n_nights = N (gateways 2, hops 8) runs on every Nth night only.
+  * a route with every_n_nights = N (gateways 2, hops 8, THRU 2) runs on every Nth night only.
+  * routes from or to BWN, MYY and BKI are also searched for tickets with 1 or 2 stops. THRU routes
+    have no nonstop flight, so they are searched for those tickets only.
+  * a source with several caches ("markets") is asked once per market; the log shows what each added.
 With a source that has a month calendar, each route needs ~11 requests a night instead.
 
 Every fare is written to the CSV the moment it arrives, so a crash or time-out keeps what was found.
@@ -24,6 +27,7 @@ import sources
 
 HUBS = ["BWN", "MYY", "BKI", "KUL", "SIN"]
 GROUPS = HUBS + ["OTHER"]
+STARTS = {"BWN", "MYY", "BKI"}   # trips start and end here, so these also get one-ticket connecting fares
 NEAR_DAYS, FAR_DAYS, FAR_SPLIT = 60, 330, 7
 STAYS = (5, 9, 15)
 FIELDS = ["search_date", "search_time_utc", "job", "source", "quality", "fare_type", "origin", "destination",
@@ -140,10 +144,19 @@ def to_row(fare, route, run, job, src_name, rates):
     }
 
 
+def nonstop_modes(r):
+    """Which searches a route needs: [True] nonstop only, [False] any ticket, or both."""
+    ends = {r["origin"], r["destination"]}
+    if r["fare_type"] == "THRU":
+        return [False]
+    return [True, False] if ends & STARTS and not ends <= STARTS else [True]
+
+
 def cheapest_per_date(fares):
+    """The cheapest nonstop and the cheapest connecting ticket for each date."""
     best = {}
     for f in fares:
-        k = (f.depart_date, f.return_date)
+        k = (f.depart_date, f.return_date, f.stops > 0)
         if k not in best or f.price < best[k].price:
             best[k] = f
     return best.values()
@@ -219,6 +232,7 @@ def main():
     fx.save_rates(rates, fx_src, run.isoformat(), a.out_dir)
 
     requests = failures = 0
+    bad_markets, good_markets, market_fails, market_new = set(), set(), {}, {}
     cap = a.max_requests
     if a.mode == "weekly" and a.monthly_limit:
         left = max(0, a.monthly_limit - rt_used_this_month(run))
@@ -237,16 +251,47 @@ def main():
             o, d = r["origin"], r["destination"]
             try:
                 if a.mode == "nightly" and src.supports_calendar:
+                    extra = src.markets(o, d) if hasattr(src, "markets") else []
                     for ym in months_ahead(run):
-                        if not budget_left():
+                        fares, main_ok = [], None
+                        for nonstop in nonstop_modes(r):
+                            for market in [""] + extra:
+                                if market in bad_markets or not budget_left():
+                                    continue
+                                requests += 1
+                                try:
+                                    got = call(src.calendar, o, d, ym, nonstop, *([market] if market else []))
+                                except Exception as e:
+                                    if not market:
+                                        if main_ok is None and not fares:
+                                            raise          # the plain search failed: give up on this route
+                                        log.write(f"fail {o}-{d} {ym} connecting: {e}\n")
+                                    else:                  # an extra market must never cost the route
+                                        log.write(f"fail market {market} {o}-{d} {ym}: {e}\n")
+                                        market_fails[market] = market_fails.get(market, 0) + 1
+                                        if market_fails[market] >= 3 and market not in good_markets:
+                                            bad_markets.add(market)
+                                            log.write(f"market {market} skipped for the rest of this run\n")
+                                    failures += 1
+                                    continue
+                                if not market:
+                                    main_ok = True
+                                known = {(f.depart_date, f.stops > 0): f.price for f in cheapest_per_date(fares)}
+                                for f in cheapest_per_date(got):
+                                    p = known.get((f.depart_date, f.stops > 0))
+                                    name = (market or "default") + ("" if nonstop else " connecting")
+                                    t = market_new.setdefault(name, [0, 0])
+                                    t[0] += p is None
+                                    t[1] += p is not None and f.price < p
+                                    good_markets.add(market)
+                                fares += got
+                                time.sleep(a.delay)
+                        if not budget_left() and not fares:
                             break
-                        requests += 1
-                        fares = call(src.calendar, o, d, ym, True)
                         for f in cheapest_per_date(fares):
                             row = to_row(f, r, run, job, src.name, rates)
                             if row and row["days_before"] <= FAR_DAYS:
                                 out.add(row)
-                        time.sleep(a.delay)
                 elif a.mode == "nightly":
                     for day in dates_tonight(run):
                         if not budget_left():
@@ -295,6 +340,8 @@ def main():
         raise
     finally:
         out.close()
+        for name, t in sorted(market_new.items()):
+            log.write(f"search {name}: {t[0]} new dates, {t[1]} cheaper\n")
         log.write(f"done rows={out.count} requests={requests} failures={failures}"
                   f"{' (budget reached)' if not budget_left() else ''}\n")
         log.close()

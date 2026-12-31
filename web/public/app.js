@@ -22,7 +22,8 @@
   /* ---------- wording ---------- */
   function startTag(c){ return FC.STARTS.indexOf(c)<0?'':'<span class="start"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 15s5-4.9 5-8.8A5 5 0 0 0 3 6.2C3 10.1 8 15 8 15z"/></svg>Starts in '+esc(FC.STARTNAME[c])+'</span>'; }
   function route(t){ return t.legs.map(function(l,i){return (i?"":esc(N(l.o)))+' <i aria-hidden="true">→</i> '+esc(N(l.d));}).join(""); }
-  function stops(t){ return t.flights===1?"Nonstop":t.flights+" flights on separate tickets"; }
+  function stops(t){ var s=t.stops?t.stops+" stop"+(t.stops>1?"s":""):"";
+    return t.flights===1?(s?"One ticket, "+s:"Nonstop"):t.flights+" separate tickets"+(s?", plus "+s:""); }
   function when(t){ return t.last===t.date?F(t.date):F(t.date,true)+" to "+F(t.last); }
   function dt(x){ return '<span class="dt">'+esc(x)+'</span>'; }   // every travel date gets the same colour
   function age(seen){ var n=S.db.today-seen; return n<=0?"Checked today":n===1?"Checked yesterday":"Checked "+F(seen,true); }
@@ -93,8 +94,7 @@
   function starts(){ return S.from===ANY?FC.STARTS:[S.from]; }
   function label(c){ return c===ANY?"Brunei, Miri or Kota Kinabalu":N(c); }
   function reach(){ var k=S.from; if(!S.back["r"+k]){ S.back["r"+k]=reachFrom(); } return S.back["r"+k]; }
-  function reachFrom(){ var m={}; Object.keys(S.db.air).forEach(function(c){ if(starts().indexOf(c)>=0||(S.from===ANY&&FC.STARTS.indexOf(c)>=0)) return;
-    starts().forEach(function(s){ var w=FC.ways(S.db,s,c,S.db.today+1,S.db.today+400)[0]; if(w&&(m[c]===undefined||w.total<m[c])) m[c]=w.total; }); }); return m; }
+  function reachFrom(){ var m=FC.lowest(S.db,starts()); starts().concat(S.from===ANY?FC.STARTS:[]).forEach(function(c){ delete m[c]; }); return m; }
   function options(k){
     if(k==="from") return [{c:ANY}].concat(Object.keys(S.db.adj).sort(function(x,y){ var a=FC.STARTS.indexOf(x),b=FC.STARTS.indexOf(y); return (a<0?9:a)-(b<0?9:b)||N(x).localeCompare(N(y)); }).map(function(c){return {c:c};}));
     var m=reach(); return Object.keys(m).sort(function(x,y){return N(x).localeCompare(N(y));}).map(function(c){return {c:c,p:m[c]};});
@@ -174,9 +174,9 @@
   /* ---------- 4. the chosen route ---------- */
   function optRow(t,attr,sel,tagStart){ var v=FC.verdict(t);
     return '<button type="button" class="opt" '+attr+'="'+FC.key(t)+'" aria-pressed="'+sel+'" style="border-radius:10px"><span class="dot" aria-hidden="true"></span><span><span class="o-route">'+route(t)+'</span><span class="o-desc">'+(tagStart?startTag(t.start)+'<br>':'')+dt(when(t))+'<br>'+esc(stops(t))+'</span>'+'<span class="o-when">'+ageHtml(t.seen)+'</span></span><span class="tag '+v.cls+'">'+esc(v.tag)+'</span><span class="o-price px">'+money(t.total)+'<small>one way</small></span></button>'; }
-  function short(l,sel){ var r=l.slice(0,5); if(sel&&r.indexOf(sel)<0) r.push(sel); var n=l.filter(function(t){return t.flights===1;})[0]; if(n&&r.indexOf(n)<0) r.push(n); return r; }
+  function short(l,sel){ var r=l.slice(0,5); if(sel&&r.indexOf(sel)<0) r.push(sel); var n=l.filter(function(t){return t.flights===1&&!t.stops;})[0]; if(n&&r.indexOf(n)<0) r.push(n); return r; }
   function byKey(l,k){ return l.filter(function(t){return FC.key(t)===k;})[0]||null; }
-  function legList(t){ return '<ol class="legs">'+t.legs.map(function(l){ return '<li><span class="od">'+esc(N(l.o))+'<i aria-hidden="true">→</i>'+esc(N(l.d))+'</span><span class="amt px">'+money(l.f.p)+'</span><span class="meta">'+dt(F(l.day))+'. '+ageHtml(l.f.seen)+'. Lowest seen for this date '+money(l.f.low)+'.<br><a href="'+esc(FC.live(l.o,l.d,l.day))+'" target="_blank" rel="noopener">Check the live price on Google Flights</a></span></li>'; }).join("")+'</ol>'; }
+  function legList(t){ return '<ol class="legs">'+t.legs.map(function(l){ return '<li><span class="od">'+esc(N(l.o))+'<i aria-hidden="true">→</i>'+esc(N(l.d))+'</span><span class="amt px">'+money(l.f.p)+'</span><span class="meta">'+dt(F(l.day))+'. '+(l.f.s?'One ticket, '+l.f.s+' stop'+(l.f.s>1?'s':'')+'. ':'')+ageHtml(l.f.seen)+'. Lowest seen for this date '+money(l.f.low)+'.<br><a href="'+esc(FC.live(l.o,l.d,l.day))+'" target="_blank" rel="noopener">Check the live price on Google Flights</a></span></li>'; }).join("")+'</ol>'; }
   function paintOut(){
     if(!S.to){ var m=reach(), top=Object.keys(m).sort(function(a,b){return m[a]-m[b];}).slice(0,8);
       $("out").innerHTML='<div class="panel"><h2>Where to?</h2><p>Choose a destination above, or start with one of the cheapest from '+esc(label(S.from))+'.</p><div class="chips">'+top.map(function(c){return '<button type="button" data-go="'+c+'"><b>'+esc(N(c))+'</b><small>'+esc(FC.country(c))+'</small><span class="px">'+money(m[c])+'</span></button>';}).join("")+'</div></div>'; return; }
@@ -233,7 +233,7 @@
     var G=S.csort!=="best"?[["",L]]:[[mon+" is the cheapest month to fly",L.filter(function(q){return q.is;})],["Best historical time to buy, for another month",L.filter(function(q){return !q.is&&q.s.good;})],["Other destinations",L.filter(function(q){return !q.is&&!q.s.good;})]];
     var h=at?'<p class="note">No days are left to fly in '+FC.LONGMON[+now.slice(5,7)-1]+', so the list uses '+mon+'.</p>':"", first=Object.keys(S.nights).sort()[0];
     G.forEach(function(g){ if(!g[1].length) return; h+=(g[0]?'<h3 class="old-h">'+esc(g[0])+' <span class="cnt">'+g[1].length+'</span></h3>':'')+'<div class="rows charts">'+g[1].map(function(q){ return chartCard(q,mon,at); }).join("")+'</div>'; });
-    $("charts").innerHTML=h+'<p class="note">'+(first?'“Best historical time to buy” means the price now is within 5% of the lowest recorded since '+esc(F(FC.dayNum(first)))+'. Past prices do not predict future prices. Fares from before 23 Dec 2026 came from a different source and covered fewer dates.':'The nightly price record did not load, so the best time to buy cannot be shown.')+'</p>';
+    $("charts").innerHTML=h+'<p class="note">'+(first?'“Best historical time to buy” means the price now is within 5% of the lowest recorded since '+esc(F(FC.dayNum(first)))+'. Past prices do not predict future prices. Fares from before 23 Dec 2026 came from a different source and covered fewer dates. Tickets with stops were added on 1 Jan 2027, which can lower a price without a real price drop.':'The nightly price record did not load, so the best time to buy cannot be shown.')+'</p>';
   }
   function chartCard(q,mon,at){
     var t=q.x.t, s=q.s, pct=Math.round(100*s.over);

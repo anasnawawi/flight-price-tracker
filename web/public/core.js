@@ -45,11 +45,11 @@ var FC = (function(){
     Object.keys(doc.routes).forEach(function(k){
       var o=k.slice(0,3), d=k.slice(4), x=doc.routes[k], e={o:o,d:d,km:km(o,d),f:{}}, any=false; db.count++;
       x.o.forEach(function(r){ var day=b+r[0], seen=b+r[2]; if(seen>db.newest) db.newest=seen;
-        if(day<=today) return; any=true; e.f[day]={p:r[1],seen:seen,low:r[3],n:r[4]}; });
+        if(day<=today) return; any=true; e.f[day]={p:r[1],seen:seen,low:r[3],n:r[4],s:r[5]||0}; });
       x.r.forEach(function(r){ var day=b+r[0], seen=b+r[3]; if(seen>db.newest) db.newest=seen;
         if(day<=today) return; (db.rt[k]=db.rt[k]||[]).push({out:day,back:day+r[1],p:r[2],seen:seen,low:r[4],n:r[5]}); });
       db.timing[k]=x.t||[];
-      if(any){ (db.adj[o]=db.adj[o]||[]).push(e); (db.into[d]=db.into[d]||[]).push(e); db.air[o]=db.air[d]=1; }
+      if(any){ e.days=Object.keys(e.f).map(Number); (db.adj[o]=db.adj[o]||[]).push(e); (db.into[d]=db.into[d]||[]).push(e); db.air[o]=db.air[d]=1; }
     });
     return db;
   }
@@ -58,13 +58,13 @@ var FC = (function(){
     var c={built:db.built,today:db.today,adj:{},into:{},rt:{},timing:db.timing,newest:db.newest,air:{}};
     Object.keys(db.adj).forEach(function(o){ db.adj[o].forEach(function(e){ var f={}, any=false;
       Object.keys(e.f).forEach(function(d){ if(db.today-e.f[d].seen<=CURRENT){ f[d]=e.f[d]; any=true; } });
-      if(any){ var n={o:e.o,d:e.d,km:e.km,f:f}; (c.adj[e.o]=c.adj[e.o]||[]).push(n); (c.into[e.d]=c.into[e.d]||[]).push(n); c.air[e.o]=c.air[e.d]=1; } }); });
+      if(any){ var n={o:e.o,d:e.d,km:e.km,f:f,days:Object.keys(f).map(Number)}; (c.adj[e.o]=c.adj[e.o]||[]).push(n); (c.into[e.d]=c.into[e.d]||[]).push(n); c.air[e.o]=c.air[e.d]=1; } }); });
     Object.keys(db.rt).forEach(function(k){ var l=db.rt[k].filter(function(r){return db.today-r.seen<=CURRENT;}); if(l.length) c.rt[k]=l; });
     return c;
   }
   function trip(legs){
-    var t=0, old=Infinity; legs.forEach(function(l){ t+=l.f.p; old=Math.min(old,l.f.seen); });
-    return {legs:legs,total:t,seen:old,start:legs[0].o,end:legs[legs.length-1].d,date:legs[0].day,last:legs[legs.length-1].day,flights:legs.length};
+    var t=0, st=0, old=Infinity; legs.forEach(function(l){ t+=l.f.p; st+=l.f.s||0; old=Math.min(old,l.f.seen); });
+    return {legs:legs,total:t,seen:old,start:legs[0].o,end:legs[legs.length-1].d,date:legs[0].day,last:legs[legs.length-1].day,flights:legs.length,stops:st};
   }
   function key(t){ return t.legs[0].o+t.legs.map(function(l){return ">"+l.d;}).join(""); }
   function unroll(s){ var a=[]; while(s){ a.push(s.leg); s=s.prev; } return a; }
@@ -76,7 +76,7 @@ var FC = (function(){
     var res={}, level={}; level[start]={};
     for(var f=1;f<=MAXF;f++){ var next={};
       Object.keys(level).forEach(function(c){ (db.adj[c]||[]).forEach(function(e){ if(e.d===start) return;
-        Object.keys(e.f).forEach(function(ds){ var day=+ds, prev=null;
+        e.days.forEach(function(day){ var ds=day, prev=null;
           if(f===1){ if(day<a||day>b) return; }
           else { [day,day-1].forEach(function(x){ var s=level[c][x]; if(s&&(!prev||s.c<prev.c)&&!has(s,e.d)) prev=s; }); if(!prev) return; }
           var far=(prev?prev.km:0)+e.km; if(prev&&!sane(far,start,e.d)) return;
@@ -88,11 +88,12 @@ var FC = (function(){
     return res;
   }
   // Cheapest trip from every city into one end, by day of the first flight: {city:{day:[per flight count]}}
-  function inTo(db,end){
+  // only: when given, the last step skips every city that is not in this list (much faster)
+  function inTo(db,end,only){
     var res={}, level={}; level[end]={};
     for(var f=1;f<=MAXF;f++){ var next={};
-      Object.keys(level).forEach(function(c){ (db.into[c]||[]).forEach(function(e){ if(e.o===end) return;
-        Object.keys(e.f).forEach(function(ds){ var day=+ds, prev=null;
+      Object.keys(level).forEach(function(c){ (db.into[c]||[]).forEach(function(e){ if(e.o===end||(only&&f===MAXF&&only.indexOf(e.o)<0)) return;
+        e.days.forEach(function(day){ var ds=day, prev=null;
           if(f>1){ [day,day+1].forEach(function(x){ var s=level[c][x]; if(s&&(!prev||s.c<prev.c)&&!has(s,e.o)) prev=s; }); if(!prev) return; }
           var far=(prev?prev.km:0)+e.km; if(prev&&!sane(far,e.o,end)) return;
           var cost=(prev?prev.c:0)+e.f[ds].p, slot=next[e.o]=next[e.o]||{};
@@ -105,7 +106,7 @@ var FC = (function(){
   // fewest flights among trips within 10% of the cheapest
   function pick(list){
     if(!list||!list.length) return null; var min=Math.min.apply(null,list.map(function(t){return t.total;}));
-    return list.filter(function(t){return t.total<=min*1.1;}).sort(function(x,y){return x.flights-y.flights||x.total-y.total;})[0];
+    return list.filter(function(t){return t.total<=min*1.1;}).sort(function(x,y){return x.flights-y.flights||x.stops-y.stops||x.total-y.total;})[0];
   }
   function homeBetween(map,from,a,b){
     var r=map[from], l=[]; if(!r) return null;
@@ -160,7 +161,7 @@ var FC = (function(){
     function flat(r){ var a=[]; Object.keys(r||{}).forEach(function(d){ var m=null,l=r[d]; l.forEach(function(x){ if(!m||x.c<m.c) m=x; });
       var cap=m.c*1.1; l=l.filter(function(x){return x.c<=cap;}); a.push({day:+d,c:l[0].c,s:l[0]}); }); return a.sort(function(x,y){return x.day-y.day;}); }   // l is ordered fewest flights first
     STARTS.forEach(function(s){ var m=inTo(db,s); home[s]={}; Object.keys(m).forEach(function(c){ home[s][c]=flat(m[c]); }); });
-    Object.keys(db.air).forEach(function(c){ if(STARTS.indexOf(c)>=0) return; var m=inTo(db,c);
+    Object.keys(db.air).forEach(function(c){ if(STARTS.indexOf(c)>=0) return; var m=inTo(db,c,STARTS);
       STARTS.forEach(function(s){ if(m[s]) (out[c]=out[c]||{})[s]=flat(m[s]).map(function(x){ x.last=unroll(x.s).pop().day; return x; }); }); });
     return {home:home,out:out,rt:db.rt,today:db.today};
   }
@@ -188,9 +189,12 @@ var FC = (function(){
   }
   // nearest to the budget first; at most 10% over it
   function budget(list,amount){ return list.filter(function(x){return x.total<=amount*1.1;}).sort(function(x,y){return Math.abs(x.total-amount)-Math.abs(y.total-amount)||x.total-y.total;}); }
+  // lowest price from any of the starts to every city: {city:price}
+  function lowest(db,starts){ var m={}; starts.forEach(function(s){ var r=outFrom(db,s,db.today+1,db.today+400);
+    Object.keys(r).forEach(function(c){ r[c].forEach(function(t){ if(m[c]===undefined||t.total<m[c]) m[c]=t.total; }); }); }); return m; }
   // cheapest first-flight day in each of the next 12 months for one or more starts
   function months(db,starts,d){
-    var map=inTo(db,d), y=+dayIso(db.today).slice(0,4), m=+dayIso(db.today).slice(5,7)-1, out=[], idx={};
+    var map=inTo(db,d,starts), y=+dayIso(db.today).slice(0,4), m=+dayIso(db.today).slice(5,7)-1, out=[], idx={};
     for(var i=0;i<12;i++){ var yy=y+Math.floor((m+i)/12), mm=(m+i)%12; idx[yy+"-"+mm]=i; out.push({label:MON[mm],year:(i===0||mm===0)?"’"+String(yy).slice(2):"",best:null}); }
     starts.forEach(function(s){ var r=map[s]||{}; Object.keys(r).forEach(function(day){ var iso=dayIso(+day), i=idx[(+iso.slice(0,4))+"-"+(+iso.slice(5,7)-1)];
       if(i===undefined) return; r[day].forEach(function(x){ if(!out[i].best||x.c<out[i].best.total) out[i].best=trip(unroll(x)); }); }); });
@@ -214,7 +218,7 @@ var FC = (function(){
   function country(c){ return PLACES[c]?PLACES[c][1]:""; }
   function airport(c){ return PLACES[c]?PLACES[c][2]:"Airport code "+c; }
   function live(o,d,day,back){ return "https://www.google.com/travel/flights?q="+encodeURIComponent("Flights from "+o+" to "+d+" on "+dayIso(day)+(back?" through "+dayIso(back):" one way")); }
-  return {STARTS:STARTS,STARTNAME:STARTNAME,CURRENT:CURRENT,parse:parse,currentOnly:currentOnly,board:board,byDates:byDates,ways:ways,months:months,roundTable:roundTable,rounds:rounds,budget:budget,
+  return {STARTS:STARTS,STARTNAME:STARTNAME,CURRENT:CURRENT,parse:parse,currentOnly:currentOnly,board:board,byDates:byDates,ways:ways,months:months,lowest:lowest,roundTable:roundTable,rounds:rounds,budget:budget,
     pick:pick,verdict:verdict,standing:standing,LONGMON:["January","February","March","April","May","June","July","August","September","October","November","December"],key:key,name:name,country:country,airport:airport,live:live,dayNum:dayNum,dayIso:dayIso,todayBN:todayBN,fmt:fmt};
 })();
 if(typeof module!=="undefined") module.exports=FC;

@@ -13,6 +13,8 @@ Per route file:
       first_seen "first seen by us": the earliest night the fare was at or below today's price
       low        lowest price ever seen for that travel date, and the night (low_seen)
       nights     how many nights that date was searched
+      stops      0 = nonstop, 1 or 2 = one ticket with that many stops. A nonstop fare is used when it
+                 costs at most 10% more than the cheapest ticket with stops.
   round_trip["2027-03-14+9"] = same fields, for real round-trip tickets (weekly long-haul job)
   buy_timing = for each "weeks before departure" bucket, how far above its own lowest price a
       travel date usually was, across all history (1.00 = at its lowest). The bucket with the
@@ -66,11 +68,17 @@ def main():
                 tk = r["depart_date"] if r["trip"] == "OW" else f'{r["depart_date"]}+{r["stay_days"]}'
                 k = ((r["origin"], r["destination"]), r["trip"], tk)
                 n = r["search_date"]
-                if n not in night_min[k] or price < night_min[k][n]:
-                    night_min[k][n] = price
+                stops = int(float(r["stops"])) if r["stops"].strip() else 0
+                x = night_min[k].setdefault(n, {})
+                kind = "stop" if stops else "non"
+                if kind not in x or price < x[kind][0]:
+                    x[kind] = (price, stops)
 
     per_route = defaultdict(lambda: {"one_way": {}, "round_trip": {}, "_ratios": defaultdict(list)})
-    for (route, trip, tk), nights in night_min.items():
+    for (route, trip, tk), found in night_min.items():
+        chosen = {n: x["non"] if "non" in x and ("stop" not in x or x["non"][0] <= 1.1 * x["stop"][0]) else x["stop"]
+                  for n, x in found.items()}
+        nights = {n: c[0] for n, c in chosen.items()}
         rd = per_route[route]
         dep = tk.split("+")[0]
         low = min(nights.values())
@@ -87,7 +95,7 @@ def main():
         first = min(n for n, p in nights.items() if p <= price)
         rec = {"price": round(price), "seen": last, "first_seen": first,
                "first_seen_days_before": (dt.date.fromisoformat(dep) - dt.date.fromisoformat(first)).days,
-               "low": round(low), "low_seen": min(n for n, p in nights.items() if p == low), "nights": len(nights)}
+               "low": round(low), "low_seen": min(n for n, p in nights.items() if p == low), "nights": len(nights), "stops": chosen[last][1]}
         rd["one_way" if trip == "OW" else "round_trip"][tk] = rec
 
     os.makedirs(os.path.join(a.out, "routes"), exist_ok=True)
@@ -109,8 +117,8 @@ def main():
         with open(os.path.join(a.out, "routes", f"{route[0]}-{route[1]}.json"), "w") as f:
             json.dump(doc, f, separators=(",", ":"))
         # app.json rows: days from "built" to departure, [stay,] price, days from "built" to the night
-        # it was seen (0 or negative), lowest ever seen, nights searched
-        tail = lambda r: [r["price"], off(r["seen"]), r["low"], r["nights"]]
+        # it was seen (0 or negative), lowest ever seen, nights searched[, stops if any]
+        tail = lambda r: [r["price"], off(r["seen"]), r["low"], r["nights"]] + ([r["stops"]] if r["stops"] else [])
         app[f"{route[0]}-{route[1]}"] = {
             "o": [[off(k)] + tail(r) for k, r in sorted(rd["one_way"].items())],
             "r": [[off(k.split("+")[0]), int(k.split("+")[1])] + tail(r)

@@ -1,20 +1,21 @@
 # Flight price tracker
 
-Nightly nonstop one-way fares from BWN, MYY, BKI, KUL and SIN, plus weekly real round trips on a
+Nightly one-way fares from BWN, MYY, BKI, KUL and SIN (nonstop, plus tickets with 1 or 2 stops from and
+to BWN, MYY and BKI), plus weekly real round trips on a
 few long-haul routes. Prices are in BND. Data feeds a calendar web app (built separately).
 
 ## Files
 
 | File | What it is |
 |---|---|
-| `routes.csv` | Every route searched: 506 one-way routes (82 hub routes each way, 14 feeders, 66 gateway legs, 262 hops). Edit `active`, `every_n_nights` or `weekly_round_trip` to change what runs. |
+| `routes.csv` | Every route searched: 720 one-way routes (82 hub routes each way, 14 feeders, 66 gateway legs, 262 hops, 214 THRU). Edit `active`, `every_n_nights` or `weekly_round_trip` to change what runs. |
 | `fetch_fares.py` | The search script. Writes each fare the moment it arrives. |
 | `sources/` | Fare sources, one file each. `travelpayouts.py` (nightly one-ways), `serpapi.py` (Sunday round trips), `demo.py` (made-up prices for tests), `template.py` (pattern for another source). |
 | `fx.py` | One exchange-rate request a night, SGD based (BND = SGD 1:1). Falls back to the last saved rates. |
-| `merge_results.py` | Joins the parallel jobs' output into `data/fares-YYYY-MM.csv`. |
+| `merge_results.py` | Joins the parallel jobs' output into `data/`, three files a month from January 2027 (`fares-YYYY-MM-01`, `-11`, `-21`). |
 | `web/` | The Fare Check website (static, hosted on Vercel). Reads `summaries/app.json`. |
 | `build_summaries.py` | Writes small per-route JSON files in `summaries/` for the app. |
-| `data/` | The archive: one CSV per search month, exchange rates, job logs. |
+| `data/` | The archive: CSV files by search date, exchange rates, job logs. |
 | `legacy/` | Notes on the old Google Drive data, and the rows that could not be moved. |
 | `.github/workflows/` | `nightly.yml` (2 AM Brunei, 6 parallel jobs) and `weekly.yml` (Sunday 4 AM Brunei). |
 
@@ -25,14 +26,18 @@ return_date, stay_days, days_before, price_bnd, price_orig, currency, fx_bnd_per
 
 - `trip`: OW = one-way, RT = a real round-trip ticket.
 - `quality`: `live`, `cached` (the source's stored price), `legacy`, `legacy_stored_copy`, `demo`.
-- `fare_type`: OUT (hub to destination), BACK, FEED (between the hubs), GATE (gateway leg), HOP (destination to destination).
+- `fare_type`: OUT (hub to destination), BACK, FEED (between the hubs), GATE (gateway leg), HOP (destination to destination),
+  THRU (BWN, MYY or BKI to or from a destination with no tracked nonstop flight: one ticket with stops).
 
 ## Search plan
 
-- Travel dates 0 to 60 days ahead: every night. Days 61 to 330: split into 7 groups, one a night.
-- Gateway legs run every 2nd night, hops every 8th night (`every_n_nights`).
-- Nightly source: Travelpayouts, one request per route per month (about 2,900 a night across 6 jobs,
-  inside its 600 a minute). Its prices are cached from Aviasales users' recent searches, so rows are
+- Travel dates 0 to 330 days ahead: every night, one request per route per month. (A source without
+  a month calendar would search days 61 to 330 in 7 groups, one a night.)
+- Gateway legs and THRU routes run every 2nd night, hops every 8th night (`every_n_nights`).
+- Nightly source: Travelpayouts, about 13,000 requests a night across 6 jobs, inside its 600 a minute.
+  Each route is asked for in up to 3 caches ("markets"): the origin's country, the destination's
+  country and Russia. The job log ends with what each one added. To go back to one, set the variable
+  `TP_EXTRA_MARKETS` = `no`. Its prices are cached from Aviasales users' recent searches, so rows are
   marked `cached`, and a date nobody searched lately has no price.
 - Weekly round trips (SerpApi Google Flights, live): routes with `weekly_round_trip = yes`
   (BWN-LON, SIN-ROM, KUL-IST, SIN-IST), stays of 5, 9 and 15 days.

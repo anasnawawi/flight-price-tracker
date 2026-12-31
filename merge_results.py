@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Merge tonight's job outputs (out/**) into the monthly archive files in data/.
 
-  data/fares-YYYY-MM.csv   one file per search month, all jobs together
+  data/fares-YYYY-MM-DD.csv  search nights 01-10, 11-20 and 21-end (DD = 01, 11, 21), all jobs together.
+                             Smaller files stay well under GitHub's 100 MB limit. Files up to 2026-12
+                             are one per month (fares-YYYY-MM.csv).
   data/fx/fx-YYYY-MM.csv   tonight's exchange rates (one copy, even if several jobs saved them)
   data/logs/YYYY-MM-DD.log the jobs' logs
 
@@ -17,6 +19,11 @@ data = sys.argv[2] if len(sys.argv) > 2 else "data"
 def key(r):
     return tuple(r.get(k, "") for k in ("search_date", "source", "origin", "destination", "trip",
                                          "depart_date", "return_date", "price_bnd", "airline"))
+
+
+def part(day):
+    month = day[:7]
+    return month if month <= "2026-12" else f"{month}-{('01', '11', '21')[min(2, (int(day[8:]) - 1) // 10)]}"
 
 
 def append_unique(path, fields, rows, keyf):
@@ -44,7 +51,7 @@ for p in glob.glob(os.path.join(src_dir, "**", "*.csv"), recursive=True):
             rates.setdefault(r["date"][:7], {})[(r["date"], r["currency"])] = r
     else:
         for r in rows:
-            fares.setdefault(r["search_date"][:7], []).append(r)
+            fares.setdefault(part(r["search_date"]), []).append(r)
 
 added = 0
 for month, rows in sorted(fares.items()):

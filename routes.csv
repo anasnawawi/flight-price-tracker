@@ -505,3 +505,217 @@ ZRH,PAR,Zurich,Paris,Europe extras,HOP,8,no,no,ZRH,CDG ORY PAR,yes
 ZRH,ROM,Zurich,Rome,Italy,HOP,8,no,no,ZRH,CIA FCO ROM,yes
 ZRH,TIA,Zurich,Tirana,Balkans,HOP,8,no,no,ZRH,TIA,yes
 ZRH,ZAG,Zurich,Zagreb,Balkans,HOP,8,no,no,ZRH,ZAG,yes
+BWN,BEG,Brunei (BWN),Belgrade,Balkans,THRU,2,yes,no,BWN,BEG,yes
+BEG,BWN,Belgrade,Brunei (BWN),Balkans,THRU,2,yes,no,BEG,BWN,yes
+BWN,CJU,Brunei (BWN),Jeju,South Korea,THRU,2,no,no,BWN,CJU,yes
+CJU,BWN,Jeju,Brunei (BWN),South Korea,THRU,2,no,no,CJU,BWN,yes
+BWN,CKG,Brunei (BWN),Chongqing,China,THRU,2,no,no,BWN,CKG,yes
+CKG,BWN,Chongqing,Brunei (BWN),China,THRU,2,no,no,CKG,BWN,yes
+BWN,CNX,Brunei (BWN),Chiang Mai,SE Asia/Oceania,THRU,2,no,no,BWN,CNX,yes
+CNX,BWN,Chiang Mai,Brunei (BWN),SE Asia/Oceania,THRU,2,no,no,CNX,BWN,yes
+BWN,CTA,Brunei (BWN),Catania (Sicily),Italy,THRU,2,yes,no,BWN,CTA,yes
+CTA,BWN,Catania (Sicily),Brunei (BWN),Italy,THRU,2,yes,no,CTA,BWN,yes
+BWN,CTU,Brunei (BWN),Chengdu,China,THRU,2,no,no,BWN,CTU TFU,yes
+CTU,BWN,Chengdu,Brunei (BWN),China,THRU,2,no,no,CTU TFU,BWN,yes
+BWN,DAD,Brunei (BWN),Da Nang,SE Asia/Oceania,THRU,2,no,no,BWN,DAD,yes
+DAD,BWN,Da Nang,Brunei (BWN),SE Asia/Oceania,THRU,2,no,no,DAD,BWN,yes
+BWN,DPS,Brunei (BWN),Bali,SE Asia/Oceania,THRU,2,no,no,BWN,DPS,yes
+DPS,BWN,Bali,Brunei (BWN),SE Asia/Oceania,THRU,2,no,no,DPS,BWN,yes
+BWN,FUK,Brunei (BWN),Fukuoka,Japan,THRU,2,no,no,BWN,FUK,yes
+FUK,BWN,Fukuoka,Brunei (BWN),Japan,THRU,2,no,no,FUK,BWN,yes
+BWN,HAN,Brunei (BWN),Hanoi,SE Asia/Oceania,THRU,2,no,no,BWN,HAN,yes
+HAN,BWN,Hanoi,Brunei (BWN),SE Asia/Oceania,THRU,2,no,no,HAN,BWN,yes
+BWN,HKT,Brunei (BWN),Phuket,SE Asia/Oceania,THRU,2,no,no,BWN,HKT,yes
+HKT,BWN,Phuket,Brunei (BWN),SE Asia/Oceania,THRU,2,no,no,HKT,BWN,yes
+BWN,IST,Brunei (BWN),Istanbul,Europe extras,THRU,2,yes,no,BWN,IST SAW,yes
+IST,BWN,Istanbul,Brunei (BWN),Europe extras,THRU,2,yes,no,IST SAW,BWN,yes
+BWN,KMG,Brunei (BWN),Kunming (Yunnan),China,THRU,2,no,no,BWN,KMG,yes
+KMG,BWN,Kunming (Yunnan),Brunei (BWN),China,THRU,2,no,no,KMG,BWN,yes
+BWN,KWL,Brunei (BWN),Guilin,China,THRU,2,no,no,BWN,KWL,yes
+KWL,BWN,Guilin,Brunei (BWN),China,THRU,2,no,no,KWL,BWN,yes
+BWN,LJG,Brunei (BWN),Lijiang (Yunnan),China,THRU,2,no,no,BWN,LJG,yes
+LJG,BWN,Lijiang (Yunnan),Brunei (BWN),China,THRU,2,no,no,LJG,BWN,yes
+BWN,MLE,Brunei (BWN),Maldives (Male),Indian Ocean,THRU,2,no,no,BWN,MLE,yes
+MLE,BWN,Maldives (Male),Brunei (BWN),Indian Ocean,THRU,2,no,no,MLE,BWN,yes
+BWN,OSA,Brunei (BWN),Osaka,Japan,THRU,2,no,no,BWN,ITM KIX OSA,yes
+OSA,BWN,Osaka,Brunei (BWN),Japan,THRU,2,no,no,ITM KIX OSA,BWN,yes
+BWN,OSL,Brunei (BWN),Oslo,Norway,THRU,2,yes,no,BWN,OSL,yes
+OSL,BWN,Oslo,Brunei (BWN),Norway,THRU,2,yes,no,OSL,BWN,yes
+BWN,PAR,Brunei (BWN),Paris,Europe extras,THRU,2,yes,no,BWN,CDG ORY PAR,yes
+PAR,BWN,Paris,Brunei (BWN),Europe extras,THRU,2,yes,no,CDG ORY PAR,BWN,yes
+BWN,PER,Brunei (BWN),Perth,SE Asia/Oceania,THRU,2,no,no,BWN,PER,yes
+PER,BWN,Perth,Brunei (BWN),SE Asia/Oceania,THRU,2,no,no,PER,BWN,yes
+BWN,PMO,Brunei (BWN),Palermo (Sicily),Italy,THRU,2,yes,no,BWN,PMO,yes
+PMO,BWN,Palermo (Sicily),Brunei (BWN),Italy,THRU,2,yes,no,PMO,BWN,yes
+BWN,ROM,Brunei (BWN),Rome,Italy,THRU,2,yes,no,BWN,CIA FCO ROM,yes
+ROM,BWN,Rome,Brunei (BWN),Italy,THRU,2,yes,no,CIA FCO ROM,BWN,yes
+BWN,SHA,Brunei (BWN),Shanghai,East Asia,THRU,2,no,no,BWN,PVG SHA,yes
+SHA,BWN,Shanghai,Brunei (BWN),East Asia,THRU,2,no,no,PVG SHA,BWN,yes
+BWN,SIA,Brunei (BWN),Xi'an,China,THRU,2,no,no,BWN,SIA XIY,yes
+SIA,BWN,Xi'an,Brunei (BWN),China,THRU,2,no,no,SIA XIY,BWN,yes
+BWN,SJJ,Brunei (BWN),Sarajevo,Balkans,THRU,2,yes,no,BWN,SJJ,yes
+SJJ,BWN,Sarajevo,Brunei (BWN),Balkans,THRU,2,yes,no,SJJ,BWN,yes
+BWN,SPK,Brunei (BWN),Sapporo,Japan,THRU,2,no,no,BWN,CTS SPK,yes
+SPK,BWN,Sapporo,Brunei (BWN),Japan,THRU,2,no,no,CTS SPK,BWN,yes
+BWN,SYD,Brunei (BWN),Sydney,SE Asia/Oceania,THRU,2,yes,no,BWN,SYD,yes
+SYD,BWN,Sydney,Brunei (BWN),SE Asia/Oceania,THRU,2,yes,no,SYD,BWN,yes
+BWN,TIA,Brunei (BWN),Tirana,Balkans,THRU,2,yes,no,BWN,TIA,yes
+TIA,BWN,Tirana,Brunei (BWN),Balkans,THRU,2,yes,no,TIA,BWN,yes
+BWN,VCE,Brunei (BWN),Venice,Italy,THRU,2,yes,no,BWN,TSF VCE,yes
+VCE,BWN,Venice,Brunei (BWN),Italy,THRU,2,yes,no,TSF VCE,BWN,yes
+BWN,ZAG,Brunei (BWN),Zagreb,Balkans,THRU,2,yes,no,BWN,ZAG,yes
+ZAG,BWN,Zagreb,Brunei (BWN),Balkans,THRU,2,yes,no,ZAG,BWN,yes
+BWN,ZRH,Brunei (BWN),Zurich,Europe extras,THRU,2,yes,no,BWN,ZRH,yes
+ZRH,BWN,Zurich,Brunei (BWN),Europe extras,THRU,2,yes,no,ZRH,BWN,yes
+MYY,BEG,Miri (MYY),Belgrade,Balkans,THRU,2,yes,no,MYY,BEG,yes
+BEG,MYY,Belgrade,Miri (MYY),Balkans,THRU,2,yes,no,BEG,MYY,yes
+MYY,BJS,Miri (MYY),Beijing,China,THRU,2,no,no,MYY,BJS PEK PKX,yes
+BJS,MYY,Beijing,Miri (MYY),China,THRU,2,no,no,BJS PEK PKX,MYY,yes
+MYY,BKK,Miri (MYY),Bangkok,SE Asia/Oceania,THRU,2,no,no,MYY,BKK DMK,yes
+BKK,MYY,Bangkok,Miri (MYY),SE Asia/Oceania,THRU,2,no,no,BKK DMK,MYY,yes
+MYY,CJU,Miri (MYY),Jeju,South Korea,THRU,2,no,no,MYY,CJU,yes
+CJU,MYY,Jeju,Miri (MYY),South Korea,THRU,2,no,no,CJU,MYY,yes
+MYY,CKG,Miri (MYY),Chongqing,China,THRU,2,no,no,MYY,CKG,yes
+CKG,MYY,Chongqing,Miri (MYY),China,THRU,2,no,no,CKG,MYY,yes
+MYY,CNX,Miri (MYY),Chiang Mai,SE Asia/Oceania,THRU,2,no,no,MYY,CNX,yes
+CNX,MYY,Chiang Mai,Miri (MYY),SE Asia/Oceania,THRU,2,no,no,CNX,MYY,yes
+MYY,CTA,Miri (MYY),Catania (Sicily),Italy,THRU,2,yes,no,MYY,CTA,yes
+CTA,MYY,Catania (Sicily),Miri (MYY),Italy,THRU,2,yes,no,CTA,MYY,yes
+MYY,CTU,Miri (MYY),Chengdu,China,THRU,2,no,no,MYY,CTU TFU,yes
+CTU,MYY,Chengdu,Miri (MYY),China,THRU,2,no,no,CTU TFU,MYY,yes
+MYY,DAD,Miri (MYY),Da Nang,SE Asia/Oceania,THRU,2,no,no,MYY,DAD,yes
+DAD,MYY,Da Nang,Miri (MYY),SE Asia/Oceania,THRU,2,no,no,DAD,MYY,yes
+MYY,DPS,Miri (MYY),Bali,SE Asia/Oceania,THRU,2,no,no,MYY,DPS,yes
+DPS,MYY,Bali,Miri (MYY),SE Asia/Oceania,THRU,2,no,no,DPS,MYY,yes
+MYY,DXB,Miri (MYY),Dubai,UAE,THRU,2,yes,no,MYY,DXB,yes
+DXB,MYY,Dubai,Miri (MYY),UAE,THRU,2,yes,no,DXB,MYY,yes
+MYY,FUK,Miri (MYY),Fukuoka,Japan,THRU,2,no,no,MYY,FUK,yes
+FUK,MYY,Fukuoka,Miri (MYY),Japan,THRU,2,no,no,FUK,MYY,yes
+MYY,HAN,Miri (MYY),Hanoi,SE Asia/Oceania,THRU,2,no,no,MYY,HAN,yes
+HAN,MYY,Hanoi,Miri (MYY),SE Asia/Oceania,THRU,2,no,no,HAN,MYY,yes
+MYY,HKG,Miri (MYY),Hong Kong,East Asia,THRU,2,no,no,MYY,HKG,yes
+HKG,MYY,Hong Kong,Miri (MYY),East Asia,THRU,2,no,no,HKG,MYY,yes
+MYY,HKT,Miri (MYY),Phuket,SE Asia/Oceania,THRU,2,no,no,MYY,HKT,yes
+HKT,MYY,Phuket,Miri (MYY),SE Asia/Oceania,THRU,2,no,no,HKT,MYY,yes
+MYY,IST,Miri (MYY),Istanbul,Europe extras,THRU,2,yes,no,MYY,IST SAW,yes
+IST,MYY,Istanbul,Miri (MYY),Europe extras,THRU,2,yes,no,IST SAW,MYY,yes
+MYY,JKT,Miri (MYY),Jakarta (for Bandung),SE Asia/Oceania,THRU,2,no,no,MYY,CGK HLP JKT,yes
+JKT,MYY,Jakarta (for Bandung),Miri (MYY),SE Asia/Oceania,THRU,2,no,no,CGK HLP JKT,MYY,yes
+MYY,KMG,Miri (MYY),Kunming (Yunnan),China,THRU,2,no,no,MYY,KMG,yes
+KMG,MYY,Kunming (Yunnan),Miri (MYY),China,THRU,2,no,no,KMG,MYY,yes
+MYY,KWL,Miri (MYY),Guilin,China,THRU,2,no,no,MYY,KWL,yes
+KWL,MYY,Guilin,Miri (MYY),China,THRU,2,no,no,KWL,MYY,yes
+MYY,LJG,Miri (MYY),Lijiang (Yunnan),China,THRU,2,no,no,MYY,LJG,yes
+LJG,MYY,Lijiang (Yunnan),Miri (MYY),China,THRU,2,no,no,LJG,MYY,yes
+MYY,LON,Miri (MYY),London,UK,THRU,2,yes,no,MYY,LCY LGW LHR LON LTN STN,yes
+LON,MYY,London,Miri (MYY),UK,THRU,2,yes,no,LCY LGW LHR LON LTN STN,MYY,yes
+MYY,MEL,Miri (MYY),Melbourne,SE Asia/Oceania,THRU,2,yes,no,MYY,MEL,yes
+MEL,MYY,Melbourne,Miri (MYY),SE Asia/Oceania,THRU,2,yes,no,MEL,MYY,yes
+MYY,MLE,Miri (MYY),Maldives (Male),Indian Ocean,THRU,2,no,no,MYY,MLE,yes
+MLE,MYY,Maldives (Male),Miri (MYY),Indian Ocean,THRU,2,no,no,MLE,MYY,yes
+MYY,OSA,Miri (MYY),Osaka,Japan,THRU,2,no,no,MYY,ITM KIX OSA,yes
+OSA,MYY,Osaka,Miri (MYY),Japan,THRU,2,no,no,ITM KIX OSA,MYY,yes
+MYY,OSL,Miri (MYY),Oslo,Norway,THRU,2,yes,no,MYY,OSL,yes
+OSL,MYY,Oslo,Miri (MYY),Norway,THRU,2,yes,no,OSL,MYY,yes
+MYY,PAR,Miri (MYY),Paris,Europe extras,THRU,2,yes,no,MYY,CDG ORY PAR,yes
+PAR,MYY,Paris,Miri (MYY),Europe extras,THRU,2,yes,no,CDG ORY PAR,MYY,yes
+MYY,PER,Miri (MYY),Perth,SE Asia/Oceania,THRU,2,no,no,MYY,PER,yes
+PER,MYY,Perth,Miri (MYY),SE Asia/Oceania,THRU,2,no,no,PER,MYY,yes
+MYY,PMO,Miri (MYY),Palermo (Sicily),Italy,THRU,2,yes,no,MYY,PMO,yes
+PMO,MYY,Palermo (Sicily),Miri (MYY),Italy,THRU,2,yes,no,PMO,MYY,yes
+MYY,ROM,Miri (MYY),Rome,Italy,THRU,2,yes,no,MYY,CIA FCO ROM,yes
+ROM,MYY,Rome,Miri (MYY),Italy,THRU,2,yes,no,CIA FCO ROM,MYY,yes
+MYY,SEL,Miri (MYY),Seoul,South Korea,THRU,2,no,no,MYY,GMP ICN SEL,yes
+SEL,MYY,Seoul,Miri (MYY),South Korea,THRU,2,no,no,GMP ICN SEL,MYY,yes
+MYY,SGN,Miri (MYY),Ho Chi Minh City,SE Asia/Oceania,THRU,2,no,no,MYY,SGN,yes
+SGN,MYY,Ho Chi Minh City,Miri (MYY),SE Asia/Oceania,THRU,2,no,no,SGN,MYY,yes
+MYY,SHA,Miri (MYY),Shanghai,East Asia,THRU,2,no,no,MYY,PVG SHA,yes
+SHA,MYY,Shanghai,Miri (MYY),East Asia,THRU,2,no,no,PVG SHA,MYY,yes
+MYY,SIA,Miri (MYY),Xi'an,China,THRU,2,no,no,MYY,SIA XIY,yes
+SIA,MYY,Xi'an,Miri (MYY),China,THRU,2,no,no,SIA XIY,MYY,yes
+MYY,SJJ,Miri (MYY),Sarajevo,Balkans,THRU,2,yes,no,MYY,SJJ,yes
+SJJ,MYY,Sarajevo,Miri (MYY),Balkans,THRU,2,yes,no,SJJ,MYY,yes
+MYY,SPK,Miri (MYY),Sapporo,Japan,THRU,2,no,no,MYY,CTS SPK,yes
+SPK,MYY,Sapporo,Miri (MYY),Japan,THRU,2,no,no,CTS SPK,MYY,yes
+MYY,SYD,Miri (MYY),Sydney,SE Asia/Oceania,THRU,2,yes,no,MYY,SYD,yes
+SYD,MYY,Sydney,Miri (MYY),SE Asia/Oceania,THRU,2,yes,no,SYD,MYY,yes
+MYY,TIA,Miri (MYY),Tirana,Balkans,THRU,2,yes,no,MYY,TIA,yes
+TIA,MYY,Tirana,Miri (MYY),Balkans,THRU,2,yes,no,TIA,MYY,yes
+MYY,TPE,Miri (MYY),Taipei,East Asia,THRU,2,no,no,MYY,TPE,yes
+TPE,MYY,Taipei,Miri (MYY),East Asia,THRU,2,no,no,TPE,MYY,yes
+MYY,TYO,Miri (MYY),Tokyo,Japan,THRU,2,no,no,MYY,HND NRT TYO,yes
+TYO,MYY,Tokyo,Miri (MYY),Japan,THRU,2,no,no,HND NRT TYO,MYY,yes
+MYY,VCE,Miri (MYY),Venice,Italy,THRU,2,yes,no,MYY,TSF VCE,yes
+VCE,MYY,Venice,Miri (MYY),Italy,THRU,2,yes,no,TSF VCE,MYY,yes
+MYY,ZAG,Miri (MYY),Zagreb,Balkans,THRU,2,yes,no,MYY,ZAG,yes
+ZAG,MYY,Zagreb,Miri (MYY),Balkans,THRU,2,yes,no,ZAG,MYY,yes
+MYY,ZRH,Miri (MYY),Zurich,Europe extras,THRU,2,yes,no,MYY,ZRH,yes
+ZRH,MYY,Zurich,Miri (MYY),Europe extras,THRU,2,yes,no,ZRH,MYY,yes
+BKI,BEG,Kota Kinabalu,Belgrade,Balkans,THRU,2,yes,no,BKI,BEG,yes
+BEG,BKI,Belgrade,Kota Kinabalu,Balkans,THRU,2,yes,no,BEG,BKI,yes
+BKI,BKK,Kota Kinabalu,Bangkok,SE Asia/Oceania,THRU,2,no,no,BKI,BKK DMK,yes
+BKK,BKI,Bangkok,Kota Kinabalu,SE Asia/Oceania,THRU,2,no,no,BKK DMK,BKI,yes
+BKI,CJU,Kota Kinabalu,Jeju,South Korea,THRU,2,no,no,BKI,CJU,yes
+CJU,BKI,Jeju,Kota Kinabalu,South Korea,THRU,2,no,no,CJU,BKI,yes
+BKI,CNX,Kota Kinabalu,Chiang Mai,SE Asia/Oceania,THRU,2,no,no,BKI,CNX,yes
+CNX,BKI,Chiang Mai,Kota Kinabalu,SE Asia/Oceania,THRU,2,no,no,CNX,BKI,yes
+BKI,CTA,Kota Kinabalu,Catania (Sicily),Italy,THRU,2,yes,no,BKI,CTA,yes
+CTA,BKI,Catania (Sicily),Kota Kinabalu,Italy,THRU,2,yes,no,CTA,BKI,yes
+BKI,CTU,Kota Kinabalu,Chengdu,China,THRU,2,no,no,BKI,CTU TFU,yes
+CTU,BKI,Chengdu,Kota Kinabalu,China,THRU,2,no,no,CTU TFU,BKI,yes
+BKI,DAD,Kota Kinabalu,Da Nang,SE Asia/Oceania,THRU,2,no,no,BKI,DAD,yes
+DAD,BKI,Da Nang,Kota Kinabalu,SE Asia/Oceania,THRU,2,no,no,DAD,BKI,yes
+BKI,DPS,Kota Kinabalu,Bali,SE Asia/Oceania,THRU,2,no,no,BKI,DPS,yes
+DPS,BKI,Bali,Kota Kinabalu,SE Asia/Oceania,THRU,2,no,no,DPS,BKI,yes
+BKI,DXB,Kota Kinabalu,Dubai,UAE,THRU,2,yes,no,BKI,DXB,yes
+DXB,BKI,Dubai,Kota Kinabalu,UAE,THRU,2,yes,no,DXB,BKI,yes
+BKI,FUK,Kota Kinabalu,Fukuoka,Japan,THRU,2,no,no,BKI,FUK,yes
+FUK,BKI,Fukuoka,Kota Kinabalu,Japan,THRU,2,no,no,FUK,BKI,yes
+BKI,HAN,Kota Kinabalu,Hanoi,SE Asia/Oceania,THRU,2,no,no,BKI,HAN,yes
+HAN,BKI,Hanoi,Kota Kinabalu,SE Asia/Oceania,THRU,2,no,no,HAN,BKI,yes
+BKI,HKT,Kota Kinabalu,Phuket,SE Asia/Oceania,THRU,2,no,no,BKI,HKT,yes
+HKT,BKI,Phuket,Kota Kinabalu,SE Asia/Oceania,THRU,2,no,no,HKT,BKI,yes
+BKI,IST,Kota Kinabalu,Istanbul,Europe extras,THRU,2,yes,no,BKI,IST SAW,yes
+IST,BKI,Istanbul,Kota Kinabalu,Europe extras,THRU,2,yes,no,IST SAW,BKI,yes
+BKI,KMG,Kota Kinabalu,Kunming (Yunnan),China,THRU,2,no,no,BKI,KMG,yes
+KMG,BKI,Kunming (Yunnan),Kota Kinabalu,China,THRU,2,no,no,KMG,BKI,yes
+BKI,KWL,Kota Kinabalu,Guilin,China,THRU,2,no,no,BKI,KWL,yes
+KWL,BKI,Guilin,Kota Kinabalu,China,THRU,2,no,no,KWL,BKI,yes
+BKI,LJG,Kota Kinabalu,Lijiang (Yunnan),China,THRU,2,no,no,BKI,LJG,yes
+LJG,BKI,Lijiang (Yunnan),Kota Kinabalu,China,THRU,2,no,no,LJG,BKI,yes
+BKI,LON,Kota Kinabalu,London,UK,THRU,2,yes,no,BKI,LCY LGW LHR LON LTN STN,yes
+LON,BKI,London,Kota Kinabalu,UK,THRU,2,yes,no,LCY LGW LHR LON LTN STN,BKI,yes
+BKI,MEL,Kota Kinabalu,Melbourne,SE Asia/Oceania,THRU,2,yes,no,BKI,MEL,yes
+MEL,BKI,Melbourne,Kota Kinabalu,SE Asia/Oceania,THRU,2,yes,no,MEL,BKI,yes
+BKI,MLE,Kota Kinabalu,Maldives (Male),Indian Ocean,THRU,2,no,no,BKI,MLE,yes
+MLE,BKI,Maldives (Male),Kota Kinabalu,Indian Ocean,THRU,2,no,no,MLE,BKI,yes
+BKI,OSA,Kota Kinabalu,Osaka,Japan,THRU,2,no,no,BKI,ITM KIX OSA,yes
+OSA,BKI,Osaka,Kota Kinabalu,Japan,THRU,2,no,no,ITM KIX OSA,BKI,yes
+BKI,OSL,Kota Kinabalu,Oslo,Norway,THRU,2,yes,no,BKI,OSL,yes
+OSL,BKI,Oslo,Kota Kinabalu,Norway,THRU,2,yes,no,OSL,BKI,yes
+BKI,PAR,Kota Kinabalu,Paris,Europe extras,THRU,2,yes,no,BKI,CDG ORY PAR,yes
+PAR,BKI,Paris,Kota Kinabalu,Europe extras,THRU,2,yes,no,CDG ORY PAR,BKI,yes
+BKI,PER,Kota Kinabalu,Perth,SE Asia/Oceania,THRU,2,no,no,BKI,PER,yes
+PER,BKI,Perth,Kota Kinabalu,SE Asia/Oceania,THRU,2,no,no,PER,BKI,yes
+BKI,PMO,Kota Kinabalu,Palermo (Sicily),Italy,THRU,2,yes,no,BKI,PMO,yes
+PMO,BKI,Palermo (Sicily),Kota Kinabalu,Italy,THRU,2,yes,no,PMO,BKI,yes
+BKI,ROM,Kota Kinabalu,Rome,Italy,THRU,2,yes,no,BKI,CIA FCO ROM,yes
+ROM,BKI,Rome,Kota Kinabalu,Italy,THRU,2,yes,no,CIA FCO ROM,BKI,yes
+BKI,SIA,Kota Kinabalu,Xi'an,China,THRU,2,no,no,BKI,SIA XIY,yes
+SIA,BKI,Xi'an,Kota Kinabalu,China,THRU,2,no,no,SIA XIY,BKI,yes
+BKI,SJJ,Kota Kinabalu,Sarajevo,Balkans,THRU,2,yes,no,BKI,SJJ,yes
+SJJ,BKI,Sarajevo,Kota Kinabalu,Balkans,THRU,2,yes,no,SJJ,BKI,yes
+BKI,SPK,Kota Kinabalu,Sapporo,Japan,THRU,2,no,no,BKI,CTS SPK,yes
+SPK,BKI,Sapporo,Kota Kinabalu,Japan,THRU,2,no,no,CTS SPK,BKI,yes
+BKI,SYD,Kota Kinabalu,Sydney,SE Asia/Oceania,THRU,2,yes,no,BKI,SYD,yes
+SYD,BKI,Sydney,Kota Kinabalu,SE Asia/Oceania,THRU,2,yes,no,SYD,BKI,yes
+BKI,TIA,Kota Kinabalu,Tirana,Balkans,THRU,2,yes,no,BKI,TIA,yes
+TIA,BKI,Tirana,Kota Kinabalu,Balkans,THRU,2,yes,no,TIA,BKI,yes
+BKI,TYO,Kota Kinabalu,Tokyo,Japan,THRU,2,no,no,BKI,HND NRT TYO,yes
+TYO,BKI,Tokyo,Kota Kinabalu,Japan,THRU,2,no,no,HND NRT TYO,BKI,yes
+BKI,VCE,Kota Kinabalu,Venice,Italy,THRU,2,yes,no,BKI,TSF VCE,yes
+VCE,BKI,Venice,Kota Kinabalu,Italy,THRU,2,yes,no,TSF VCE,BKI,yes
+BKI,ZAG,Kota Kinabalu,Zagreb,Balkans,THRU,2,yes,no,BKI,ZAG,yes
+ZAG,BKI,Zagreb,Kota Kinabalu,Balkans,THRU,2,yes,no,ZAG,BKI,yes
+BKI,ZRH,Kota Kinabalu,Zurich,Europe extras,THRU,2,yes,no,BKI,ZRH,yes
+ZRH,BKI,Zurich,Kota Kinabalu,Europe extras,THRU,2,yes,no,ZRH,BKI,yes
