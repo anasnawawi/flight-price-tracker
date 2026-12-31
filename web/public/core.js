@@ -24,6 +24,7 @@ var FC = (function(){
     CJU:["Jeju","South Korea","Jeju International Airport"],FUK:["Fukuoka","Japan","Fukuoka Airport"],
     SPK:["Sapporo","Japan","New Chitose Airport"],MLE:["Malé","Maldives","Velana International Airport"],
     JKT:["Jakarta","Indonesia","Soekarno–Hatta International Airport"]};
+  PLACES.AKL=["Auckland","New Zealand","Auckland Airport"]; PLACES.CHC=["Christchurch","New Zealand","Christchurch Airport"];
   PLACES.VCE=["Venice","Italy","Marco Polo Airport"]; PLACES.CTA=["Catania","Italy","Catania Airport"]; PLACES.PMO=["Palermo","Italy","Palermo Airport"];
   var STARTS=["BWN","MYY","BKI"];             // Brunei, plus the two airports reachable by road
   var STARTNAME={BWN:"Brunei",MYY:"Miri",BKI:"Kota Kinabalu"};
@@ -31,7 +32,7 @@ var FC = (function(){
   var MAXF=3, CURRENT=7;                      // a full search cycle takes 7 nights, so older than that is not current
 
   // latitude, longitude: used only to reject silly detours
-  var LL={BWN:[4.9,114.9],MYY:[4.3,114],BKI:[5.9,116.1],KUL:[2.7,101.7],SIN:[1.4,104],SEL:[37.5,126.5],TYO:[35.7,140],OSA:[34.4,135.2],DXB:[25.3,55.4],LON:[51.5,-.5],OSL:[60.2,11.1],BEG:[44.8,20.3],ZAG:[45.7,16.1],SJJ:[43.8,18.3],TIA:[41.4,19.7],TPE:[25.1,121.2],HKG:[22.3,113.9],SHA:[31.1,121.8],BKK:[13.7,100.7],DPS:[-8.7,115.2],MEL:[-37.7,144.8],SYD:[-33.9,151.2],IST:[41.3,28.7],PAR:[49,2.5],ROM:[41.8,12.3],ZRH:[47.5,8.6],CKG:[29.7,106.6],KMG:[25.1,102.9],LJG:[26.7,100.2],CTU:[30.3,104.4],SIA:[34.4,108.8],KWL:[25.2,110],BJS:[40.1,116.6],HAN:[21.2,105.8],DAD:[16,108.2],SGN:[10.8,106.7],HKT:[8.1,98.3],CNX:[18.8,99],PER:[-31.9,116],CJU:[33.5,126.5],FUK:[33.6,130.5],SPK:[42.8,141.7],MLE:[4.2,73.5],JKT:[-6.1,106.7],MNL:[14.5,121],VCE:[45.5,12.4],CTA:[37.5,15.1],PMO:[38.2,13.1]};
+  var LL={BWN:[4.9,114.9],MYY:[4.3,114],BKI:[5.9,116.1],KUL:[2.7,101.7],SIN:[1.4,104],SEL:[37.5,126.5],TYO:[35.7,140],OSA:[34.4,135.2],DXB:[25.3,55.4],LON:[51.5,-.5],OSL:[60.2,11.1],BEG:[44.8,20.3],ZAG:[45.7,16.1],SJJ:[43.8,18.3],TIA:[41.4,19.7],TPE:[25.1,121.2],HKG:[22.3,113.9],SHA:[31.1,121.8],BKK:[13.7,100.7],DPS:[-8.7,115.2],MEL:[-37.7,144.8],SYD:[-33.9,151.2],IST:[41.3,28.7],PAR:[49,2.5],ROM:[41.8,12.3],ZRH:[47.5,8.6],CKG:[29.7,106.6],KMG:[25.1,102.9],LJG:[26.7,100.2],CTU:[30.3,104.4],SIA:[34.4,108.8],KWL:[25.2,110],BJS:[40.1,116.6],HAN:[21.2,105.8],DAD:[16,108.2],SGN:[10.8,106.7],HKT:[8.1,98.3],CNX:[18.8,99],PER:[-31.9,116],CJU:[33.5,126.5],FUK:[33.6,130.5],SPK:[42.8,141.7],MLE:[4.2,73.5],JKT:[-6.1,106.7],MNL:[14.5,121],VCE:[45.5,12.4],CTA:[37.5,15.1],PMO:[38.2,13.1],AKL:[-37,174.8],CHC:[-43.5,172.5]};
   function km(a,b){ var p=LL[a],q=LL[b],r=Math.PI/180; if(!p||!q) return 0;
     return 12742*Math.asin(Math.sqrt(Math.pow(Math.sin((q[0]-p[0])*r/2),2)+Math.cos(p[0]*r)*Math.cos(q[0]*r)*Math.pow(Math.sin((q[1]-p[1])*r/2),2))); }
   function sane(total,o,d){ var x=km(o,d); return total<=Math.max(x*1.8,x+2200); }

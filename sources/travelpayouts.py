@@ -19,7 +19,7 @@ SEND_AS = {"SIA": "XIY"}   # Xi'an
 COUNTRY = {c: k for k, cs in {
     "bn": "BWN", "my": "MYY BKI KUL", "sg": "SIN", "cn": "BJS CKG CTU KMG KWL LJG SHA SIA", "hk": "HKG",
     "tw": "TPE", "id": "JKT DPS", "kr": "SEL CJU", "jp": "TYO OSA FUK SPK", "vn": "SGN HAN DAD",
-    "th": "BKK CNX HKT", "ae": "DXB", "gb": "LON", "au": "MEL SYD PER", "tr": "IST", "mv": "MLE",
+    "th": "BKK CNX HKT", "ae": "DXB", "gb": "LON", "au": "MEL SYD PER", "nz": "AKL CHC", "tr": "IST", "mv": "MLE",
     "fr": "PAR", "ch": "ZRH", "it": "ROM VCE CTA PMO", "no": "OSL", "rs": "BEG", "ba": "SJJ", "al": "TIA",
     "hr": "ZAG"}.items() for c in cs.split()}
 MAX_STOPS = 2   # connecting tickets with more stops than this are not saved

@@ -719,3 +719,41 @@ BKI,ZAG,Kota Kinabalu,Zagreb,Balkans,THRU,2,yes,no,BKI,ZAG,yes
 ZAG,BKI,Zagreb,Kota Kinabalu,Balkans,THRU,2,yes,no,ZAG,BKI,yes
 BKI,ZRH,Kota Kinabalu,Zurich,Europe extras,THRU,2,yes,no,BKI,ZRH,yes
 ZRH,BKI,Zurich,Kota Kinabalu,Europe extras,THRU,2,yes,no,ZRH,BKI,yes
+SIN,AKL,Singapore,Auckland,SE Asia/Oceania,OUT,1,yes,no,SIN,AKL,yes
+AKL,SIN,Auckland,Singapore,SE Asia/Oceania,BACK,1,yes,no,AKL,SIN,yes
+SIN,CHC,Singapore,Christchurch,SE Asia/Oceania,OUT,1,yes,no,SIN,CHC,yes
+CHC,SIN,Christchurch,Singapore,SE Asia/Oceania,BACK,1,yes,no,CHC,SIN,yes
+KUL,AKL,Kuala Lumpur,Auckland,SE Asia/Oceania,OUT,1,yes,no,KUL,AKL,yes
+AKL,KUL,Auckland,Kuala Lumpur,SE Asia/Oceania,BACK,1,yes,no,AKL,KUL,yes
+BWN,AKL,Brunei (BWN),Auckland,SE Asia/Oceania,THRU,2,yes,no,BWN,AKL,yes
+AKL,BWN,Auckland,Brunei (BWN),SE Asia/Oceania,THRU,2,yes,no,AKL,BWN,yes
+BWN,CHC,Brunei (BWN),Christchurch,SE Asia/Oceania,THRU,2,yes,no,BWN,CHC,yes
+CHC,BWN,Christchurch,Brunei (BWN),SE Asia/Oceania,THRU,2,yes,no,CHC,BWN,yes
+MYY,AKL,Miri (MYY),Auckland,SE Asia/Oceania,THRU,2,yes,no,MYY,AKL,yes
+AKL,MYY,Auckland,Miri (MYY),SE Asia/Oceania,THRU,2,yes,no,AKL,MYY,yes
+MYY,CHC,Miri (MYY),Christchurch,SE Asia/Oceania,THRU,2,yes,no,MYY,CHC,yes
+CHC,MYY,Christchurch,Miri (MYY),SE Asia/Oceania,THRU,2,yes,no,CHC,MYY,yes
+BKI,AKL,Kota Kinabalu,Auckland,SE Asia/Oceania,THRU,2,yes,no,BKI,AKL,yes
+AKL,BKI,Auckland,Kota Kinabalu,SE Asia/Oceania,THRU,2,yes,no,AKL,BKI,yes
+BKI,CHC,Kota Kinabalu,Christchurch,SE Asia/Oceania,THRU,2,yes,no,BKI,CHC,yes
+CHC,BKI,Christchurch,Kota Kinabalu,SE Asia/Oceania,THRU,2,yes,no,CHC,BKI,yes
+SYD,AKL,Sydney,Auckland,SE Asia/Oceania,GATE,2,yes,no,SYD,AKL,yes
+AKL,SYD,Auckland,Sydney,SE Asia/Oceania,GATE,2,yes,no,AKL,SYD,yes
+SYD,CHC,Sydney,Christchurch,SE Asia/Oceania,GATE,2,yes,no,SYD,CHC,yes
+CHC,SYD,Christchurch,Sydney,SE Asia/Oceania,GATE,2,yes,no,CHC,SYD,yes
+MEL,AKL,Melbourne,Auckland,SE Asia/Oceania,GATE,2,yes,no,MEL,AKL,yes
+AKL,MEL,Auckland,Melbourne,SE Asia/Oceania,GATE,2,yes,no,AKL,MEL,yes
+MEL,CHC,Melbourne,Christchurch,SE Asia/Oceania,GATE,2,yes,no,MEL,CHC,yes
+CHC,MEL,Christchurch,Melbourne,SE Asia/Oceania,GATE,2,yes,no,CHC,MEL,yes
+PER,AKL,Perth,Auckland,SE Asia/Oceania,GATE,2,yes,no,PER,AKL,yes
+AKL,PER,Auckland,Perth,SE Asia/Oceania,GATE,2,yes,no,AKL,PER,yes
+DPS,AKL,Bali,Auckland,SE Asia/Oceania,GATE,2,yes,no,DPS,AKL,yes
+AKL,DPS,Auckland,Bali,SE Asia/Oceania,GATE,2,yes,no,AKL,DPS,yes
+HKG,AKL,Hong Kong,Auckland,SE Asia/Oceania,GATE,2,yes,no,HKG,AKL,yes
+AKL,HKG,Auckland,Hong Kong,SE Asia/Oceania,GATE,2,yes,no,AKL,HKG,yes
+TYO,AKL,Tokyo,Auckland,SE Asia/Oceania,GATE,2,yes,no,HND NRT TYO,AKL,yes
+AKL,TYO,Auckland,Tokyo,SE Asia/Oceania,GATE,2,yes,no,AKL,HND NRT TYO,yes
+SHA,AKL,Shanghai,Auckland,SE Asia/Oceania,GATE,2,yes,no,PVG SHA,AKL,yes
+AKL,SHA,Auckland,Shanghai,SE Asia/Oceania,GATE,2,yes,no,AKL,PVG SHA,yes
+SEL,AKL,Seoul,Auckland,SE Asia/Oceania,GATE,2,yes,no,GMP ICN SEL,AKL,yes
+AKL,SEL,Auckland,Seoul,SE Asia/Oceania,GATE,2,yes,no,AKL,GMP ICN SEL,yes

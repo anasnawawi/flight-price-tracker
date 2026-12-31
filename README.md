@@ -8,7 +8,7 @@ few long-haul routes. Prices are in BND. Data feeds a calendar web app (built se
 
 | File | What it is |
 |---|---|
-| `routes.csv` | Every route searched: 720 one-way routes (82 hub routes each way, 14 feeders, 66 gateway legs, 262 hops, 214 THRU). Edit `active`, `every_n_nights` or `weekly_round_trip` to change what runs. |
+| `routes.csv` | Every route searched: 758 one-way routes (85 hub routes each way, 14 feeders, 86 gateway legs, 262 hops, 226 THRU). Edit `active`, `every_n_nights` or `weekly_round_trip` to change what runs. |
 | `fetch_fares.py` | The search script. Writes each fare the moment it arrives. |
 | `sources/` | Fare sources, one file each. `travelpayouts.py` (nightly one-ways), `serpapi.py` (Sunday round trips), `demo.py` (made-up prices for tests), `template.py` (pattern for another source). |
 | `fx.py` | One exchange-rate request a night, SGD based (BND = SGD 1:1). Falls back to the last saved rates. |
