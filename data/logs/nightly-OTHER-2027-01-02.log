@@ -1,0 +1,20 @@
+run 2027-01-02 nightly-OTHER source=travelpayouts fx=open.er-api.com routes=76
+search ae: 0 new dates, 64 cheaper
+search al: 0 new dates, 14 cheaper
+search au: 0 new dates, 14 cheaper
+search cn: 0 new dates, 33 cheaper
+search default: 3959 new dates, 0 cheaper
+search fr: 0 new dates, 28 cheaper
+search gb: 0 new dates, 10 cheaper
+search hk: 0 new dates, 2 cheaper
+search hr: 0 new dates, 8 cheaper
+search id: 0 new dates, 0 cheaper
+search it: 0 new dates, 24 cheaper
+search jp: 0 new dates, 5 cheaper
+search kr: 0 new dates, 40 cheaper
+search no: 0 new dates, 0 cheaper
+search rs: 0 new dates, 15 cheaper
+search ru: 0 new dates, 0 cheaper
+search tr: 0 new dates, 91 cheaper
+search vn: 0 new dates, 29 cheaper
+done rows=3957 requests=2354 failures=0

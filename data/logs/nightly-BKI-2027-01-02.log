@@ -1,0 +1,22 @@
+run 2027-01-02 nightly-BKI source=travelpayouts fx=open.er-api.com routes=55
+search bn: 0 new dates, 0 cheaper
+search cn: 0 new dates, 0 cheaper
+search cn connecting: 0 new dates, 0 cheaper
+search default: 201 new dates, 0 cheaper
+search default connecting: 135 new dates, 0 cheaper
+search hk: 0 new dates, 1 cheaper
+search hk connecting: 0 new dates, 0 cheaper
+search id: 0 new dates, 0 cheaper
+search id connecting: 0 new dates, 0 cheaper
+search kr: 0 new dates, 0 cheaper
+search kr connecting: 0 new dates, 0 cheaper
+search my: 0 new dates, 3 cheaper
+search my connecting: 0 new dates, 1 cheaper
+search ru: 0 new dates, 0 cheaper
+search ru connecting: 0 new dates, 0 cheaper
+search sg: 0 new dates, 0 cheaper
+search sg connecting: 0 new dates, 0 cheaper
+search tw: 0 new dates, 0 cheaper
+search tw connecting: 0 new dates, 0 cheaper
+search vn connecting: 0 new dates, 0 cheaper
+done rows=336 requests=2387 failures=0
